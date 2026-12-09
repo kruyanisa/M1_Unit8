@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>It Was Fantastic! Writing (An Article) - Unit 8c</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+    <style>
+        :root {
+            --orange: #f97316;
+            --orange-dark: #c2410c;
+            --sky: #0ea5e9;
+            --sky-dark: #0369a1;
+            --mint: #10b981;
+            --mint-dark: #059669;
+            --rose: #f43f5e;
+            --rose-dark: #be123c;
+            --gold: #f59e0b;
+            --gold-dark: #b45309;
+            --teal: #0d9488;
+            --teal-dark: #0f766e;
+            --slate: #64748b;
+            --slate-dark: #475569;
+            --ink: #1e293b;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            padding: 12px 12px 48px 12px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--ink);
+            background: linear-gradient(155deg, #fff7ed 0%, #f0f9ff 52%, #fefce8 100%);
+        }
+
+        /* Profile Bar */
+        .profile-bar {
+            width: 100%;
+            max-width: 760px;
+            font-size: clamp(12px, 3.2vw, 14px);
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid #fed7aa;
+            padding: 8px 14px;
+            border-radius: 20px;
+            color: #9a3412;
+            font-weight: 700;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.1);
+        }
+
+        .btn-switch {
+            background: var(--rose);
+            color: #fff;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* Main Card */
+        .card-shell {
+            width: 100%;
+            max-width: 760px;
+            background: rgba(255, 255, 255, 0.97);
+            border: 3px solid #fed7aa;
+            border-radius: 28px;
+            padding: 20px 18px;
+            box-shadow: 0 14px 32px rgba(249, 115, 22, 0.12);
+        }
+
+        .header-top { text-align: center; margin-bottom: 16px; }
+
+        .badge-unit {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--orange), var(--gold));
+            color: #fff;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #9a3412;
+            font-size: clamp(22px, 5.5vw, 31px);
+            margin: 0 0 4px 0;
+        }
+
+        .sub-note {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Audio Player */
+        .audio-box {
+            background: linear-gradient(135deg, #f0f9ff, #fff7ed);
+            border: 2.5px solid #bae6fd;
+            border-radius: 20px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+        }
+
+        .seek-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: #0369a1;
+            margin-bottom: 10px;
+        }
+
+        .seek-row input[type="range"] {
+            flex: 1;
+            accent-color: var(--sky);
+            cursor: pointer;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Tactile 3D Buttons */
+        .btn-3d {
+            padding: 10px 16px;
+            background: var(--orange);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--orange-dark);
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-3d:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+        .btn-3d:disabled { background: #94a3b8; box-shadow: 0 4px 0 #64748b; cursor: not-allowed; opacity: 0.75; }
+
+        .btn-mint { background: var(--mint); box-shadow: 0 4px 0 var(--mint-dark); }
+        .btn-sky { background: var(--sky); box-shadow: 0 4px 0 var(--sky-dark); }
+        .btn-gold { background: var(--gold); box-shadow: 0 4px 0 var(--gold-dark); }
+        .btn-teal { background: var(--teal); box-shadow: 0 4px 0 var(--teal-dark); }
+        .btn-slate { background: var(--slate); box-shadow: 0 4px 0 var(--slate-dark); }
+
+        /* Word Bank */
+        .bank-box {
+            background: #fffbeb;
+            border: 2.5px dashed #fbbf24;
+            border-radius: 20px;
+            padding: 14px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .bank-title {
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #b45309;
+            margin-bottom: 10px;
+        }
+
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .word-chip {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 2.5px solid #fdba74;
+            background: #ffffff;
+            color: #9a3412;
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(14px, 3.8vw, 16px);
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #fed7aa;
+            transition: transform 0.12s, background 0.15s, border-color 0.15s;
+            user-select: none;
+        }
+
+        .word-chip:hover:not(.used) { border-color: var(--orange); background: #fff7ed; }
+        .word-chip.selected {
+            background: var(--orange);
+            color: #ffffff;
+            border-color: var(--orange-dark);
+            box-shadow: 0 3px 0 var(--orange-dark);
+            transform: scale(1.06);
+        }
+        .word-chip.used {
+            background: #f1f5f9;
+            color: #94a3b8;
+            border-color: #cbd5e1;
+            box-shadow: none;
+            text-decoration: line-through;
+            cursor: default;
+            opacity: 0.6;
+        }
+
+        /* Article Box */
+        .article-box {
+            background: #ffffff;
+            border: 2.5px solid #e2e8f0;
+            border-radius: 22px;
+            padding: 20px 18px;
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(15.5px, 4vw, 18px);
+            line-height: 2.35;
+            color: var(--ink);
+            box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .blank-slot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 118px;
+            height: 36px;
+            padding: 0 12px;
+            margin: 0 4px;
+            border-radius: 999px;
+            border: 2.5px dashed #94a3b8;
+            background: #f8fafc;
+            color: #64748b;
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(14px, 3.8vw, 16px);
+            font-weight: 700;
+            vertical-align: middle;
+            cursor: pointer;
+            transition: 0.15s;
+            user-select: none;
+        }
+
+        .blank-slot.active-slot {
+            border-style: solid;
+            border-color: var(--sky);
+            background: #e0f2fe;
+            color: #0369a1;
+            transform: scale(1.04);
+        }
+
+        .blank-slot.filled {
+            border-style: solid;
+            border-color: var(--sky);
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .blank-slot.is-correct {
+            border-style: solid !important;
+            border-color: var(--mint) !important;
+            background: #dcfce7 !important;
+            color: #065f46 !important;
+            cursor: default;
+        }
+
+        .blank-slot.is-wrong {
+            border-style: solid !important;
+            border-color: var(--rose) !important;
+            background: #ffe4e6 !important;
+            color: #9f1239 !important;
+            cursor: default;
+        }
+
+        .ans-hint {
+            display: none;
+            font-size: 13px;
+            font-weight: 700;
+            color: #059669;
+            background: #ecfdf5;
+            border: 1.5px solid #6ee7b7;
+            padding: 1px 8px;
+            border-radius: 10px;
+            margin-left: 2px;
+            vertical-align: middle;
+        }
+
+        .submit-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.25s;
+            padding: 15px;
+        }
+        .modal-overlay.active { visibility: visible; opacity: 1; }
+        .modal-box {
+            background: #fff;
+            padding: 26px 20px;
+            border-radius: 26px;
+            text-align: center;
+            width: 100%;
+            max-width: 340px;
+            border: 4px solid var(--orange);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        .modal-box input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 10px;
+            border: 2px solid #fed7aa;
+            border-radius: 14px;
+            text-align: center;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            outline: none;
+        }
+        .score-num {
+            font-family: 'Fredoka One', cursive;
+            font-size: 56px;
+            color: var(--orange);
+            margin: 8px 0;
+            display: block;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- User Profile Bar -->
+    <div id="userProfile" class="profile-bar" style="display:none;">
+        <span>👤 <span id="p_name"></span> | 🏫 <span id="p_room"></span> | 🆔 <span id="p_id"></span></span>
+        <button class="btn-switch" onclick="switchAccount()">🔄 สลับบัญชี</button>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card-shell">
+        <div class="header-top">
+            <div class="badge-unit">Unit 8c • Writing (an article)</div>
+            <h1>📝 Complete the Article</h1>
+            <p class="sub-note">กดฟังเสียง แล้ว <strong>แตะคำศัพท์</strong> เพื่อนำไปวางในช่องว่างทั้ง 7 จุด (แตะคำในช่องเพื่อดึงกลับได้)</p>
+        </div>
+
+        <!-- Audio Player -->
+        <div class="audio-box">
+            <div class="seek-row">
+                <span id="curTime">0:00</span>
+                <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1">
+                <span id="durTime">0:00</span>
+            </div>
+            <div class="btn-row">
+                <button id="playBtn" class="btn-3d btn-sky" onclick="togglePlay()">▶️ เล่นเสียง</button>
+                <button class="btn-3d btn-gold" onclick="replayAudio()">🔄 ฟังใหม่</button>
+                <button id="speedBtn" class="btn-3d btn-teal" onclick="toggleSpeed()">🐢 ความเร็ว: ปกติ</button>
+            </div>
+        </div>
+
+        <!-- Word Bank -->
+        <div class="bank-box">
+            <div class="bank-title">👆 แตะเลือกคำศัพท์ด้านล่าง แล้วแตะช่องว่างที่ต้องการวาง</div>
+            <div class="word-bank" id="wordBank"></div>
+        </div>
+
+        <!-- Article Text with Tappable Blanks -->
+        <div class="article-box" id="articleBox">
+            Last year I
+            <span class="blank-slot" data-index="0" onclick="handleSlotClick(0)">(1)</span><span class="ans-hint" id="hint0"></span>
+            my birthday at a fast food restaurant. I
+            <span class="blank-slot" data-index="1" onclick="handleSlotClick(1)">(2)</span><span class="ans-hint" id="hint1"></span>
+            all my friends from school. We
+            <span class="blank-slot" data-index="2" onclick="handleSlotClick(2)">(3)</span><span class="ans-hint" id="hint2"></span>
+            games and
+            <span class="blank-slot" data-index="3" onclick="handleSlotClick(3)">(4)</span><span class="ans-hint" id="hint3"></span>
+            to music. We ate pizzas,
+            <span class="blank-slot" data-index="4" onclick="handleSlotClick(4)">(5)</span><span class="ans-hint" id="hint4"></span>
+            and French fries. We decorated the place with coloured balloons and
+            <span class="blank-slot" data-index="5" onclick="handleSlotClick(5)">(6)</span><span class="ans-hint" id="hint5"></span>.
+            I had a lot of fun and my friends
+            <span class="blank-slot" data-index="6" onclick="handleSlotClick(6)">(7)</span><span class="ans-hint" id="hint6"></span>
+            it too.
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="submit-area">
+            <button id="checkBtn" class="btn-3d btn-mint" style="padding:12px 26px; font-size:16px;" onclick="checkAnswers()">✅ ตรวจคำตอบ &amp; ส่งคะแนน</button>
+            <button id="revealBtn" class="btn-3d btn-gold" style="display:none; padding:12px 22px; font-size:15px;" onclick="revealAnswers()">👁️ ดูเฉลยทั้งหมด</button>
+            <button id="resetBtn" class="btn-3d btn-slate" style="display:none; padding:12px 22px; font-size:15px;" onclick="resetExercise()">🔄 ทำใหม่อีกครั้ง</button>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audioEl" src="WritingArticle.mp3" preload="auto"></audio>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-box">
+            <h2 id="modalTitle" style="color:#9a3412; margin:0 0 6px 0; font-family:'Prompt';">📝 ลงชื่อเข้าเรียน</h2>
+            <p id="modalSub" style="color:#64748b; font-weight:600; margin:0 0 12px 0; font-size:14px;">กรอกข้อมูลเพื่อเริ่มทำแบบฝึกหัดและบันทึกคะแนน</p>
+            <input type="text" id="in_name" placeholder="ชื่อ - นามสกุล">
+            <input type="text" id="in_room" placeholder="ชั้น/ห้อง (เช่น 1/1)">
+            <input type="text" id="in_id" placeholder="รหัสนักเรียน (5 หลัก)" maxlength="5">
+            <button class="btn-3d" style="width:100%;" onclick="confirmUser()">🚀 เริ่มทำเลย</button>
+        </div>
+    </div>
+
+    <!-- Score Modal -->
+    <div class="modal-overlay" id="scoreModal">
+        <div class="modal-box">
+            <h2 style="color:#9a3412; margin:0; font-family:'Prompt';">🎉 สรุปผลคะแนน Writing</h2>
+            <p style="color:#64748b; font-weight:600; margin:6px 0 0 0; font-size:14px;">Complete the Article (7 ข้อ)</p>
+            <span class="score-num"><span id="finalScoreText">0</span><span style="font-size:26px; color:#94a3b8;">/7</span></span>
+            <div id="saveStatus" style="font-weight:700; font-size:14px; margin-bottom:14px; color:#d97706; min-height:20px;"></div>
+            <button id="playAgainBtn" class="btn-3d btn-mint" style="width:100%;" onclick="closeScoreModal()" disabled>👍 ตกลง / ดูผลคำตอบ</button>
+        </div>
+    </div>
+
+<script>
+    const TOPIC_NAME = 'ม.1 Unit 8 It was fantastic Writing (an article)';
+
+    const WORD_BANK = [
+        'hamburgers', 'celebrated', 'enjoyed', 'streamers',
+        'listened', 'invited', 'played'
+    ];
+
+    const ANSWERS = [
+        'celebrated', 'invited', 'played', 'listened',
+        'hamburgers', 'streamers', 'enjoyed'
+    ];
+
+    const audioEl = document.getElementById('audioEl');
+    const seekBar = document.getElementById('seekBar');
+
+    let isSlow = false;
+    let selectedWord = null;
+    let activeSlotIdx = null;
+    let placedWords = Array(ANSWERS.length).fill(null);
+    let isChecked = false;
+    let currentScore = 0;
+    let isPendingSubmit = false;
+
+    // Web Audio API Sound Effects
+    function playSfx(type) {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.type = type === 'ok' ? 'triangle' : (type === 'tap' ? 'sine' : 'sawtooth');
+            if (type === 'tap') {
+                osc.frequency.setValueAtTime(520, ctx.currentTime);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.08);
+                return;
+            }
+            osc.frequency.setValueAtTime(type === 'ok' ? 587.33 : 220, ctx.currentTime);
+            if (type === 'ok') osc.frequency.setValueAtTime(880, ctx.currentTime + 0.1);
+            gain.gain.setValueAtTime(0.14, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.25);
+        } catch (e) {}
+    }
+
+    function formatTime(sec) {
+        if (isNaN(sec)) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    // ================= AUDIO PLAYER =================
+    function togglePlay() {
+        if (audioEl.paused) {
+            audioEl.play().catch(() => {
+                Swal.fire('ไม่พบไฟล์เสียง', 'กรุณาตรวจสอบว่ามีไฟล์ WritingArticle.mp3 อยู่ในโฟลเดอร์เดียวกันครับ', 'info');
+            });
+        } else {
+            audioEl.pause();
+        }
+    }
+
+    function replayAudio() {
+        audioEl.currentTime = 0;
+        audioEl.play().catch(() => {});
+    }
+
+    function toggleSpeed() {
+        isSlow = !isSlow;
+        audioEl.playbackRate = isSlow ? 0.85 : 1.0;
+        document.getElementById('speedBtn').innerText = isSlow ? '🐢 ความเร็ว: ช้า (0.85x)' : '🐢 ความเร็ว: ปกติ';
+    }
+
+    audioEl.addEventListener('play', () => { document.getElementById('playBtn').innerText = '⏸️ หยุดชั่วคราว'; });
+    audioEl.addEventListener('pause', () => { document.getElementById('playBtn').innerText = '▶️ เล่นเสียง'; });
+    audioEl.addEventListener('ended', () => { document.getElementById('playBtn').innerText = '▶️ เล่นเสียง'; });
+    audioEl.addEventListener('loadedmetadata', () => {
+        seekBar.max = audioEl.duration || 100;
+        document.getElementById('durTime').innerText = formatTime(audioEl.duration);
+    });
+    audioEl.addEventListener('timeupdate', () => {
+        seekBar.value = audioEl.currentTime;
+        document.getElementById('curTime').innerText = formatTime(audioEl.currentTime);
+    });
+    seekBar.addEventListener('input', () => { audioEl.currentTime = parseFloat(seekBar.value); });
+
+    // ================= TAP-TO-PLACE LOGIC =================
+    function renderWordBank() {
+        const container = document.getElementById('wordBank');
+        container.innerHTML = '';
+
+        WORD_BANK.forEach(word => {
+            const isUsed = placedWords.includes(word);
+            const btn = document.createElement('button');
+            btn.className = 'word-chip';
+            if (isUsed) btn.classList.add('used');
+            if (selectedWord === word) btn.classList.add('selected');
+            btn.innerText = word;
+            btn.disabled = isUsed || isChecked;
+            btn.onclick = () => handleWordClick(word);
+            container.appendChild(btn);
+        });
+    }
+
+    function renderSlots() {
+        const slots = document.querySelectorAll('.blank-slot');
+        slots.forEach((slot, idx) => {
+            const val = placedWords[idx];
+            slot.classList.remove('active-slot', 'filled');
+            if (val) {
+                slot.innerText = val;
+                slot.classList.add('filled');
+            } else {
+                slot.innerText = `(${idx + 1})`;
+            }
+            if (activeSlotIdx === idx && !isChecked) {
+                slot.classList.add('active-slot');
+            }
+        });
+    }
+
+    function handleWordClick(word) {
+        if (isChecked) return;
+        playSfx('tap');
+
+        // ถ้าแตะช่องว่างไว้ก่อนแล้ว ให้วางคำลงช่องนั้นทันที
+        if (activeSlotIdx !== null) {
+            placedWords[activeSlotIdx] = word;
+            activeSlotIdx = null;
+            selectedWord = null;
+            renderWordBank();
+            renderSlots();
+            return;
+        }
+
+        // เลือก/ยกเลิกเลือกคำ
+        selectedWord = (selectedWord === word) ? null : word;
+        renderWordBank();
+    }
+
+    function handleSlotClick(idx) {
+        if (isChecked) return;
+        playSfx('tap');
+
+        // กรณีเลือกคำไว้แล้ว -> วางลงช่องนี้ (ถ้าช่องมีคำเดิมอยู่ คำเดิมจะคืนกลับเข้ากล่องอัตโนมัติ)
+        if (selectedWord !== null) {
+            placedWords[idx] = selectedWord;
+            selectedWord = null;
+            activeSlotIdx = null;
+            renderWordBank();
+            renderSlots();
+            return;
+        }
+
+        // กรณีไม่ได้เลือกคำไว้ แต่ช่องนี้มีคำวางอยู่แล้ว -> ดึงคำกลับเข้ากล่อง
+        if (placedWords[idx] !== null) {
+            placedWords[idx] = null;
+            activeSlotIdx = null;
+            renderWordBank();
+            renderSlots();
+            return;
+        }
+
+        // กรณีช่องยังว่าง -> ไฮไลต์ช่องรอรับคำที่ผู้ใช้จะแตะ
+        activeSlotIdx = (activeSlotIdx === idx) ? null : idx;
+        renderSlots();
+    }
+
+    // ================= CHECK & REVEAL =================
+    function checkAnswers() {
+        if (placedWords.includes(null)) {
+            Swal.fire('ยังวางคำไม่ครบ!', 'กรุณาวางคำศัพท์ให้ครบทั้ง 7 ช่องก่อนตรวจคำตอบนะครับ', 'warning');
+            return;
+        }
+
+        isChecked = true;
+        selectedWord = null;
+        activeSlotIdx = null;
+        renderWordBank();
+
+        let score = 0;
+        const slots = document.querySelectorAll('.blank-slot');
+        slots.forEach((slot, idx) => {
+            slot.classList.remove('active-slot', 'filled');
+            if (placedWords[idx] === ANSWERS[idx]) {
+                score++;
+                slot.classList.add('is-correct');
+            } else {
+                slot.classList.add('is-wrong');
+            }
+        });
+
+        currentScore = score;
+        playSfx(score >= 4 ? 'ok' : 'no');
+
+        document.getElementById('checkBtn').style.display = 'none';
+        document.getElementById('revealBtn').style.display = 'inline-flex';
+        document.getElementById('resetBtn').style.display = 'inline-flex';
+
+        if (!localStorage.getItem('studentId')) {
+            isPendingSubmit = true;
+            document.getElementById('modalTitle').innerText = '📝 ลงชื่อเพื่อบันทึกคะแนน';
+            document.getElementById('modalSub').innerText = `คุณได้ ${currentScore}/7 คะแนน กรอกข้อมูลเพื่อส่งครู`;
+            document.getElementById('loginModal').classList.add('active');
+        } else {
+            submitScoreToSheet(currentScore);
+        }
+    }
+
+    function revealAnswers() {
+        ANSWERS.forEach((ans, idx) => {
+            const hint = document.getElementById(`hint${idx}`);
+            if (placedWords[idx] !== ans) {
+                hint.innerText = `✓ ${ans}`;
+                hint.style.display = 'inline-block';
+            }
+        });
+    }
+
+    function resetExercise() {
+        isChecked = false;
+        selectedWord = null;
+        activeSlotIdx = null;
+        placedWords = Array(ANSWERS.length).fill(null);
+
+        document.querySelectorAll('.blank-slot').forEach(slot => {
+            slot.classList.remove('is-correct', 'is-wrong', 'active-slot', 'filled');
+        });
+        document.querySelectorAll('.ans-hint').forEach(h => {
+            h.style.display = 'none';
+            h.innerText = '';
+        });
+
+        document.getElementById('checkBtn').style.display = 'inline-flex';
+        document.getElementById('revealBtn').style.display = 'none';
+        document.getElementById('resetBtn').style.display = 'none';
+
+        renderWordBank();
+        renderSlots();
+    }
+
+    function closeScoreModal() {
+        document.getElementById('scoreModal').classList.remove('active');
+    }
+
+    // ================= LOGIN & GOOGLE SHEETS =================
+    function formatRoomValue(val) {
+        const nums = val.match(/\d+/g);
+        if (nums && nums.length >= 2) return `ม.${nums[0]}/${nums[1]}`;
+        if (nums && nums.length === 1) return `ม.1/${nums[0]}`;
+        return val.trim();
+    }
+
+    document.getElementById('in_room').addEventListener('blur', function() {
+        this.value = formatRoomValue(this.value);
+    });
+
+    function checkLoginStatus() {
+        if (localStorage.getItem('studentId')) {
+            document.getElementById('userProfile').style.display = 'flex';
+            document.getElementById('p_name').innerText = localStorage.getItem('studentName');
+            document.getElementById('p_room').innerText = localStorage.getItem('studentRoom');
+            document.getElementById('p_id').innerText = localStorage.getItem('studentId');
+        } else {
+            document.getElementById('userProfile').style.display = 'none';
+            document.getElementById('loginModal').classList.add('active');
+        }
+    }
+
+    function switchAccount() {
+        Swal.fire({
+            title: '⚠️ สลับบัญชีผู้เล่น?',
+            text: 'ระบบจะล้างข้อมูลเดิมและเริ่มใหม่',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#f43f5e',
+            cancelButtonColor: '#94a3b8',
+            confirmButtonText: 'ตกลง',
+            cancelButtonText: 'ยกเลิก'
+        }).then((res) => {
+            if (res.isConfirmed) {
+                localStorage.clear();
+                isPendingSubmit = false;
+                document.getElementById('userProfile').style.display = 'none';
+                document.getElementById('in_name').value = '';
+                document.getElementById('in_room').value = '';
+                document.getElementById('in_id').value = '';
+                document.getElementById('modalTitle').innerText = '🔄 ลงชื่อบัญชีใหม่';
+                document.getElementById('modalSub').innerText = 'กรอกข้อมูลนักเรียนคนใหม่เพื่อเริ่มเรียน';
+                document.getElementById('loginModal').classList.add('active');
+            }
+        });
+    }
+
+    function confirmUser() {
+        const n = document.getElementById('in_name').value.trim();
+        const r = formatRoomValue(document.getElementById('in_room').value);
+        document.getElementById('in_room').value = r;
+        const id = document.getElementById('in_id').value.trim();
+
+        if (!n || !r || id.length !== 5) {
+            Swal.fire('ข้อมูลไม่ครบ!', 'กรุณากรอกชื่อ ห้อง และรหัสนักเรียน 5 หลัก', 'warning');
+            return;
+        }
+
+        localStorage.setItem('studentName', n);
+        localStorage.setItem('studentRoom', r);
+        localStorage.setItem('studentId', id);
+
+        document.getElementById('loginModal').classList.remove('active');
+        document.getElementById('userProfile').style.display = 'flex';
+        document.getElementById('p_name').innerText = n;
+        document.getElementById('p_room').innerText = r;
+        document.getElementById('p_id').innerText = id;
+
+        if (isPendingSubmit) {
+            isPendingSubmit = false;
+            submitScoreToSheet(currentScore);
+        }
+    }
+
+    function submitScoreToSheet(score) {
+        document.getElementById('scoreModal').classList.add('active');
+        document.getElementById('finalScoreText').innerText = score;
+        const stat = document.getElementById('saveStatus');
+        const playAgainBtn = document.getElementById('playAgainBtn');
+        playAgainBtn.disabled = true;
+
+        if (typeof QUIZ_CONFIG === 'undefined' || !QUIZ_CONFIG.SCRIPT_URL) {
+            stat.innerText = '❌ ไม่พบไฟล์ตั้งค่า (quiz-config.js)';
+            stat.style.color = '#b91c1c';
+            playAgainBtn.disabled = false;
+            return;
+        }
+
+        stat.innerText = '⏳ กำลังบันทึกคะแนนลงระบบ...';
+        stat.style.color = '#d97706';
+
+        fetch(QUIZ_CONFIG.SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: JSON.stringify({
+                name: localStorage.getItem('studentName'),
+                room: localStorage.getItem('studentRoom'),
+                studentId: "'" + localStorage.getItem('studentId'),
+                lesson: TOPIC_NAME,
+                score: score,
+                maxScore: ANSWERS.length
+            })
+        }).catch(e => console.error(e));
+
+        setTimeout(() => {
+            stat.innerText = '✅ บันทึกคะแนนลงระบบเรียบร้อย!';
+            stat.style.color = '#15803d';
+            playAgainBtn.disabled = false;
+        }, 1500);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        checkLoginStatus();
+        renderWordBank();
+        renderSlots();
+    });
+</script>
+</body>
+</html>

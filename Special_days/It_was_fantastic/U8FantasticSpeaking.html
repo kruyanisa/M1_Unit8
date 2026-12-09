@@ -471,7 +471,15 @@
             role: 'B',
             text: 'We ate pizza, sandwiches, crisps and pies.',
             th: 'พวกเรากินพิซซ่า แซนด์วิช มันฝรั่งทอดกรอบ และพาย',
-            requiredGroups: [['we'], ['ate', 'eight', 'eat'], ['pizza', 'pizzas'], ['sandwiches', 'sandwich'], ['crisps', 'crisp', 'chris', 'clips', 'scripts'], ['and'], ['pies', 'pie', 'pines']]
+            requiredGroups: [
+    ['we'],
+    ['ate', 'eight', 'eat'],
+    ['pizza', 'pizzas'],
+    ['sandwiches', 'sandwich'],
+    ['crisps', 'crisp', 'crips', 'cribs', 'chris', 'clips', 'scripts'],
+    ['and'],
+    ['pies', 'pie', 'pipe', 'pipes', 'pines', 'price']
+]
         },
         {
             role: 'A',
@@ -642,6 +650,27 @@
         }
     }
 
+    function editDistance(a, b) {
+        const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+        for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+        for (let i = 1; i <= a.length; i++) {
+            for (let j = 1; j <= b.length; j++) {
+                dp[i][j] = a[i - 1] === b[j - 1]
+                    ? dp[i - 1][j - 1]
+                    : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+            }
+        }
+        return dp[a.length][b.length];
+    }
+
+    function isSimilarWord(spokenWord, targetWord) {
+        if (spokenWord === targetWord) return true;
+        // คำสั้น 1-3 ตัว (เช่น how, did, you, eat) ต้องตรงเป๊ะ ไม่หยวน
+        if (targetWord.length < 4 || spokenWord.length < 4) return false;
+        const maxDist = targetWord.length >= 6 ? 2 : 1;
+        return editDistance(spokenWord, targetWord) <= maxDist;
+    }
+
     function isLineMatched(spoken, line) {
         const clean = spoken.toLowerCase()
             .replace(/you're/g, 'youre')
@@ -651,7 +680,11 @@
         const words = clean.split(' ').filter(Boolean);
 
         return line.requiredGroups.every(group =>
-            group.some(kw => kw.includes(' ') ? clean.includes(kw) : words.includes(kw))
+            group.some(kw =>
+                kw.includes(' ')
+                    ? clean.includes(kw)
+                    : words.some(w => isSimilarWord(w, kw))
+            )
         );
     }
 

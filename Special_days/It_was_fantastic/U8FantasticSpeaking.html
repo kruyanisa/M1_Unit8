@@ -673,7 +673,7 @@
 
     function isLineMatched(spoken, line) {
         const clean = spoken.toLowerCase()
-            .replace(/you're/g, 'youre')
+            .replace(/\b(v8|v 8|we 8|weight|wait)\b/g, 'we ate')
             .replace(/[^a-z0-9\s]/g, ' ')
             .replace(/\s+/g, ' ')
             .trim();

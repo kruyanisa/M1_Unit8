@@ -170,25 +170,52 @@
         .btn-sky { background: var(--sky); box-shadow: 0 4px 0 var(--sky-dark); }
         .btn-slate { background: var(--slate); box-shadow: 0 4px 0 var(--slate-dark); }
 
-        /* Dialogue Box */
+        /* Dialogue Box with Synced Highlight */
         .dialogue-card {
             background: #ffffff;
             border: 2.5px solid #fed7aa;
             border-radius: 22px;
-            padding: 16px;
+            padding: 14px;
             margin-bottom: 18px;
             display: flex;
             flex-direction: column;
-            gap: 9px;
+            gap: 6px;
         }
 
         .dialogue-line {
             display: flex;
             align-items: baseline;
             gap: 10px;
+            padding: 6px 10px;
+            border-radius: 14px;
             font-family: 'Prompt', sans-serif;
             font-size: clamp(14.5px, 3.8vw, 16.5px);
             line-height: 1.55;
+            cursor: pointer;
+            transition: background 0.18s ease, transform 0.15s ease;
+        }
+
+        .dialogue-line:hover {
+            background: #fffbeb;
+        }
+
+        .line-speech {
+            padding: 2px 7px;
+            border-radius: 8px;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        /* Active Spoken Line Highlight */
+        .dialogue-line.active-line {
+            background: #fefce8;
+            transform: translateX(4px);
+        }
+
+        .dialogue-line.active-line .line-speech {
+            background: #fde047;
+            color: #111827;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(250, 204, 21, 0.45);
         }
 
         .spk-tag {
@@ -209,8 +236,8 @@
             padding: 0 2px;
         }
         .show-clues .clue-mark {
-            background: #fef08a;
-            color: #991b1b;
+            background: #bbf7d0;
+            color: #065f46;
             font-weight: 700;
             text-decoration: underline;
             text-decoration-color: #0284c7;
@@ -385,7 +412,7 @@
         <div class="header-top">
             <div class="badge-unit">Unit 8e • Enjoy your meal!</div>
             <h1>🍔 Man &amp; Ann Dialogue</h1>
-            <p class="sub-note">ฟังและอ่านบทสนทนา แล้วเลือกคำตอบที่ถูกต้องทั้ง 2 ข้อ</p>
+            <p class="sub-note">ฟังและอ่านบทสนทนา (แตะประโยคเพื่อฟังซ้ำได้) แล้วเลือกคำตอบที่ถูกต้องทั้ง 2 ข้อ</p>
         </div>
 
         <!-- Audio Player -->
@@ -403,18 +430,18 @@
             </div>
         </div>
 
-        <!-- Dialogue Text -->
+        <!-- Synced Highlight Dialogue -->
         <div class="dialogue-card" id="dialogueCard">
-            <div class="dialogue-line"><span class="spk-tag spk-man">Man</span><span>Can I take your order?</span></div>
-            <div class="dialogue-line"><span class="spk-tag spk-ann">Ann</span><span><span class="clue-mark">I'd like a large cheeseburger</span>, please.</span></div>
-            <div class="dialogue-line"><span class="spk-tag spk-man">Man</span><span>Would you like anything to drink with that?</span></div>
-            <div class="dialogue-line"><span class="spk-tag spk-ann">Ann</span><span><span class="clue-mark">An orange juice</span>, please.</span></div>
-            <div class="dialogue-line"><span class="spk-tag spk-man">Man</span><span>Is that to eat-in or takeaway?</span></div>
-            <div class="dialogue-line"><span class="spk-tag spk-ann">Ann</span><span>Takeaway, please.</span></div>
-            <div class="dialogue-line"><span class="spk-tag spk-man">Man</span><span><span class="clue-mark">That's £3.89</span>, please.</span></div>
-            <div class="dialogue-line"><span class="spk-tag spk-ann">Ann</span><span>Here you are.</span></div>
-            <div class="dialogue-line"><span class="spk-tag spk-man">Man</span><span>Thank you. Enjoy your meal.</span></div>
-            <div class="dialogue-line"><span class="spk-tag spk-ann">Ann</span><span>Thank you.</span></div>
+            <div class="dialogue-line" data-idx="0" onclick="jumpToLine(0)"><span class="spk-tag spk-man">Man</span><span class="line-speech">Can I take your order?</span></div>
+            <div class="dialogue-line" data-idx="1" onclick="jumpToLine(1)"><span class="spk-tag spk-ann">Ann</span><span class="line-speech"><span class="clue-mark">I'd like a large cheeseburger</span>, please.</span></div>
+            <div class="dialogue-line" data-idx="2" onclick="jumpToLine(2)"><span class="spk-tag spk-man">Man</span><span class="line-speech">Would you like anything to drink with that?</span></div>
+            <div class="dialogue-line" data-idx="3" onclick="jumpToLine(3)"><span class="spk-tag spk-ann">Ann</span><span class="line-speech"><span class="clue-mark">An orange juice</span>, please.</span></div>
+            <div class="dialogue-line" data-idx="4" onclick="jumpToLine(4)"><span class="spk-tag spk-man">Man</span><span class="line-speech">Is that to eat-in or takeaway?</span></div>
+            <div class="dialogue-line" data-idx="5" onclick="jumpToLine(5)"><span class="spk-tag spk-ann">Ann</span><span class="line-speech">Takeaway, please.</span></div>
+            <div class="dialogue-line" data-idx="6" onclick="jumpToLine(6)"><span class="spk-tag spk-man">Man</span><span class="line-speech"><span class="clue-mark">That's £3.89</span>, please.</span></div>
+            <div class="dialogue-line" data-idx="7" onclick="jumpToLine(7)"><span class="spk-tag spk-ann">Ann</span><span class="line-speech">Here you are.</span></div>
+            <div class="dialogue-line" data-idx="8" onclick="jumpToLine(8)"><span class="spk-tag spk-man">Man</span><span class="line-speech">Thank you. Enjoy your meal.</span></div>
+            <div class="dialogue-line" data-idx="9" onclick="jumpToLine(9)"><span class="spk-tag spk-ann">Ann</span><span class="line-speech">Thank you.</span></div>
         </div>
 
         <!-- Quiz Section -->
@@ -456,6 +483,20 @@
 <script>
     const TOPIC_NAME = 'ม.1 Unit 8 Enjoy your meal! Man and Ann';
 
+    // ช่วงเวลา (วินาที) ของแต่ละบรรทัดใน ManAndAnn.mp3
+    const LINE_TIMINGS = [
+        { start: 0.00,  end: 1.85 },  // 0: Can I take your order?
+        { start: 1.85,  end: 4.80 },  // 1: I'd like a large cheeseburger, please.
+        { start: 4.80,  end: 7.55 },  // 2: Would you like anything to drink with that?
+        { start: 7.55,  end: 9.65 },  // 3: An orange juice, please.
+        { start: 9.65,  end: 12.15 }, // 4: Is that to eat-in or takeaway?
+        { start: 12.15, end: 14.05 }, // 5: Takeaway, please.
+        { start: 14.05, end: 17.05 }, // 6: That's £3.89, please.
+        { start: 17.05, end: 18.65 }, // 7: Here you are.
+        { start: 18.65, end: 21.05 }, // 8: Thank you. Enjoy your meal.
+        { start: 21.05, end: 23.50 }  // 9: Thank you.
+    ];
+
     const BASE_QUESTIONS = [
         {
             stem: '1. What is Ann ordering?',
@@ -479,6 +520,7 @@
 
     const audioEl = document.getElementById('audioEl');
     const seekBar = document.getElementById('seekBar');
+    const dialogueLines = document.querySelectorAll('.dialogue-line');
 
     let isSlow = false;
     let isTextVisible = true;
@@ -487,6 +529,7 @@
     let isSubmitted = false;
     let currentScore = 0;
     let isPendingSubmit = false;
+    let activeLineIdx = -1;
 
     // Web Audio API SFX
     function playSfx(type) {
@@ -530,6 +573,37 @@
         return `${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
+    // ================= LINE HIGHLIGHT SYNC =================
+    function highlightLine(idx) {
+        if (activeLineIdx === idx) return;
+        activeLineIdx = idx;
+        dialogueLines.forEach((el, i) => {
+            el.classList.toggle('active-line', i === idx);
+        });
+    }
+
+    function syncLineHighlight() {
+        const t = audioEl.currentTime;
+        if (audioEl.paused && t === 0) {
+            highlightLine(-1);
+            return;
+        }
+        let found = -1;
+        for (let i = 0; i < LINE_TIMINGS.length; i++) {
+            if (t >= LINE_TIMINGS[i].start && t < LINE_TIMINGS[i].end) {
+                found = i;
+                break;
+            }
+        }
+        highlightLine(found);
+    }
+
+    function jumpToLine(idx) {
+        audioEl.currentTime = LINE_TIMINGS[idx].start + 0.02;
+        highlightLine(idx);
+        audioEl.play().catch(() => {});
+    }
+
     // ================= AUDIO & DIALOGUE CONTROLS =================
     function togglePlay() {
         if (audioEl.paused) {
@@ -543,6 +617,7 @@
 
     function replayAudio() {
         audioEl.currentTime = 0;
+        highlightLine(0);
         audioEl.play().catch(() => {});
     }
 
@@ -558,9 +633,17 @@
         document.getElementById('toggleTextBtn').innerText = isTextVisible ? '👁️ ซ่อนบทสนทนา' : '📖 แสดงบทสนทนา';
     }
 
-    audioEl.addEventListener('play', () => { document.getElementById('playBtn').innerText = '⏸️ หยุดชั่วคราว'; });
-    audioEl.addEventListener('pause', () => { document.getElementById('playBtn').innerText = '▶️ เล่นเสียง'; });
-    audioEl.addEventListener('ended', () => { document.getElementById('playBtn').innerText = '▶️ เล่นเสียง'; });
+    audioEl.addEventListener('play', () => {
+        document.getElementById('playBtn').innerText = '⏸️ หยุดชั่วคราว';
+        syncLineHighlight();
+    });
+    audioEl.addEventListener('pause', () => {
+        document.getElementById('playBtn').innerText = '▶️ เล่นเสียง';
+    });
+    audioEl.addEventListener('ended', () => {
+        document.getElementById('playBtn').innerText = '▶️ เล่นเสียง';
+        highlightLine(-1);
+    });
     audioEl.addEventListener('loadedmetadata', () => {
         seekBar.max = audioEl.duration || 100;
         document.getElementById('durTime').innerText = formatTime(audioEl.duration);
@@ -568,8 +651,12 @@
     audioEl.addEventListener('timeupdate', () => {
         seekBar.value = audioEl.currentTime;
         document.getElementById('curTime').innerText = formatTime(audioEl.currentTime);
+        syncLineHighlight();
     });
-    seekBar.addEventListener('input', () => { audioEl.currentTime = parseFloat(seekBar.value); });
+    seekBar.addEventListener('input', () => {
+        audioEl.currentTime = parseFloat(seekBar.value);
+        syncLineHighlight();
+    });
 
     // ================= QUIZ LOGIC =================
     function initQuiz() {
@@ -651,7 +738,6 @@
         currentScore = score;
         playSfx(score === 2 ? 'ok' : 'no');
 
-        // แสดงและไฮไลต์จุดเฉลยในบทสนทนา
         isTextVisible = true;
         const dCard = document.getElementById('dialogueCard');
         dCard.style.display = 'flex';

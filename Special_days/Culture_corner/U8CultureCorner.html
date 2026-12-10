@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Culture Corner: Thanksgiving - Unit 8d</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+    <style>
+        :root {
+            --pumpkin: #ea580c;
+            --pumpkin-dark: #9a3412;
+            --amber: #d97706;
+            --amber-dark: #92400e;
+            --cranberry: #be123c;
+            --cranberry-dark: #881337;
+            --sage: #059669;
+            --sage-dark: #065f46;
+            --teal: #0d9488;
+            --teal-dark: #0f766e;
+            --slate: #64748b;
+            --slate-dark: #475569;
+            --ink: #1e293b;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            padding: 12px 12px 52px 12px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--ink);
+            background: linear-gradient(155deg, #fff7ed 0%, #fef3c7 48%, #ffedd5 100%);
+        }
+
+        /* Profile Bar */
+        .profile-bar {
+            width: 100%;
+            max-width: 800px;
+            font-size: clamp(12px, 3.2vw, 14px);
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid #fdba74;
+            padding: 8px 14px;
+            border-radius: 20px;
+            color: var(--pumpkin-dark);
+            font-weight: 700;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.12);
+        }
+
+        .btn-switch {
+            background: var(--cranberry);
+            color: #fff;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* Main Shell */
+        .card-shell {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.97);
+            border: 3px solid #fdba74;
+            border-radius: 28px;
+            padding: 18px;
+            box-shadow: 0 14px 32px rgba(154, 52, 18, 0.14);
+        }
+
+        .header-top { text-align: center; margin-bottom: 14px; }
+
+        .badge-unit {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--pumpkin), var(--amber));
+            color: #fff;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--pumpkin-dark);
+            font-size: clamp(22px, 5.5vw, 31px);
+            margin: 0 0 4px 0;
+        }
+
+        .sub-note {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Step Tabs */
+        .media-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 14px 0 12px 0;
+        }
+
+        .media-tab {
+            padding: 11px 10px;
+            border-radius: 16px;
+            border: 2.5px solid #e2e8f0;
+            background: #f8fafc;
+            color: #475569;
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(13px, 3.5vw, 15px);
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+            text-align: center;
+        }
+
+        .media-tab.active {
+            background: linear-gradient(135deg, #fff7ed, #ffedd5);
+            border-color: var(--pumpkin);
+            color: var(--pumpkin-dark);
+            box-shadow: 0 4px 0 #fdba74;
+        }
+
+        /* Stage & Overlay Subtitles */
+        .stage-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #1c1917;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 3px solid #fed7aa;
+            box-shadow: 0 10px 24px rgba(28, 25, 23, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .stage-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: opacity 0.35s ease;
+        }
+
+        .scene-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(28, 25, 23, 0.72);
+            color: #fef3c7;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Fullscreen Floating Controls (Strictly hidden outside fullscreen) */
+        .fs-controls {
+            display: none;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            gap: 6px;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.78);
+            padding: 6px 8px;
+            border-radius: 14px;
+            backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fs-btn {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .fs-btn:hover { background: rgba(255, 255, 255, 0.28); }
+        .fs-btn-exit { background: rgba(225, 29, 72, 0.85); }
+
+        /* Native & Pseudo Fullscreen States */
+        .stage-box:fullscreen,
+        .stage-box:-webkit-full-screen {
+            width: 100vw;
+            height: 100vh;
+            border-radius: 0;
+            border: none;
+            background: #0f172a;
+        }
+        .stage-box:fullscreen .fs-controls,
+        .stage-box:-webkit-full-screen .fs-controls {
+            display: flex;
+        }
+
+        .stage-box.pseudo-fs {
+            position: fixed !important;
+            inset: 0 !important;
+            width: 100vw !important;
+            height: 100dvh !important;
+            aspect-ratio: auto !important;
+            border-radius: 0 !important;
+            border: none !important;
+            z-index: 4000 !important;
+            background: #0f172a !important;
+            margin: 0 !important;
+        }
+        .stage-box.pseudo-fs .fs-controls {
+            display: flex;
+        }
+
+        /* Subtitle Overlay Bar */
+        .sub-overlay {
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            background: rgba(15, 23, 42, 0.82);
+            color: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 16px;
+            text-align: center;
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(14px, 3.6vw, 19px);
+            font-weight: 600;
+            line-height: 1.55;
+            backdrop-filter: blur(5px);
+            z-index: 20;
+            transition: opacity 0.2s;
+        }
+
+        .stage-box:fullscreen .sub-overlay,
+        .stage-box:-webkit-full-screen .sub-overlay,
+        .stage-box.pseudo-fs .sub-overlay {
+            font-size: clamp(18px, 3vw, 28px);
+            bottom: 24px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .sub-overlay.hidden-cc { display: none; }
+
+        .sub-word {
+            display: inline-block;
+            padding: 1px 4px;
+            margin: 0 1px;
+            border-radius: 6px;
+            transition: background 0.1s, color 0.1s, transform 0.1s;
+        }
+
+        .sub-word.active-word {
+            background: #f59e0b;
+            color: #1c1917;
+            transform: scale(1.06);
+        }
+
+        .sub-word.vocab-hit {
+            color: #fde047;
+            text-decoration: underline;
+            text-decoration-style: dotted;
+            text-underline-offset: 4px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .sub-word.vocab-hit.active-word {
+            color: #1c1917;
+            background: #fde047;
+        }
+
+        /* Vocab Popover */
+        #vocab-popover {
+            position: fixed;
+            display: none;
+            z-index: 9999;
+            background: #ffffff;
+            border: 3px solid var(--pumpkin);
+            border-radius: 18px;
+            padding: 12px 16px;
+            min-width: 210px;
+            max-width: 280px;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.35);
+            text-align: center;
+            font-family: 'Prompt', sans-serif;
+        }
+        #vocab-popover .vp-word {
+            font-family: 'Fredoka One', cursive;
+            font-size: 20px;
+            color: var(--pumpkin-dark);
+        }
+        #vocab-popover .vp-pos {
+            display: inline-block;
+            font-size: 11px;
+            background: #ffedd5;
+            color: #c2410c;
+            padding: 1px 8px;
+            border-radius: 999px;
+            font-weight: 700;
+            margin: 2px 0 6px 0;
+        }
+        #vocab-popover .vp-th {
+            font-size: 15px;
+            font-weight: 700;
+            color: #065f46;
+            margin-bottom: 8px;
+        }
+        #vocab-popover .vp-close {
+            background: #f1f5f9;
+            border: none;
+            border-radius: 10px;
+            padding: 4px 12px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+        }
+
+        /* Audio Controls Box */
+        .audio-panel {
+            background: #fffbeb;
+            border: 2px solid #fde68a;
+            border-radius: 18px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+        }
+
+        .seek-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--amber-dark);
+            margin-bottom: 10px;
+        }
+
+        .seek-row input[type="range"] {
+            flex: 1;
+            accent-color: var(--pumpkin);
+            cursor: pointer;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Tactile 3D Buttons */
+        .btn-3d {
+            padding: 9px 15px;
+            background: var(--pumpkin);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--pumpkin-dark);
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .btn-3d:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+        .btn-3d:disabled { background: #94a3b8; box-shadow: 0 4px 0 #64748b; cursor: not-allowed; opacity: 0.75; }
+
+        .btn-sage { background: var(--sage); box-shadow: 0 4px 0 var(--sage-dark); }
+        .btn-amber { background: var(--amber); box-shadow: 0 4px 0 var(--amber-dark); }
+        .btn-teal { background: var(--teal); box-shadow: 0 4px 0 var(--teal-dark); }
+        .btn-slate { background: var(--slate); box-shadow: 0 4px 0 var(--slate-dark); }
+
+        .vocab-tip {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: #b45309;
+            margin-top: 8px;
+        }
+
+        /* ================= QUIZ SECTION ================= */
+        .quiz-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            border-top: 2.5px dashed #fed7aa;
+            padding-top: 16px;
+            margin-bottom: 12px;
+        }
+
+        .quiz-title {
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(17px, 4.5vw, 20px);
+            font-weight: 700;
+            color: var(--pumpkin-dark);
+            margin: 0;
+        }
+
+        .score-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .leg-pill {
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .quiz-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .q-card {
+            background: #ffffff;
+            border: 2.5px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 14px 16px;
+            transition: border-color 0.2s;
+        }
+        .q-card.q-correct { border-color: var(--sage); background: #f0fdf4; }
+        .q-card.q-wrong { border-color: var(--cranberry); background: #fff1f2; }
+
+        .q-stem {
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(14.5px, 3.8vw, 16.5px);
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .q-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .q-options { grid-template-columns: 1fr; }
+        }
+
+        .q-opt {
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--ink);
+            font-family: 'Prompt', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.14s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .q-opt:hover:not(:disabled) { border-color: var(--pumpkin); background: #fff7ed; }
+        .q-opt.selected {
+            border-color: var(--pumpkin);
+            background: #ffedd5;
+            color: var(--pumpkin-dark);
+            font-weight: 700;
+            box-shadow: 0 3px 0 #fdba74;
+        }
+        .q-opt.ans-right {
+            border-color: var(--sage) !important;
+            background: #dcfce7 !important;
+            color: #065f46 !important;
+            font-weight: 700;
+        }
+        .q-opt.ans-wrong {
+            border-color: var(--cranberry) !important;
+            background: #ffe4e6 !important;
+            color: #9f1239 !important;
+        }
+
+        .q-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: #334155;
+            font-size: 12.5px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .q-opt.selected .q-badge { background: var(--pumpkin); color: #fff; }
+        .q-opt.ans-right .q-badge { background: var(--sage); color: #fff; }
+        .q-opt.ans-wrong .q-badge { background: var(--cranberry); color: #fff; }
+
+        .submit-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.25s;
+            padding: 15px;
+        }
+        .modal-overlay.active { visibility: visible; opacity: 1; }
+        .modal-box {
+            background: #fff;
+            padding: 26px 20px;
+            border-radius: 26px;
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+            border: 4px solid var(--pumpkin);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.22);
+        }
+        .modal-box input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 10px;
+            border: 2px solid #fed7aa;
+            border-radius: 14px;
+            text-align: center;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            outline: none;
+        }
+        .score-num {
+            font-family: 'Fredoka One', cursive;
+            font-size: 56px;
+            color: var(--pumpkin);
+            margin: 6px 0;
+            display: block;
+            line-height: 1;
+        }
+        .tier-badge {
+            display: inline-block;
+            font-family: 'Fredoka One', cursive;
+            font-size: 22px;
+            padding: 6px 18px;
+            border-radius: 999px;
+            margin: 6px 0 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- User Profile Bar -->
+    <div id="userProfile" class="profile-bar" style="display:none;">
+        <span>👤 <span id="p_name"></span> | 🏫 <span id="p_room"></span> | 🆔 <span id="p_id"></span></span>
+        <button class="btn-switch" onclick="switchAccount()">🔄 สลับบัญชี</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="card-shell">
+        <div class="header-top">
+            <div class="badge-unit">Unit 8d • Culture Corner</div>
+            <h1>🦃 Thanksgiving!</h1>
+            <p class="sub-note">1. ฟังประวัติ &amp; ลองทำ Quiz ➔ 2. กดแท็บฟังวิทยุเพื่อตรวจ/แก้คำตอบ ➔ 3. กดส่งคะแนน</p>
+        </div>
+
+        <!-- 2 Media Tabs -->
+        <div class="media-tabs">
+            <button id="tabHistory" class="media-tab active" onclick="switchTrack('history')">📖 1. ประวัติ Thanksgiving</button>
+            <button id="tabRadio" class="media-tab" onclick="switchTrack('radio')">📻 2. ฟังรายการวิทยุ (เช็กคำตอบ)</button>
+        </div>
+
+        <!-- Visual Stage with Synced Subtitles & Fullscreen -->
+        <div class="stage-box" id="stageBox">
+            <div class="scene-tag" id="sceneTag">📖 ประวัติ Thanksgiving</div>
+            <img id="stageImg" src="1parade.jpg" alt="Thanksgiving Scene">
+
+            <!-- Floating Fullscreen Bar (Hidden outside fullscreen) -->
+            <div class="fs-controls">
+                <button class="fs-btn" onclick="switchTrack('history')" title="ประวัติ">⏮️ ประวัติ</button>
+                <button class="fs-btn" id="fsPlayBtn" onclick="togglePlay()">▶️ เล่น</button>
+                <button class="fs-btn" onclick="switchTrack('radio')" title="วิทยุ">วิทยุ ⏭️</button>
+                <button class="fs-btn fs-btn-exit" onclick="exitFullscreen()">✕ ออก (Esc)</button>
+            </div>
+
+            <!-- Overlay Word-by-Word Subtitle -->
+            <div class="sub-overlay" id="subOverlay">กดปุ่ม ▶️ เล่นเสียง เพื่อฟังและอ่านซับไตเติลไปพร้อมกันครับ</div>
+        </div>
+
+        <!-- Audio Controls -->
+        <div class="audio-panel">
+            <div class="seek-row">
+                <span id="curTime">0:00</span>
+                <input type="range" id="seekBar" min="0" max="100" value="0" step="0.05">
+                <span id="durTime">0:00</span>
+            </div>
+            <div class="btn-row">
+                <button id="playBtn" class="btn-3d" onclick="togglePlay()">▶️ เล่นเสียง</button>
+                <button class="btn-3d btn-amber" onclick="replayAudio()">🔄 ฟังใหม่</button>
+                <button id="speedBtn" class="btn-3d btn-teal" onclick="toggleSpeed()">🐢 ปกติ (1x)</button>
+                <button id="ccBtn" class="btn-3d btn-slate" onclick="toggleCC()">💬 ซับ: เปิด</button>
+                <button class="btn-3d btn-sage" onclick="enterFullscreen()">⛶ เต็มจอ</button>
+            </div>
+            <div class="vocab-tip">💡 แตะคำที่มี <span style="text-decoration:underline; text-decoration-style:dotted;">เส้นประสีเหลือง</span> บนซับไตเติลเพื่อดูคำแปลภาษาไทย</div>
+        </div>
+
+        <!-- Quiz Section (5 Questions) -->
+        <div class="quiz-header">
+            <h2 class="quiz-title">📝 Thanksgiving Quiz (5 ข้อ)</h2>
+            <div class="score-legend">
+                <span class="leg-pill" style="background:#ffe4e6; color:#9f1239;">0–1 Oh dear!</span>
+                <span class="leg-pill" style="background:#fef3c7; color:#92400e;">2–3 Not bad!</span>
+                <span class="leg-pill" style="background:#dcfce7; color:#065f46;">4–5 Way to go!</span>
+            </div>
+        </div>
+
+        <div class="quiz-list" id="quizList"></div>
+
+        <div class="submit-area">
+            <button id="submitQuizBtn" class="btn-3d btn-sage" style="padding:12px 28px; font-size:16px;" onclick="submitQuiz()">✅ ส่งคำตอบ &amp; บันทึกคะแนน</button>
+            <button id="retryMainBtn" class="btn-3d btn-slate" style="display:none; padding:12px 24px; font-size:15px;" onclick="resetQuiz()">🔄 ทำแบบทดสอบใหม่อีกครั้ง</button>
+        </div>
+    </div>
+
+    <!-- Vocab Translation Popover -->
+    <div id="vocab-popover">
+        <div class="vp-word" id="vpWord"></div>
+        <div class="vp-pos" id="vpPos"></div>
+        <div class="vp-th" id="vpTh"></div>
+        <button class="vp-close" onclick="closePopover()">ปิด ✕</button>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audioEl" preload="auto"></audio>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-box">
+            <h2 id="modalTitle" style="color:var(--pumpkin-dark); margin:0 0 6px 0; font-family:'Prompt';">📝 ลงชื่อเข้าเรียน</h2>
+            <p id="modalSub" style="color:#64748b; font-weight:600; margin:0 0 12px 0; font-size:14px;">กรอกข้อมูลเพื่อเริ่มเรียนและบันทึกคะแนน</p>
+            <input type="text" id="in_name" placeholder="ชื่อ - นามสกุล">
+            <input type="text" id="in_room" placeholder="ชั้น/ห้อง (เช่น 1/1)">
+            <input type="text" id="in_id" placeholder="รหัสนักเรียน (5 หลัก)" maxlength="5">
+            <button class="btn-3d" style="width:100%;" onclick="confirmUser()">🚀 เริ่มเรียนเลย</button>
+        </div>
+    </div>
+
+    <!-- Score Modal -->
+    <div class="modal-overlay" id="scoreModal">
+        <div class="modal-box">
+            <h2 style="color:var(--pumpkin-dark); margin:0; font-family:'Prompt';">🦃 ผลคะแนน Thanksgiving</h2>
+            <span class="score-num"><span id="finalScoreText">0</span><span style="font-size:26px; color:#94a3b8;">/5</span></span>
+            <div id="tierBadge" class="tier-badge">Way to go!</div>
+            <div id="saveStatus" style="font-weight:700; font-size:14px; margin-bottom:14px; color:#d97706; min-height:20px;"></div>
+            <button id="playAgainBtn" class="btn-3d btn-sage" style="width:100%;" onclick="closeScoreModal()" disabled>👍 ตกลง / ดูเฉลย</button>
+        </div>
+    </div>
+
+<script>
+    const TOPIC_NAME = 'ม.1 Unit 8 Culture corner Read Listen then quiz';
+
+    // ================= VOCABULARY DICTIONARY (TAPPABLE ON SUBTITLES) =================
+    const VOCAB_DICT = {
+        'pilgrims':    { word: 'pilgrims',    pos: 'n.',   th: 'ชาวพิลกริม, ผู้แสวงบุญ / ผู้อพยพ' },
+        'travelled':   { word: 'travelled',   pos: 'v.',   th: 'เดินทาง (รูปอดีตของ travel)' },
+        'settled':     { word: 'settled',     pos: 'v.',   th: 'ตั้งรกราก, ตั้งถิ่นฐาน (รูปอดีตของ settle)' },
+        'successful':  { word: 'successful',  pos: 'adj.', th: 'ที่ประสบความสำเร็จ' },
+        'harvest':     { word: 'harvest',     pos: 'n.',   th: 'การเก็บเกี่ยว, ผลผลิตทางการเกษตร' },
+        'enough':      { word: 'enough',      pos: 'det.', th: 'เพียงพอ' },
+        'feast':       { word: 'feast',       pos: 'n.',   th: 'งานเลี้ยงฉลองขนาดใหญ่' },
+        'celebrated':  { word: 'celebrated',  pos: 'v.',   th: 'เฉลิมฉลอง (รูปอดีตของ celebrate)' },
+        'celebration': { word: 'celebration', pos: 'n.',   th: 'การเฉลิมฉลอง, งานฉลอง' },
+        'turkey':      { word: 'turkey',      pos: 'n.',   th: 'ไก่งวง' },
+        'pumpkin':     { word: 'pumpkin',     pos: 'n.',   th: 'ฟักทอง' },
+        'delicious':   { word: 'delicious',   pos: 'adj.', th: 'อร่อยมาก' },
+        'football':    { word: 'American football', pos: 'n.', th: 'กีฬาอเมริกันฟุตบอล' }
+    };
+
+    // ================= TRACK DATA (AUDIO + IMAGES + WORD TIMESTAMPS) =================
+    const TRACKS = {
+        history: {
+            label: '📖 ประวัติ Thanksgiving',
+            audio: 'ThanksgivingHis.mp3',
+            scenes: [
+                { time: 0.0,    img: '1parade.jpg',           tag: '📖 1/4 Thanksgiving Parade' },
+                { time: 0.33,   img: '2a_new_home.jpg',       tag: '📖 2/4 1620: A New Home' },
+                { time: 7.38,   img: '3ready_for_winter.jpg', tag: '📖 3/4 Harvest & Ready for Winter' },
+                { time: 14.28,  img: '4the_celebration.jpg',  tag: '📖 4/4 The First Thanksgiving Feast' },
+                { time: 17.75,  img: '1parade.jpg',           tag: '📖 That\'s how Thanksgiving started!' }
+            ],
+            segments: [
+                { start: 0.332, end: 6.547, words: [
+                    { word: "In", start: 0.332, end: 0.432 }, { word: "1620,", start: 0.713, end: 1.936 },
+                    { word: "pilgrims", start: 2.417, end: 3.099 }, { word: "from", start: 3.179, end: 3.339 },
+                    { word: "England", start: 3.52, end: 3.981 }, { word: "travelled", start: 4.201, end: 4.662 },
+                    { word: "to", start: 4.723, end: 4.843 }, { word: "America", start: 4.903, end: 5.484 },
+                    { word: "and", start: 5.685, end: 5.785 }, { word: "settled", start: 5.865, end: 6.246 },
+                    { word: "there.", start: 6.286, end: 6.547 }
+                ]},
+                { start: 7.389, end: 10.958, words: [
+                    { word: "One", start: 7.389, end: 7.509 }, { word: "year", start: 7.59, end: 7.85 },
+                    { word: "later,", start: 7.931, end: 8.372 }, { word: "they", start: 8.712, end: 8.893 },
+                    { word: "had", start: 8.933, end: 9.214 }, { word: "a", start: 9.234, end: 9.254 },
+                    { word: "successful", start: 9.454, end: 10.236 }, { word: "harvest.", start: 10.377, end: 10.958 }
+                ]},
+                { start: 11.6, end: 13.584, words: [
+                    { word: "There", start: 11.6, end: 11.78 }, { word: "was", start: 11.82, end: 11.94 },
+                    { word: "enough", start: 12.001, end: 12.241 }, { word: "food", start: 12.361, end: 12.782 },
+                    { word: "for", start: 12.883, end: 13.023 }, { word: "the", start: 13.043, end: 13.123 },
+                    { word: "winter.", start: 13.163, end: 13.584 }
+                ]},
+                { start: 14.286, end: 17.073, words: [
+                    { word: "The", start: 14.286, end: 14.386 }, { word: "pilgrims", start: 14.427, end: 15.028 },
+                    { word: "celebrated", start: 15.249, end: 15.89 }, { word: "this", start: 15.95, end: 16.171 },
+                    { word: "with", start: 16.331, end: 16.472 }, { word: "a", start: 16.532, end: 16.572 },
+                    { word: "feast.", start: 16.672, end: 17.073 }
+                ]},
+                { start: 17.755, end: 20.02, words: [
+                    { word: "That's", start: 17.755, end: 18.096 }, { word: "how", start: 18.196, end: 18.416 },
+                    { word: "Thanksgiving", start: 18.537, end: 19.359 }, { word: "started.", start: 19.539, end: 20.02 }
+                ]}
+            ]
+        },
+        radio: {
+            label: '📻 รายการวิทยุ (Radio Programme)',
+            audio: 'radio_programe.mp3',
+            scenes: [
+                { time: 0.0,    img: '1radio_programe.jpg', tag: '📻 1/3 On Air: Thanksgiving Special' },
+                { time: 11.59,  img: '2Thanksgiving.jpg',   tag: '📻 2/3 Family Celebration & Date' },
+                { time: 26.53,  img: '3Food_Football.jpg',  tag: '📻 3/3 Turkey Meal & American Football' }
+            ],
+            segments: [
+                { start: 0.251, end: 2.712, words: [
+                    { word: "Hello", start: 0.251, end: 0.771 }, { word: "and", start: 1.031, end: 1.171 },
+                    { word: "welcome", start: 1.311, end: 1.832 }, { word: "to", start: 1.912, end: 2.032 },
+                    { word: "the", start: 2.072, end: 2.172 }, { word: "show.", start: 2.292, end: 2.712 }
+                ]},
+                { start: 3.312, end: 10.494, words: [
+                    { word: "Today", start: 3.312, end: 3.792 }, { word: "we're", start: 3.892, end: 4.132 },
+                    { word: "going", start: 4.172, end: 4.432 }, { word: "to", start: 4.492, end: 4.572 },
+                    { word: "talk", start: 4.652, end: 5.033 }, { word: "about", start: 5.253, end: 5.573 },
+                    { word: "Thanksgiving,", start: 5.833, end: 6.653 }, { word: "a", start: 7.113, end: 7.173 },
+                    { word: "very", start: 7.253, end: 7.573 }, { word: "important", start: 7.733, end: 8.414 },
+                    { word: "celebration", start: 8.474, end: 9.254 }, { word: "in", start: 9.414, end: 9.494 },
+                    { word: "the", start: 9.534, end: 9.634 }, { word: "USA.", start: 9.834, end: 10.494 }
+                ]},
+                { start: 11.595, end: 19.957, words: [
+                    { word: "At", start: 11.595, end: 11.695 }, { word: "Thanksgiving,", start: 11.795, end: 12.475 },
+                    { word: "all", start: 12.995, end: 13.175 }, { word: "Americans", start: 13.255, end: 13.915 },
+                    { word: "get", start: 14.035, end: 14.235 }, { word: "together", start: 14.295, end: 14.756 },
+                    { word: "in", start: 14.856, end: 14.956 }, { word: "their", start: 15.016, end: 15.236 },
+                    { word: "homes", start: 15.296, end: 15.676 }, { word: "to", start: 15.976, end: 16.096 },
+                    { word: "say", start: 16.136, end: 16.376 }, { word: "thank", start: 16.536, end: 16.836 },
+                    { word: "you", start: 16.876, end: 17.056 }, { word: "for", start: 17.196, end: 17.316 },
+                    { word: "the", start: 17.356, end: 17.456 }, { word: "harvest", start: 17.516, end: 18.017 },
+                    { word: "and", start: 18.417, end: 18.557 }, { word: "for", start: 18.637, end: 18.757 },
+                    { word: "the", start: 18.797, end: 18.877 }, { word: "food", start: 18.977, end: 19.317 },
+                    { word: "they", start: 19.437, end: 19.617 }, { word: "eat.", start: 19.737, end: 19.957 }
+                ]},
+                { start: 20.857, end: 25.539, words: [
+                    { word: "Thanksgiving", start: 20.857, end: 21.558 }, { word: "Day", start: 21.618, end: 21.898 },
+                    { word: "is", start: 22.078, end: 22.178 }, { word: "always", start: 22.398, end: 22.878 },
+                    { word: "on", start: 23.038, end: 23.118 }, { word: "the", start: 23.158, end: 23.258 },
+                    { word: "fourth", start: 23.378, end: 23.718 }, { word: "Thursday", start: 23.898, end: 24.519 },
+                    { word: "in", start: 24.699, end: 24.819 }, { word: "November.", start: 24.939, end: 25.539 }
+                ]},
+                { start: 26.537, end: 28.919, words: [
+                    { word: "Of", start: 26.537, end: 26.617 }, { word: "course,", start: 26.717, end: 27.118 },
+                    { word: "Americans", start: 27.338, end: 27.958 }, { word: "love", start: 28.118, end: 28.439 },
+                    { word: "food.", start: 28.539, end: 28.919 }
+                ]},
+                { start: 29.32, end: 32.002, words: [
+                    { word: "They", start: 29.32, end: 29.52 }, { word: "eat", start: 29.64, end: 29.82 },
+                    { word: "a", start: 30.0, end: 30.04 }, { word: "lot", start: 30.22, end: 30.441 },
+                    { word: "of", start: 30.521, end: 30.581 }, { word: "food", start: 30.641, end: 30.961 },
+                    { word: "at", start: 31.141, end: 31.241 }, { word: "Thanksgiving.", start: 31.361, end: 32.002 }
+                ]},
+                { start: 32.623, end: 39.309, words: [
+                    { word: "They", start: 32.623, end: 32.783 }, { word: "usually", start: 32.983, end: 33.403 },
+                    { word: "eat", start: 33.563, end: 33.724 }, { word: "turkey", start: 33.884, end: 34.384 },
+                    { word: "with", start: 34.504, end: 34.644 }, { word: "potatoes,", start: 34.744, end: 35.485 },
+                    { word: "corn", start: 35.845, end: 36.246 }, { word: "and", start: 36.646, end: 36.786 },
+                    { word: "lots", start: 36.926, end: 37.207 }, { word: "of", start: 37.367, end: 37.447 },
+                    { word: "delicious", start: 37.547, end: 38.148 }, { word: "pumpkin", start: 38.288, end: 38.808 },
+                    { word: "pie.", start: 38.888, end: 39.309 }
+                ]},
+                { start: 40.089, end: 44.013, words: [
+                    { word: "Some", start: 40.089, end: 40.329 }, { word: "people", start: 40.39, end: 40.75 },
+                    { word: "even", start: 41.01, end: 41.25 }, { word: "call", start: 41.33, end: 41.631 },
+                    { word: "Thanksgiving", start: 41.731, end: 42.451 }, { word: "Day", start: 42.491, end: 42.772 },
+                    { word: "Turkey", start: 43.152, end: 43.632 }, { word: "Day.", start: 43.673, end: 44.013 }
+                ]},
+                { start: 44.994, end: 49.358, words: [
+                    { word: "After", start: 44.994, end: 45.254 }, { word: "dinner,", start: 45.294, end: 45.594 },
+                    { word: "many", start: 45.915, end: 46.215 }, { word: "American", start: 46.315, end: 46.835 },
+                    { word: "families", start: 46.935, end: 47.456 }, { word: "watch", start: 47.576, end: 47.876 },
+                    { word: "American", start: 48.056, end: 48.677 }, { word: "football.", start: 48.777, end: 49.358 }
+                ]}
+            ]
+        }
+    };
+
+    // ================= 5 QUIZ QUESTIONS =================
+    const QUIZ_DATA = [
+        {
+            stem: "1. At Thanksgiving Americans say 'thank you' for their ...",
+            options: ["food.", "country.", "family."],
+            answer: 0
+        },
+        {
+            stem: "2. Americans celebrate Thanksgiving on the ...",
+            options: ["4th Friday in October.", "4th Thursday in November.", "2nd Friday in November."],
+            answer: 1
+        },
+        {
+            stem: "3. A typical Thanksgiving meal is ...",
+            options: ["melon, chicken and pumpkin ice cream.", "turkey, potatoes, corn and pumpkin pie.", "pumpkin soup, hamburger, fries and carrot cake."],
+            answer: 1
+        },
+        {
+            stem: "4. Thanksgiving is sometimes called ...",
+            options: ["Pumpkin Day.", "Turkey Day.", "Harvest Day."],
+            answer: 1
+        },
+        {
+            stem: "5. At Thanksgiving American families watch ...",
+            options: ["basketball.", "baseball.", "American football."],
+            answer: 2
+        }
+    ];
+
+    const audioEl = document.getElementById('audioEl');
+    const seekBar = document.getElementById('seekBar');
+    const stageBox = document.getElementById('stageBox');
+    const stageImg = document.getElementById('stageImg');
+    const sceneTag = document.getElementById('sceneTag');
+    const subOverlay = document.getElementById('subOverlay');
+    const popover = document.getElementById('vocab-popover');
+
+    let currentTrackKey = 'history';
+    let currentSegIdx = -1;
+    let currentSceneImg = '';
+    let isSlow = false;
+    let isCCOn = true;
+
+    let userAnswers = Array(QUIZ_DATA.length).fill(null);
+    let quizSubmitted = false;
+    let currentScore = 0;
+    let isPendingSubmit = false;
+
+    // ================= SOUND EFFECTS =================
+    function playSfx(type) {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.type = type === 'ok' ? 'triangle' : (type === 'tap' ? 'sine' : 'sawtooth');
+            if (type === 'tap') {
+                osc.frequency.setValueAtTime(520, ctx.currentTime);
+                gain.gain.setValueAtTime(0.07, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.07);
+                return;
+            }
+            osc.frequency.setValueAtTime(type === 'ok' ? 587.33 : 220, ctx.currentTime);
+            if (type === 'ok') osc.frequency.setValueAtTime(880, ctx.currentTime + 0.1);
+            gain.gain.setValueAtTime(0.14, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.25);
+        } catch (e) {}
+    }
+
+    function formatTime(sec) {
+        if (isNaN(sec)) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    // ================= TRACK & MEDIA SYNC =================
+    function switchTrack(key) {
+        closePopover();
+        currentTrackKey = key;
+        currentSegIdx = -1;
+        const track = TRACKS[key];
+
+        document.getElementById('tabHistory').classList.toggle('active', key === 'history');
+        document.getElementById('tabRadio').classList.toggle('active', key === 'radio');
+
+        audioEl.pause();
+        audioEl.src = track.audio;
+        audioEl.playbackRate = isSlow ? 0.85 : 1.0;
+        audioEl.currentTime = 0;
+
+        seekBar.value = 0;
+        document.getElementById('curTime').innerText = '0:00';
+        document.getElementById('durTime').innerText = '0:00';
+        updatePlayButtons(false);
+
+        currentSceneImg = track.scenes[0].img;
+        stageImg.src = currentSceneImg;
+        sceneTag.innerText = track.scenes[0].tag;
+        subOverlay.innerHTML = key === 'history'
+            ? 'กด ▶️ เล่นเสียงเพื่อฟังประวัติ Thanksgiving (แตะคำเส้นประเพื่อแปล)'
+            : 'กด ▶️ เล่นเสียงเพื่อฟังรายการวิทยุ แล้วตรวจ/เปลี่ยนคำตอบด้านล่างได้เลย';
+    }
+
+    function updatePlayButtons(isPlaying) {
+        document.getElementById('playBtn').innerText = isPlaying ? '⏸️ หยุดชั่วคราว' : '▶️ เล่นเสียง';
+        document.getElementById('fsPlayBtn').innerText = isPlaying ? '⏸️ หยุด' : '▶️ เล่น';
+    }
+
+    function togglePlay() {
+        closePopover();
+        if (audioEl.paused) {
+            audioEl.play().catch(() => {
+                Swal.fire('ไม่พบไฟล์เสียง', `กรุณาตรวจสอบไฟล์ ${TRACKS[currentTrackKey].audio} ในโฟลเดอร์เดียวกันครับ`, 'info');
+            });
+        } else {
+            audioEl.pause();
+        }
+    }
+
+    function replayAudio() {
+        closePopover();
+        audioEl.currentTime = 0;
+        currentSegIdx = -1;
+        audioEl.play().catch(() => {});
+    }
+
+    function toggleSpeed() {
+        isSlow = !isSlow;
+        audioEl.playbackRate = isSlow ? 0.85 : 1.0;
+        document.getElementById('speedBtn').innerText = isSlow ? '🐢 ช้า (0.85x)' : '🐢 ปกติ (1x)';
+    }
+
+    function toggleCC() {
+        isCCOn = !isCCOn;
+        subOverlay.classList.toggle('hidden-cc', !isCCOn);
+        document.getElementById('ccBtn').innerText = isCCOn ? '💬 ซับ: เปิด' : '💬 ซับ: ปิด';
+    }
+
+    function syncStageAndSubtitles() {
+        const t = audioEl.currentTime;
+        const track = TRACKS[currentTrackKey];
+
+        // 1. Sync Scene Image
+        let targetScene = track.scenes[0];
+        for (let i = 0; i < track.scenes.length; i++) {
+            if (t >= track.scenes[i].time) targetScene = track.scenes[i];
+        }
+        if (currentSceneImg !== targetScene.img) {
+            currentSceneImg = targetScene.img;
+            stageImg.src = targetScene.img;
+        }
+        sceneTag.innerText = targetScene.tag;
+
+        // 2. Sync Active Segment
+        let segIdx = -1;
+        for (let i = 0; i < track.segments.length; i++) {
+            const s = track.segments[i];
+            if (t >= s.start - 0.12 && t <= s.end + 0.55) {
+                segIdx = i;
+                break;
+            }
+        }
+
+        if (segIdx !== -1 && segIdx !== currentSegIdx) {
+            currentSegIdx = segIdx;
+            renderSubtitleSegment(track.segments[segIdx]);
+        }
+
+        // 3. Highlight Active Word
+        if (currentSegIdx !== -1) {
+            const words = track.segments[currentSegIdx].words;
+            const spans = subOverlay.querySelectorAll('.sub-word');
+            spans.forEach((sp, idx) => {
+                const w = words[idx];
+                const isActive = w && t >= w.start - 0.05 && t <= w.end + 0.08;
+                sp.classList.toggle('active-word', isActive);
+            });
+        }
+    }
+
+    function renderSubtitleSegment(seg) {
+        subOverlay.innerHTML = '';
+        seg.words.forEach((wObj) => {
+            const sp = document.createElement('span');
+            sp.className = 'sub-word';
+            sp.innerText = wObj.word;
+
+            const cleanKey = wObj.word.toLowerCase().replace(/[^a-z]/g, '');
+            if (VOCAB_DICT[cleanKey]) {
+                sp.classList.add('vocab-hit');
+                sp.onclick = (ev) => {
+                    ev.stopPropagation();
+                    showVocabPopover(VOCAB_DICT[cleanKey], ev);
+                };
+            }
+            subOverlay.appendChild(sp);
+            subOverlay.appendChild(document.createTextNode(' '));
+        });
+    }
+
+    // ================= VOCAB POPOVER (FULLSCREEN-SAFE) =================
+    function showVocabPopover(entry, ev) {
+        audioEl.pause();
+
+        const fsHost = document.fullscreenElement || document.webkitFullscreenElement || document.body;
+        if (popover.parentNode !== fsHost) {
+            fsHost.appendChild(popover);
+        }
+
+        document.getElementById('vpWord').innerText = entry.word;
+        document.getElementById('vpPos').innerText = entry.pos;
+        document.getElementById('vpTh').innerText = entry.th;
+
+        popover.style.display = 'block';
+        popover.style.visibility = 'hidden';
+
+        const rect = popover.getBoundingClientRect();
+        const pad = 12;
+        let left = ev.clientX - rect.width / 2;
+        let top = ev.clientY - rect.height - 16;
+
+        if (left < pad) left = pad;
+        if (left + rect.width > window.innerWidth - pad) left = window.innerWidth - rect.width - pad;
+        if (top < pad) top = ev.clientY + 18;
+        if (top + rect.height > window.innerHeight - pad) top = window.innerHeight - rect.height - pad;
+
+        popover.style.left = `${left}px`;
+        popover.style.top = `${top}px`;
+        popover.style.visibility = 'visible';
+    }
+
+    function closePopover() {
+        popover.style.display = 'none';
+    }
+
+    document.addEventListener('click', (e) => {
+        if (popover.style.display === 'block' && !popover.contains(e.target) && !e.target.classList.contains('vocab-hit')) {
+            closePopover();
+        }
+    });
+
+    // ================= FULLSCREEN (NATIVE + PSEUDO FALLBACK) =================
+    function enterFullscreen() {
+        closePopover();
+        if (stageBox.requestFullscreen) {
+            stageBox.requestFullscreen().catch(() => stageBox.classList.add('pseudo-fs'));
+        } else if (stageBox.webkitRequestFullscreen) {
+            try { stageBox.webkitRequestFullscreen(); } catch (e) { stageBox.classList.add('pseudo-fs'); }
+        } else {
+            stageBox.classList.add('pseudo-fs');
+        }
+    }
+
+    function exitFullscreen() {
+        closePopover();
+        if (document.fullscreenElement) {
+            document.exitFullscreen().catch(() => {});
+        } else if (document.webkitFullscreenElement) {
+            document.webkitExitFullscreen();
+        }
+        stageBox.classList.remove('pseudo-fs');
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') exitFullscreen();
+    });
+
+    audioEl.addEventListener('play', () => updatePlayButtons(true));
+    audioEl.addEventListener('pause', () => updatePlayButtons(false));
+    audioEl.addEventListener('ended', () => updatePlayButtons(false));
+    audioEl.addEventListener('loadedmetadata', () => {
+        seekBar.max = audioEl.duration || 100;
+        document.getElementById('durTime').innerText = formatTime(audioEl.duration);
+    });
+    audioEl.addEventListener('timeupdate', () => {
+        seekBar.value = audioEl.currentTime;
+        document.getElementById('curTime').innerText = formatTime(audioEl.currentTime);
+        syncStageAndSubtitles();
+    });
+    seekBar.addEventListener('input', () => {
+        audioEl.currentTime = parseFloat(seekBar.value);
+        currentSegIdx = -1;
+        syncStageAndSubtitles();
+    });
+
+    // ================= QUIZ LOGIC =================
+    function renderQuiz() {
+        const list = document.getElementById('quizList');
+        list.innerHTML = '';
+        const letters = ['a', 'b', 'c'];
+
+        QUIZ_DATA.forEach((q, qIdx) => {
+            const card = document.createElement('div');
+            card.className = 'q-card';
+            card.id = `qCard${qIdx}`;
+
+            if (quizSubmitted) {
+                card.classList.add(userAnswers[qIdx] === q.answer ? 'q-correct' : 'q-wrong');
+            }
+
+            const stem = document.createElement('div');
+            stem.className = 'q-stem';
+            stem.innerText = q.stem;
+            card.appendChild(stem);
+
+            const optWrap = document.createElement('div');
+            optWrap.className = 'q-options';
+
+            q.options.forEach((optText, oIdx) => {
+                const btn = document.createElement('button');
+                btn.className = 'q-opt';
+                btn.disabled = quizSubmitted;
+
+                if (!quizSubmitted && userAnswers[qIdx] === oIdx) {
+                    btn.classList.add('selected');
+                }
+                if (quizSubmitted) {
+                    if (oIdx === q.answer) btn.classList.add('ans-right');
+                    else if (userAnswers[qIdx] === oIdx) btn.classList.add('ans-wrong');
+                }
+
+                btn.innerHTML = `<span class="q-badge">${letters[oIdx]}</span><span>${optText}</span>`;
+                btn.onclick = () => selectAnswer(qIdx, oIdx);
+                optWrap.appendChild(btn);
+            });
+
+            card.appendChild(optWrap);
+            list.appendChild(card);
+        });
+    }
+
+    function selectAnswer(qIdx, oIdx) {
+        if (quizSubmitted) return;
+        playSfx('tap');
+        userAnswers[qIdx] = oIdx;
+        renderQuiz();
+    }
+
+    function submitQuiz() {
+        if (userAnswers.includes(null)) {
+            Swal.fire('ยังตอบไม่ครบ!', 'กรุณาเลือกคำตอบให้ครบทั้ง 5 ข้อก่อนกดส่งนะครับ', 'warning');
+            return;
+        }
+
+        quizSubmitted = true;
+        let score = 0;
+        QUIZ_DATA.forEach((q, idx) => {
+            if (userAnswers[idx] === q.answer) score++;
+        });
+        currentScore = score;
+        playSfx(score >= 3 ? 'ok' : 'no');
+
+        renderQuiz();
+        document.getElementById('submitQuizBtn').style.display = 'none';
+        document.getElementById('retryMainBtn').style.display = 'inline-flex';
+
+        if (!localStorage.getItem('studentId')) {
+            isPendingSubmit = true;
+            document.getElementById('modalTitle').innerText = '📝 ลงชื่อเพื่อบันทึกคะแนน';
+            document.getElementById('modalSub').innerText = `คุณได้ ${currentScore}/5 คะแนน กรอกข้อมูลเพื่อส่งครู`;
+            document.getElementById('loginModal').classList.add('active');
+        } else {
+            submitScoreToSheet(currentScore);
+        }
+    }
+
+    function resetQuiz() {
+        quizSubmitted = false;
+        userAnswers = Array(QUIZ_DATA.length).fill(null);
+        document.getElementById('submitQuizBtn').style.display = 'inline-flex';
+        document.getElementById('retryMainBtn').style.display = 'none';
+        renderQuiz();
+    }
+
+    function closeScoreModal() {
+        document.getElementById('scoreModal').classList.remove('active');
+    }
+
+    function getScoreTier(score) {
+        if (score >= 4) return { text: '🎉 Way to go!', bg: '#dcfce7', color: '#065f46' };
+        if (score >= 2) return { text: '🙂 Not bad!',   bg: '#fef3c7', color: '#92400e' };
+        return                 { text: '😟 Oh dear!',   bg: '#ffe4e6', color: '#9f1239' };
+    }
+
+    // ================= LOGIN & GOOGLE SHEETS (MODE A: NUMERIC SCORE) =================
+    function formatRoomValue(val) {
+        const nums = val.match(/\d+/g);
+        if (nums && nums.length >= 2) return `ม.${nums[0]}/${nums[1]}`;
+        if (nums && nums.length === 1) return `ม.1/${nums[0]}`;
+        return val.trim();
+    }
+
+    document.getElementById('in_room').addEventListener('blur', function() {
+        this.value = formatRoomValue(this.value);
+    });
+
+    function checkLoginStatus() {
+        if (localStorage.getItem('studentId')) {
+            document.getElementById('userProfile').style.display = 'flex';
+            document.getElementById('p_name').innerText = localStorage.getItem('studentName');
+            document.getElementById('p_room').innerText = localStorage.getItem('studentRoom');
+            document.getElementById('p_id').innerText = localStorage.getItem('studentId');
+        } else {
+            document.getElementById('userProfile').style.display = 'none';
+            document.getElementById('loginModal').classList.add('active');
+        }
+    }
+
+    function switchAccount() {
+        Swal.fire({
+            title: '⚠️ สลับบัญชีผู้เล่น?',
+            text: 'ระบบจะล้างข้อมูลเดิมและเริ่มใหม่',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#be123c',
+            cancelButtonColor: '#94a3b8',
+            confirmButtonText: 'ตกลง',
+            cancelButtonText: 'ยกเลิก'
+        }).then((res) => {
+            if (res.isConfirmed) {
+                localStorage.clear();
+                isPendingSubmit = false;
+                document.getElementById('userProfile').style.display = 'none';
+                document.getElementById('in_name').value = '';
+                document.getElementById('in_room').value = '';
+                document.getElementById('in_id').value = '';
+                document.getElementById('modalTitle').innerText = '🔄 ลงชื่อบัญชีใหม่';
+                document.getElementById('modalSub').innerText = 'กรอกข้อมูลนักเรียนคนใหม่เพื่อเริ่มเรียน';
+                document.getElementById('loginModal').classList.add('active');
+            }
+        });
+    }
+
+    function confirmUser() {
+        const n = document.getElementById('in_name').value.trim();
+        const r = formatRoomValue(document.getElementById('in_room').value);
+        document.getElementById('in_room').value = r;
+        const id = document.getElementById('in_id').value.trim();
+
+        if (!n || !r || id.length !== 5) {
+            Swal.fire('ข้อมูลไม่ครบ!', 'กรุณากรอกชื่อ ห้อง และรหัสนักเรียน 5 หลัก', 'warning');
+            return;
+        }
+
+        localStorage.setItem('studentName', n);
+        localStorage.setItem('studentRoom', r);
+        localStorage.setItem('studentId', id);
+
+        document.getElementById('loginModal').classList.remove('active');
+        document.getElementById('userProfile').style.display = 'flex';
+        document.getElementById('p_name').innerText = n;
+        document.getElementById('p_room').innerText = r;
+        document.getElementById('p_id').innerText = id;
+
+        if (isPendingSubmit) {
+            isPendingSubmit = false;
+            submitScoreToSheet(currentScore);
+        }
+    }
+
+    function submitScoreToSheet(score) {
+        const tier = getScoreTier(score);
+        const badge = document.getElementById('tierBadge');
+        badge.innerText = tier.text;
+        badge.style.background = tier.bg;
+        badge.style.color = tier.color;
+
+        document.getElementById('finalScoreText').innerText = score;
+        document.getElementById('scoreModal').classList.add('active');
+
+        const stat = document.getElementById('saveStatus');
+        const playAgainBtn = document.getElementById('playAgainBtn');
+        playAgainBtn.disabled = true;
+
+        if (typeof QUIZ_CONFIG === 'undefined' || !QUIZ_CONFIG.SCRIPT_URL) {
+            stat.innerText = '❌ ไม่พบไฟล์ตั้งค่า (quiz-config.js)';
+            stat.style.color = '#b91c1c';
+            playAgainBtn.disabled = false;
+            return;
+        }
+
+        stat.innerText = '⏳ กำลังบันทึกคะแนนลงระบบ...';
+        stat.style.color = '#d97706';
+
+        fetch(QUIZ_CONFIG.SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: JSON.stringify({
+                name: localStorage.getItem('studentName'),
+                room: localStorage.getItem('studentRoom'),
+                studentId: "'" + localStorage.getItem('studentId'),
+                lesson: TOPIC_NAME,
+                score: score,
+                maxScore: QUIZ_DATA.length
+            })
+        }).catch(e => console.error(e));
+
+        setTimeout(() => {
+            stat.innerText = '✅ บันทึกคะแนนลงระบบเรียบร้อย!';
+            stat.style.color = '#15803d';
+            playAgainBtn.disabled = false;
+        }, 1500);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        checkLoginStatus();
+        switchTrack('history');
+        renderQuiz();
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cashier or Customer? - Unit 8e</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+    <style>
+        :root {
+            --tomato: #ef4444;
+            --tomato-dark: #b91c1c;
+            --mustard: #f59e0b;
+            --mustard-dark: #b45309;
+            --lettuce: #10b981;
+            --lettuce-dark: #047857;
+            --teal: #0d9488;
+            --teal-dark: #0f766e;
+            --sky: #0284c7;
+            --sky-dark: #0369a1;
+            --slate: #64748b;
+            --slate-dark: #475569;
+            --ink: #1e293b;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            padding: 12px 12px 48px 12px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--ink);
+            background: linear-gradient(155deg, #fffbeb 0%, #fef2f2 52%, #ecfdf5 100%);
+        }
+
+        /* Profile Bar */
+        .profile-bar {
+            width: 100%;
+            max-width: 780px;
+            font-size: clamp(12px, 3.2vw, 14px);
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid #fca5a5;
+            padding: 8px 14px;
+            border-radius: 20px;
+            color: #991b1b;
+            font-weight: 700;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);
+        }
+
+        .btn-switch {
+            background: var(--tomato);
+            color: #fff;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* Main Card */
+        .card-shell {
+            width: 100%;
+            max-width: 780px;
+            background: rgba(255, 255, 255, 0.97);
+            border: 3px solid #fde68a;
+            border-radius: 28px;
+            padding: 18px;
+            box-shadow: 0 14px 32px rgba(245, 158, 11, 0.14);
+        }
+
+        .header-top { text-align: center; margin-bottom: 14px; }
+
+        .badge-unit {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--tomato), var(--mustard));
+            color: #fff;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #991b1b;
+            font-size: clamp(21px, 5.4vw, 30px);
+            margin: 0 0 4px 0;
+        }
+
+        .sub-note {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Dialogue Audio Bar */
+        .dialogue-bar {
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border: 2px solid #fcd34d;
+            border-radius: 18px;
+            padding: 12px 14px;
+            margin: 14px 0 16px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dialogue-info {
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #92400e;
+        }
+
+        .now-playing {
+            font-size: 12.5px;
+            color: #0f766e;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* 3D Buttons */
+        .btn-3d {
+            padding: 9px 16px;
+            background: var(--tomato);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--tomato-dark);
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-3d:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+        .btn-3d:disabled { background: #94a3b8; box-shadow: 0 4px 0 #64748b; cursor: not-allowed; opacity: 0.75; }
+
+        .btn-lettuce { background: var(--lettuce); box-shadow: 0 4px 0 var(--lettuce-dark); }
+        .btn-mustard { background: var(--mustard); box-shadow: 0 4px 0 var(--mustard-dark); }
+        .btn-teal { background: var(--teal); box-shadow: 0 4px 0 var(--teal-dark); }
+        .btn-slate { background: var(--slate); box-shadow: 0 4px 0 var(--slate-dark); }
+
+        /* Sentence List */
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .item-row {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 10px;
+            background: #ffffff;
+            border: 2.5px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 12px 14px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .item-row.playing-now {
+            border-color: var(--teal);
+            background: #f0fdfa;
+        }
+        .item-row.is-correct {
+            border-color: var(--lettuce);
+            background: #f0fdf4;
+        }
+        .item-row.is-wrong {
+            border-color: var(--tomato);
+            background: #fff1f2;
+        }
+
+        @media (max-width: 580px) {
+            .item-row {
+                grid-template-columns: auto 1fr;
+            }
+            .select-wrap {
+                grid-column: 1 / -1;
+            }
+        }
+
+        .btn-spk {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: none;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 18px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 0 #7dd3fc;
+            transition: 0.1s;
+            flex-shrink: 0;
+        }
+        .btn-spk:active { transform: translateY(2px); box-shadow: none; }
+
+        .sentence-text {
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(15px, 4vw, 17.5px);
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.4;
+        }
+
+        .ans-tag {
+            display: none;
+            margin-top: 4px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #047857;
+        }
+
+        .select-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .role-select {
+            width: 100%;
+            min-width: 165px;
+            padding: 9px 12px;
+            border-radius: 14px;
+            border: 2.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--ink);
+            font-family: 'Prompt', sans-serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .role-select:focus { border-color: var(--mustard); background: #fffbeb; }
+        .role-select.chosen-cashier { border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; }
+        .role-select.chosen-customer { border-color: #f97316; background: #fff7ed; color: #c2410c; }
+        .role-select:disabled { opacity: 0.9; cursor: default; }
+
+        .submit-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.25s;
+            padding: 15px;
+        }
+        .modal-overlay.active { visibility: visible; opacity: 1; }
+        .modal-box {
+            background: #fff;
+            padding: 26px 20px;
+            border-radius: 26px;
+            text-align: center;
+            width: 100%;
+            max-width: 340px;
+            border: 4px solid var(--tomato);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        .modal-box input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 10px;
+            border: 2px solid #fca5a5;
+            border-radius: 14px;
+            text-align: center;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            outline: none;
+        }
+        .score-num {
+            font-family: 'Fredoka One', cursive;
+            font-size: 56px;
+            color: var(--tomato);
+            margin: 8px 0;
+            display: block;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- User Profile Bar -->
+    <div id="userProfile" class="profile-bar" style="display:none;">
+        <span>👤 <span id="p_name"></span> | 🏫 <span id="p_room"></span> | 🆔 <span id="p_id"></span></span>
+        <button class="btn-switch" onclick="switchAccount()">🔄 สลับบัญชี</button>
+    </div>
+
+    <!-- Main Shell -->
+    <div class="card-shell">
+        <div class="header-top">
+            <div class="badge-unit">Unit 8e • Enjoy your meal!</div>
+            <h1>🍔 Cashier or Customer?</h1>
+            <p class="sub-note">เลือกผู้พูดของแต่ละประโยคในร้านอาหาร (Cashier = พนักงาน / Customer = ลูกค้า)</p>
+        </div>
+
+        <!-- Dialogue Playback Bar (Uses existing line1.mp3 - line9.mp3) -->
+        <div class="dialogue-bar">
+            <div class="dialogue-info">
+                🎧 ฟังบทสนทนาทั้งหมด (เรียงลำดับจริง)
+                <div class="now-playing" id="nowPlayingText">กดปุ่มเพื่อฟังเสียงบทสนทนา หรือกด 🔊 ฟังทีละข้อ</div>
+            </div>
+            <button id="playAllBtn" class="btn-3d btn-teal" onclick="toggleDialoguePlay()">▶️ ฟังบทสนทนา</button>
+        </div>
+
+        <!-- 8 Dropdown Items -->
+        <div class="item-list" id="itemList"></div>
+
+        <!-- Action Buttons -->
+        <div class="submit-area">
+            <button id="checkBtn" class="btn-3d btn-lettuce" style="padding:12px 26px; font-size:16px;" onclick="checkAnswers()">✅ ตรวจคำตอบ &amp; ส่งคะแนน</button>
+            <button id="resetBtn" class="btn-3d btn-slate" style="display:none; padding:12px 24px; font-size:15px;" onclick="resetQuiz()">🔄 ทำใหม่อีกครั้ง</button>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audioEl" preload="auto"></audio>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-box">
+            <h2 id="modalTitle" style="color:#991b1b; margin:0 0 6px 0; font-family:'Prompt';">📝 ลงชื่อเข้าเรียน</h2>
+            <p id="modalSub" style="color:#64748b; font-weight:600; margin:0 0 12px 0; font-size:14px;">กรอกข้อมูลเพื่อเริ่มทำแบบฝึกหัดและบันทึกคะแนน</p>
+            <input type="text" id="in_name" placeholder="ชื่อ - นามสกุล">
+            <input type="text" id="in_room" placeholder="ชั้น/ห้อง (เช่น 1/1)">
+            <input type="text" id="in_id" placeholder="รหัสนักเรียน (5 หลัก)" maxlength="5">
+            <button class="btn-3d" style="width:100%;" onclick="confirmUser()">🚀 เริ่มทำเลย</button>
+        </div>
+    </div>
+
+    <!-- Score Modal -->
+    <div class="modal-overlay" id="scoreModal">
+        <div class="modal-box">
+            <h2 style="color:#991b1b; margin:0; font-family:'Prompt';">🎉 สรุปผลคะแนน</h2>
+            <p style="color:#64748b; font-weight:600; margin:6px 0 0 0; font-size:14px;">Cashier or Customer? (8 ข้อ)</p>
+            <span class="score-num"><span id="finalScoreText">0</span><span style="font-size:26px; color:#94a3b8;">/8</span></span>
+            <div id="saveStatus" style="font-weight:700; font-size:14px; margin-bottom:14px; color:#d97706; min-height:20px;"></div>
+            <button id="playAgainBtn" class="btn-3d btn-lettuce" style="width:100%;" onclick="closeScoreModal()" disabled>👍 ตกลง / ดูเฉลย</button>
+        </div>
+    </div>
+
+<script>
+    const TOPIC_NAME = 'ม.1 Unit 8 Enjoy your meal! Which cashier or customer';
+
+    // 8 Sentences matching Exercise 1b (reuse line1.mp3 - line8.mp3)
+    const ITEMS = [
+        { id: 1, file: 'line1.mp3', text: 'Takeaway, please.',                         answer: 'Customer' },
+        { id: 2, file: 'line2.mp3', text: 'Can I take your order?',                    answer: 'Cashier'  },
+        { id: 3, file: 'line3.mp3', text: "I'd like a large cheeseburger, please.",    answer: 'Customer' },
+        { id: 4, file: 'line4.mp3', text: 'Would you like anything to drink with that?', answer: 'Cashier' },
+        { id: 5, file: 'line5.mp3', text: 'Is that to eat-in or takeaway?',            answer: 'Cashier'  },
+        { id: 6, file: 'line6.mp3', text: 'Here you are.',                             answer: 'Cashier'  },
+        { id: 7, file: 'line7.mp3', text: 'An orange juice, please.',                  answer: 'Customer' },
+        { id: 8, file: 'line8.mp3', text: 'Enjoy your meal.',                          answer: 'Cashier'  }
+    ];
+
+    // Full conversation order using existing line1.mp3 - line9.mp3
+    const DIALOGUE_SEQ = [
+        { itemIdx: 1, file: 'line2.mp3', text: 'Can I take your order?' },
+        { itemIdx: 2, file: 'line3.mp3', text: "I'd like a large cheeseburger, please." },
+        { itemIdx: 3, file: 'line4.mp3', text: 'Would you like anything to drink with that?' },
+        { itemIdx: 6, file: 'line7.mp3', text: 'An orange juice, please.' },
+        { itemIdx: 4, file: 'line5.mp3', text: 'Is that to eat-in or takeaway?' },
+        { itemIdx: 0, file: 'line1.mp3', text: 'Takeaway, please.' },
+        { itemIdx: 5, file: 'line6.mp3', text: 'Here you are.' },
+        { itemIdx: -1, file: 'line9.mp3', text: 'Thank you.' },
+        { itemIdx: 7, file: 'line8.mp3', text: 'Enjoy your meal.' },
+        { itemIdx: -1, file: 'line9.mp3', text: 'Thank you.' }
+    ];
+
+    const audioEl = document.getElementById('audioEl');
+    let isChecked = false;
+    let currentScore = 0;
+    let isPendingSubmit = false;
+    let isPlayingAll = false;
+    let seqIdx = 0;
+
+    // Web Audio API SFX
+    function playSfx(type) {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.type = type === 'ok' ? 'triangle' : 'sawtooth';
+            osc.frequency.setValueAtTime(type === 'ok' ? 587.33 : 220, ctx.currentTime);
+            if (type === 'ok') osc.frequency.setValueAtTime(880, ctx.currentTime + 0.09);
+            gain.gain.setValueAtTime(0.14, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.24);
+        } catch (e) {}
+    }
+
+    function speakFallback(text, onEnd) {
+        if (!('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 0.92;
+        if (onEnd) u.onend = onEnd;
+        window.speechSynthesis.speak(u);
+    }
+
+    function clearPlayingHighlight() {
+        document.querySelectorAll('.item-row').forEach(r => r.classList.remove('playing-now'));
+    }
+
+    function stopAudio() {
+        isPlayingAll = false;
+        audioEl.pause();
+        audioEl.onended = null;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        clearPlayingHighlight();
+        document.getElementById('playAllBtn').innerText = '▶️ ฟังบทสนทนา';
+        document.getElementById('nowPlayingText').innerText = 'กดปุ่มเพื่อฟังเสียงบทสนทนา หรือกด 🔊 ฟังทีละข้อ';
+    }
+
+    function playSingle(idx) {
+        stopAudio();
+        const item = ITEMS[idx];
+        const row = document.getElementById(`row${idx}`);
+        if (row) row.classList.add('playing-now');
+
+        audioEl.src = item.file;
+        audioEl.currentTime = 0;
+        audioEl.onended = () => clearPlayingHighlight();
+        const p = audioEl.play();
+        if (p !== undefined) {
+            p.catch(() => speakFallback(item.text, clearPlayingHighlight));
+        }
+    }
+
+    function toggleDialoguePlay() {
+        if (isPlayingAll) {
+            stopAudio();
+            return;
+        }
+        isPlayingAll = true;
+        seqIdx = 0;
+        document.getElementById('playAllBtn').innerText = '⏹️ หยุดเล่น';
+        playNextDialogueLine();
+    }
+
+    function playNextDialogueLine() {
+        if (!isPlayingAll) return;
+        if (seqIdx >= DIALOGUE_SEQ.length) {
+            stopAudio();
+            return;
+        }
+
+        const step = DIALOGUE_SEQ[seqIdx];
+        clearPlayingHighlight();
+        if (step.itemIdx >= 0) {
+            const row = document.getElementById(`row${step.itemIdx}`);
+            if (row) row.classList.add('playing-now');
+        }
+        document.getElementById('nowPlayingText').innerText = `🔊 กำลังเล่น: "${step.text}"`;
+
+        const onDone = () => {
+            if (!isPlayingAll) return;
+            seqIdx++;
+            setTimeout(playNextDialogueLine, 350);
+        };
+
+        audioEl.src = step.file;
+        audioEl.currentTime = 0;
+        audioEl.onended = onDone;
+        const p = audioEl.play();
+        if (p !== undefined) {
+            p.catch(() => speakFallback(step.text, onDone));
+        }
+    }
+
+    // ================= RENDER ITEMS =================
+    function renderItems() {
+        const list = document.getElementById('itemList');
+        list.innerHTML = '';
+
+        ITEMS.forEach((item, idx) => {
+            const row = document.createElement('div');
+            row.className = 'item-row';
+            row.id = `row${idx}`;
+
+            row.innerHTML = `
+                <button class="btn-spk" onclick="playSingle(${idx})" title="ฟังเสียง">🔊</button>
+                <div>
+                    <div class="sentence-text">${idx + 1}. ${item.text}</div>
+                    <div class="ans-tag" id="ansTag${idx}"></div>
+                </div>
+                <div class="select-wrap">
+                    <select class="role-select" id="sel${idx}" onchange="onSelectChange(${idx})">
+                        <option value="">-- เลือกผู้พูด --</option>
+                        <option value="Cashier">🧑‍🍳 Cashier</option>
+                        <option value="Customer">🙋‍♂️ Customer</option>
+                    </select>
+                </div>
+            `;
+            list.appendChild(row);
+        });
+    }
+
+    function onSelectChange(idx) {
+        const sel = document.getElementById(`sel${idx}`);
+        sel.classList.remove('chosen-cashier', 'chosen-customer');
+        if (sel.value === 'Cashier') sel.classList.add('chosen-cashier');
+        if (sel.value === 'Customer') sel.classList.add('chosen-customer');
+    }
+
+    // ================= CHECK & RESET =================
+    function checkAnswers() {
+        for (let i = 0; i < ITEMS.length; i++) {
+            if (!document.getElementById(`sel${i}`).value) {
+                Swal.fire('ยังเลือกไม่ครบ!', 'กรุณาเลือก Cashier หรือ Customer ให้ครบทั้ง 8 ข้อก่อนตรวจนะครับ', 'warning');
+                return;
+            }
+        }
+
+        stopAudio();
+        isChecked = true;
+        let score = 0;
+
+        ITEMS.forEach((item, idx) => {
+            const sel = document.getElementById(`sel${idx}`);
+            const row = document.getElementById(`row${idx}`);
+            const tag = document.getElementById(`ansTag${idx}`);
+            sel.disabled = true;
+
+            if (sel.value === item.answer) {
+                score++;
+                row.classList.add('is-correct');
+                tag.style.color = '#047857';
+                tag.innerText = '✅ ถูกต้อง';
+            } else {
+                row.classList.add('is-wrong');
+                tag.style.color = '#b91c1c';
+                tag.innerText = `❌ เฉลย: ${item.answer}`;
+            }
+            tag.style.display = 'block';
+        });
+
+        currentScore = score;
+        playSfx(score >= 5 ? 'ok' : 'no');
+
+        document.getElementById('checkBtn').style.display = 'none';
+        document.getElementById('resetBtn').style.display = 'inline-flex';
+
+        if (!localStorage.getItem('studentId')) {
+            isPendingSubmit = true;
+            document.getElementById('modalTitle').innerText = '📝 ลงชื่อเพื่อบันทึกคะแนน';
+            document.getElementById('modalSub').innerText = `คุณได้ ${currentScore}/8 คะแนน กรอกข้อมูลเพื่อส่งครู`;
+            document.getElementById('loginModal').classList.add('active');
+        } else {
+            submitScoreToSheet(currentScore);
+        }
+    }
+
+    function resetQuiz() {
+        stopAudio();
+        isChecked = false;
+        document.getElementById('checkBtn').style.display = 'inline-flex';
+        document.getElementById('resetBtn').style.display = 'none';
+        renderItems();
+    }
+
+    function closeScoreModal() {
+        document.getElementById('scoreModal').classList.remove('active');
+    }
+
+    // ================= LOGIN & GOOGLE SHEETS =================
+    function formatRoomValue(val) {
+        const nums = val.match(/\d+/g);
+        if (nums && nums.length >= 2) return `ม.${nums[0]}/${nums[1]}`;
+        if (nums && nums.length === 1) return `ม.1/${nums[0]}`;
+        return val.trim();
+    }
+
+    document.getElementById('in_room').addEventListener('blur', function() {
+        this.value = formatRoomValue(this.value);
+    });
+
+    function checkLoginStatus() {
+        if (localStorage.getItem('studentId')) {
+            document.getElementById('userProfile').style.display = 'flex';
+            document.getElementById('p_name').innerText = localStorage.getItem('studentName');
+            document.getElementById('p_room').innerText = localStorage.getItem('studentRoom');
+            document.getElementById('p_id').innerText = localStorage.getItem('studentId');
+        } else {
+            document.getElementById('userProfile').style.display = 'none';
+            document.getElementById('loginModal').classList.add('active');
+        }
+    }
+
+    function switchAccount() {
+        Swal.fire({
+            title: '⚠️ สลับบัญชีผู้เล่น?',
+            text: 'ระบบจะล้างข้อมูลเดิมและเริ่มใหม่',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#ef4444',
+            cancelButtonColor: '#94a3b8',
+            confirmButtonText: 'ตกลง',
+            cancelButtonText: 'ยกเลิก'
+        }).then((res) => {
+            if (res.isConfirmed) {
+                localStorage.clear();
+                isPendingSubmit = false;
+                document.getElementById('userProfile').style.display = 'none';
+                document.getElementById('in_name').value = '';
+                document.getElementById('in_room').value = '';
+                document.getElementById('in_id').value = '';
+                document.getElementById('modalTitle').innerText = '🔄 ลงชื่อบัญชีใหม่';
+                document.getElementById('modalSub').innerText = 'กรอกข้อมูลนักเรียนคนใหม่เพื่อเริ่มเรียน';
+                document.getElementById('loginModal').classList.add('active');
+            }
+        });
+    }
+
+    function confirmUser() {
+        const n = document.getElementById('in_name').value.trim();
+        const r = formatRoomValue(document.getElementById('in_room').value);
+        document.getElementById('in_room').value = r;
+        const id = document.getElementById('in_id').value.trim();
+
+        if (!n || !r || id.length !== 5) {
+            Swal.fire('ข้อมูลไม่ครบ!', 'กรุณากรอกชื่อ ห้อง และรหัสนักเรียน 5 หลัก', 'warning');
+            return;
+        }
+
+        localStorage.setItem('studentName', n);
+        localStorage.setItem('studentRoom', r);
+        localStorage.setItem('studentId', id);
+
+        document.getElementById('loginModal').classList.remove('active');
+        document.getElementById('userProfile').style.display = 'flex';
+        document.getElementById('p_name').innerText = n;
+        document.getElementById('p_room').innerText = r;
+        document.getElementById('p_id').innerText = id;
+
+        if (isPendingSubmit) {
+            isPendingSubmit = false;
+            submitScoreToSheet(currentScore);
+        }
+    }
+
+    function submitScoreToSheet(score) {
+        document.getElementById('scoreModal').classList.add('active');
+        document.getElementById('finalScoreText').innerText = score;
+        const stat = document.getElementById('saveStatus');
+        const playAgainBtn = document.getElementById('playAgainBtn');
+        playAgainBtn.disabled = true;
+
+        if (typeof QUIZ_CONFIG === 'undefined' || !QUIZ_CONFIG.SCRIPT_URL) {
+            stat.innerText = '❌ ไม่พบไฟล์ตั้งค่า (quiz-config.js)';
+            stat.style.color = '#b91c1c';
+            playAgainBtn.disabled = false;
+            return;
+        }
+
+        stat.innerText = '⏳ กำลังบันทึกคะแนนลงระบบ...';
+        stat.style.color = '#d97706';
+
+        fetch(QUIZ_CONFIG.SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: JSON.stringify({
+                name: localStorage.getItem('studentName'),
+                room: localStorage.getItem('studentRoom'),
+                studentId: "'" + localStorage.getItem('studentId'),
+                lesson: TOPIC_NAME,
+                score: score,
+                maxScore: ITEMS.length
+            })
+        }).catch(e => console.error(e));
+
+        setTimeout(() => {
+            stat.innerText = '✅ บันทึกคะแนนลงระบบเรียบร้อย!';
+            stat.style.color = '#15803d';
+            playAgainBtn.disabled = false;
+        }, 1500);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        checkLoginStatus();
+        renderItems();
+    });
+</script>
+</body>
+</html>

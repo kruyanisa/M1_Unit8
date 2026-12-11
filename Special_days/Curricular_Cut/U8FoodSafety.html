@@ -244,7 +244,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            transition: background 0.12s;
+            transition: background 0.08s;
         }
         .sec-dos .sec-banner { background: #dcfce7; color: #14532d; }
         .sec-donts .sec-banner { background: #fee2e2; color: #7f1d1d; }
@@ -273,7 +273,7 @@
             font-size: clamp(14px, 3.6vw, 16px);
             font-weight: 500;
             line-height: 1.75;
-            transition: background 0.08s, border-color 0.08s, transform 0.08s;
+            transition: background 0.06s, border-color 0.06s, transform 0.06s;
         }
 
         .sentence-row.speaking-now {
@@ -441,8 +441,8 @@
         <div class="audio-box">
             <div class="seek-row">
                 <span id="curTime">0:00</span>
-                <input type="range" id="seekBar" min="0" max="59" value="0" step="0.05">
-                <span id="durTime">0:58</span>
+                <input type="range" id="seekBar" min="0" max="65" value="0" step="0.05">
+                <span id="durTime">1:04</span>
             </div>
             <div class="btn-row">
                 <button id="playBtn" class="btn-3d btn-sky" onclick="togglePlay()">▶️ เล่นเสียงทั้งหมด</button>
@@ -514,24 +514,24 @@
 <script>
     const TOPIC_NAME = 'ม.1 Unit 8 Curricular Cut Food safety';
 
-    // ================= 13 ITEMS WITH EXACT TIMINGS FROM FoodSafety.mp3 =================
+    // ================= EXACT SENTENCE TIMINGS FROM FoodSafety.json =================
     const ITEMS = [
         // DOS (0..6)
-        { group: 'dos',   start: 2.90,  end: 6.60,  before: 'Check ',                          answer: 'expiration',    after: ' date when buying packaged food.' },
-        { group: 'dos',   start: 6.60,  end: 10.60, before: 'Put ',                            answer: 'refrigerated',  after: ' food in your shopping cart last.' },
-        { group: 'dos',   start: 10.60, end: 14.50, before: 'Place meat in plastic bags to prevent ', answer: 'leakage', after: '.' },
-        { group: 'dos',   start: 14.50, end: 18.40, before: 'Check eggs are not ',             answer: 'cracked',       after: ' before buying them.' },
-        { group: 'dos',   start: 18.40, end: 22.90, before: 'Cook raw meat, ',                 answer: 'poultry',       after: ' or fish within 2 days.' },
-        { group: 'dos',   start: 22.90, end: 27.60, before: 'Wash all ',                       answer: 'fruit',         after: ' and vegetables to remove pesticides or dirt.' },
-        { group: 'dos',   start: 27.60, end: 33.65, before: 'Wash your hands after handling ', answer: 'raw',           after: ' meat, poultry, fish or eggs.' },
+        { group: 'dos',   start: 4.014,  end: 7.236,  before: 'Check ',                          answer: 'expiration',    after: ' date when buying packaged food.' },
+        { group: 'dos',   start: 8.356,  end: 11.659, before: 'Put ',                            answer: 'refrigerated',  after: ' food in your shopping cart last.' },
+        { group: 'dos',   start: 12.799, end: 16.402, before: 'Place meat in plastic bags to prevent ', answer: 'leakage', after: '.' },
+        { group: 'dos',   start: 17.542, end: 20.584, before: 'Check eggs are not ',             answer: 'cracked',       after: ' before buying them.' },
+        { group: 'dos',   start: 21.745, end: 25.748, before: 'Cook raw meat, ',                 answer: 'poultry',       after: ' or fish within 2 days.' },
+        { group: 'dos',   start: 26.908, end: 31.431, before: 'Wash all ',                       answer: 'fruit',         after: ' and vegetables to remove pesticides or dirt.' },
+        { group: 'dos',   start: 32.431, end: 37.775, before: 'Wash your hands after handling ', answer: 'raw',           after: ' meat, poultry, fish or eggs.' },
 
         // DON'TS (7..12)
-        { group: 'donts', start: 35.10, end: 38.40, before: 'Buy fruit with ',                 answer: 'broken',        after: ' skin.' },
-        { group: 'donts', start: 38.40, end: 41.70, before: 'Buy ',                            answer: 'unpasteurised', after: ' juices.' },
-        { group: 'donts', start: 41.70, end: 45.20, before: 'Buy ',                            answer: 'pre-stuffed',   after: ' turkeys or chickens.' },
-        { group: 'donts', start: 45.20, end: 49.90, before: 'Let eggs ',                       answer: 'sit',           after: ' at room temperature for more than two hours.' },
-        { group: 'donts', start: 49.90, end: 54.40, before: 'Leave leftovers out for too long at room ', answer: 'temperature', after: '.' },
-        { group: 'donts', start: 54.40, end: 58.60, before: 'Put aluminium ',                  answer: 'foil',          after: ' in the microwave.' }
+        { group: 'donts', start: 40.977, end: 42.998, before: 'Buy fruit with ',                 answer: 'broken',        after: ' skin.' },
+        { group: 'donts', start: 44.159, end: 46.280, before: 'Buy ',                            answer: 'unpasteurised', after: ' juices.' },
+        { group: 'donts', start: 47.441, end: 50.022, before: 'Buy ',                            answer: 'pre-stuffed',   after: ' turkeys or chickens.' },
+        { group: 'donts', start: 51.243, end: 55.406, before: 'Let eggs ',                       answer: 'sit',           after: ' at room temperature for more than two hours.' },
+        { group: 'donts', start: 56.629, end: 60.231, before: 'Leave leftovers out for too long at room ', answer: 'temperature', after: '.' },
+        { group: 'donts', start: 61.297, end: 64.135, before: 'Put aluminium ',                  answer: 'foil',          after: ' in the microwave.' }
     ];
 
     const audioEl = document.getElementById('audioEl');
@@ -611,18 +611,19 @@
             return;
         }
 
-        if (t >= 1.60 && t < 2.90) {
+        // หัวข้อ Dos (2.272 - 2.693) และ Don'ts (39.276 - 39.716)
+        if (t >= 2.272 && t <= 3.10) {
             setHighlightState('headDos');
             return;
         }
-        if (t >= 33.65 && t < 35.10) {
+        if (t >= 39.276 && t <= 40.15) {
             setHighlightState('headDonts');
             return;
         }
 
         let found = '';
         for (let i = 0; i < ITEMS.length; i++) {
-            if (t >= ITEMS[i].start && t < ITEMS[i].end) {
+            if (t >= ITEMS[i].start && t <= ITEMS[i].end + 0.25) {
                 found = `row_${i}`;
                 break;
             }
@@ -672,7 +673,7 @@
             targetSlotIdx = idx;
             renderAll();
         }
-        audioEl.currentTime = ITEMS[idx].start + 0.02;
+        audioEl.currentTime = ITEMS[idx].start;
         syncSentenceHighlight();
         audioEl.play().catch(() => {});
     }
@@ -697,7 +698,7 @@
         setHighlightState('');
     });
     audioEl.addEventListener('loadedmetadata', () => {
-        seekBar.max = audioEl.duration || 59;
+        seekBar.max = audioEl.duration || 65;
         document.getElementById('durTime').innerText = formatTime(audioEl.duration);
     });
     seekBar.addEventListener('input', () => {
@@ -825,7 +826,6 @@
         }
         if (slotIdx === -1) return;
 
-        // ถ้าช่องนั้นมีคำเดิมอยู่ ให้คืนกลับคลังก่อน
         if (slotValues[slotIdx] !== null) {
             wordBank[slotValues[slotIdx].bankIdx].used = false;
         }
@@ -842,7 +842,6 @@
     function handleSlotClick(idx) {
         if (isSubmitted) return;
         if (slotValues[idx] !== null) {
-            // คืนคำกลับเข้าคลัง และตั้งช่องนี้เป็นเป้าหมายถัดไป
             playSfx('tap');
             wordBank[slotValues[idx].bankIdx].used = false;
             slotValues[idx] = null;

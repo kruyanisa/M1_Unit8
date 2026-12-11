@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Food Safety: Dos or Don'ts - Unit 8f</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+    <style>
+        :root {
+            --do-green: #16a34a;
+            --do-dark: #15803d;
+            --dont-red: #dc2626;
+            --dont-dark: #991b1b;
+            --amber: #f59e0b;
+            --amber-dark: #b45309;
+            --teal: #0d9488;
+            --teal-dark: #0f766e;
+            --sky: #0284c7;
+            --sky-dark: #0369a1;
+            --slate: #64748b;
+            --slate-dark: #475569;
+            --ink: #1e293b;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            padding: 12px 12px 48px 12px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--ink);
+            background: linear-gradient(155deg, #ecfdf5 0%, #fffbeb 50%, #fef2f2 100%);
+            overflow-x: hidden;
+        }
+
+        /* Profile Bar */
+        .profile-bar {
+            width: 100%;
+            max-width: 640px;
+            font-size: clamp(12px, 3.2vw, 14px);
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid #86efac;
+            padding: 8px 14px;
+            border-radius: 20px;
+            color: var(--do-dark);
+            font-weight: 700;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.1);
+        }
+
+        .btn-switch {
+            background: var(--dont-red);
+            color: #fff;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* Main Container */
+        .card-shell {
+            width: 100%;
+            max-width: 640px;
+            background: rgba(255, 255, 255, 0.98);
+            border: 3px solid #fde68a;
+            border-radius: 28px;
+            padding: 18px 16px 22px 16px;
+            box-shadow: 0 14px 32px rgba(180, 83, 9, 0.12);
+        }
+
+        .header-top { text-align: center; margin-bottom: 12px; }
+
+        .badge-unit {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--do-green), var(--dont-red));
+            color: #fff;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--ink);
+            font-size: clamp(23px, 5.8vw, 31px);
+            margin: 0 0 3px 0;
+        }
+
+        .sub-note {
+            font-size: 13.5px;
+            color: #64748b;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Stats & Progress */
+        .hud-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hud-pill {
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #334155;
+        }
+        .hud-score { background: #dcfce7; color: #15803d; }
+        .hud-combo { background: #fef3c7; color: #b45309; transition: transform 0.15s; }
+        .hud-combo.pop { transform: scale(1.16); }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--do-green), var(--amber));
+            transition: width 0.3s ease;
+        }
+
+        /* 3D Buttons */
+        .btn-3d {
+            padding: 11px 16px;
+            background: var(--do-green);
+            color: #fff;
+            border: none;
+            border-radius: 16px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--do-dark);
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-3d:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+        .btn-3d:disabled { background: #94a3b8; box-shadow: 0 4px 0 #64748b; cursor: not-allowed; opacity: 0.7; }
+
+        .btn-dont { background: var(--dont-red); box-shadow: 0 5px 0 var(--dont-dark); }
+        .btn-sky  { background: var(--sky); box-shadow: 0 4px 0 var(--sky-dark); }
+        .btn-amber { background: var(--amber); box-shadow: 0 4px 0 var(--amber-dark); }
+        .btn-teal { background: var(--teal); box-shadow: 0 4px 0 var(--teal-dark); }
+
+        /* ================= SWIPE CARD STAGE ================= */
+        .deck-stage {
+            position: relative;
+            width: 100%;
+            min-height: 255px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            perspective: 900px;
+        }
+
+        .swipe-card {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            min-height: 245px;
+            background: #ffffff;
+            border: 3px solid #cbd5e1;
+            border-radius: 26px;
+            padding: 20px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+            cursor: grab;
+            user-select: none;
+            touch-action: pan-y;
+            transition: transform 0.22s ease, opacity 0.22s ease, border-color 0.2s, background 0.2s;
+        }
+        .swipe-card.dragging {
+            cursor: grabbing;
+            transition: none;
+        }
+        .swipe-card.fly-left {
+            transform: translateX(-130%) rotate(-18deg) !important;
+            opacity: 0;
+        }
+        .swipe-card.fly-right {
+            transform: translateX(130%) rotate(18deg) !important;
+            opacity: 0;
+        }
+        .swipe-card.state-ok {
+            border-color: var(--do-green);
+            background: #f0fdf4;
+        }
+        .swipe-card.state-no {
+            border-color: var(--dont-red);
+            background: #fff1f2;
+        }
+
+        /* Drag Stamp Badges */
+        .drag-stamp {
+            position: absolute;
+            top: 16px;
+            padding: 4px 14px;
+            border-radius: 12px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 20px;
+            letter-spacing: 1px;
+            opacity: 0;
+            pointer-events: none;
+            border: 3px solid currentColor;
+            transition: opacity 0.08s;
+        }
+        .stamp-do {
+            left: 16px;
+            color: var(--do-green);
+            background: rgba(240, 253, 244, 0.92);
+            transform: rotate(-10deg);
+        }
+        .stamp-dont {
+            right: 16px;
+            color: var(--dont-red);
+            background: rgba(254, 242, 242, 0.92);
+            transform: rotate(10deg);
+        }
+
+        .card-emoji {
+            font-size: 46px;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .card-sentence {
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(17.5px, 4.6vw, 22px);
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.45;
+            margin-bottom: 14px;
+        }
+
+        .btn-listen-card {
+            padding: 7px 16px;
+            border-radius: 999px;
+            border: 2px solid #7dd3fc;
+            background: #f0f9ff;
+            color: var(--sky-dark);
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.12s;
+        }
+        .btn-listen-card:hover { background: #e0f2fe; }
+        .btn-listen-card.playing {
+            background: var(--sky);
+            border-color: var(--sky-dark);
+            color: #fff;
+        }
+
+        .swipe-hint {
+            font-size: 12.5px;
+            color: #94a3b8;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        /* Action Buttons (Don't / Do) */
+        .sort-btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-choice {
+            padding: 14px 10px;
+            font-size: clamp(15px, 4vw, 18px);
+            border-radius: 18px;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .btn-choice small {
+            font-size: 12px;
+            font-weight: 600;
+            opacity: 0.92;
+        }
+
+        /* Feedback Box after Answer */
+        .feedback-panel {
+            display: none;
+            margin-top: 14px;
+            border-radius: 18px;
+            padding: 13px 15px;
+            text-align: center;
+            font-family: 'Prompt', sans-serif;
+            animation: fadeUp 0.2s ease;
+        }
+        .feedback-panel.fb-ok {
+            background: #dcfce7;
+            border: 2px solid var(--do-green);
+            color: #14532d;
+        }
+        .feedback-panel.fb-no {
+            background: #fee2e2;
+            border: 2px solid var(--dont-red);
+            color: #7f1d1d;
+        }
+
+        .fb-verdict {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .fb-th {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Review Summary List */
+        .review-box {
+            display: none;
+            margin-top: 10px;
+        }
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 12px 0 16px 0;
+        }
+        .review-item {
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 2px solid #e2e8f0;
+            background: #f8fafc;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .review-item.rv-ok { border-color: #86efac; background: #f0fdf4; }
+        .review-item.rv-no { border-color: #fca5a5; background: #fff1f2; }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.25s;
+            padding: 15px;
+        }
+        .modal-overlay.active { visibility: visible; opacity: 1; }
+        .modal-box {
+            background: #fff;
+            padding: 26px 20px;
+            border-radius: 26px;
+            text-align: center;
+            width: 100%;
+            max-width: 340px;
+            border: 4px solid var(--do-green);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        .modal-box input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 10px;
+            border: 2px solid #86efac;
+            border-radius: 14px;
+            text-align: center;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            outline: none;
+        }
+        .score-num {
+            font-family: 'Fredoka One', cursive;
+            font-size: 56px;
+            color: var(--do-dark);
+            margin: 8px 0;
+            display: block;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- User Profile Bar -->
+    <div id="userProfile" class="profile-bar" style="display:none;">
+        <span>👤 <span id="p_name"></span> | 🏫 <span id="p_room"></span> | 🆔 <span id="p_id"></span></span>
+        <button class="btn-switch" onclick="switchAccount()">🔄 สลับบัญชี</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="card-shell">
+        <div class="header-top">
+            <div class="badge-unit">Unit 8f • Food Safety Quick Sort</div>
+            <h1>🥗 Dos or Don'ts?</h1>
+            <p class="sub-note">ฟังและอ่านพฤติกรรมความปลอดภัยด้านอาหาร แล้วแยกฝั่งให้ถูกทั้ง 13 การ์ด</p>
+        </div>
+
+        <!-- START VIEW -->
+        <div id="startView" style="text-align:center; padding:18px 8px;">
+            <div style="font-size:58px; margin-bottom:8px;">🃏</div>
+            <p style="font-family:'Prompt'; font-size:15px; font-weight:600; color:#475569; margin:0 0 18px 0; line-height:1.6;">
+                👈 ปัดซ้าย หรือ กด <b>❌ Don't</b> (ไม่ควรทำ)<br>
+                👉 ปัดขวา หรือ กด <b>✅ Do</b> (ควรทำ)<br>
+                ทำครบ 13 การ์ด ระบบบันทึกคะแนนส่งครูอัตโนมัติครับ
+            </p>
+            <button class="btn-3d" style="padding:13px 30px; font-size:16.5px;" onclick="startGame()">🚀 เริ่มแยกการ์ดเลย</button>
+        </div>
+
+        <!-- PLAY VIEW -->
+        <div id="playView" style="display:none;">
+            <div class="hud-row">
+                <span class="hud-pill" id="hudCardNum">การ์ด 1 / 13</span>
+                <span class="hud-pill hud-combo" id="hudCombo">🔥 คอมโบ: 0</span>
+                <span class="hud-pill hud-score" id="hudScore">⭐ คะแนน: 0</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="deck-stage">
+                <div class="swipe-card" id="swipeCard">
+                    <div class="drag-stamp stamp-do" id="stampDo">✅ DO</div>
+                    <div class="drag-stamp stamp-dont" id="stampDont">❌ DON'T</div>
+
+                    <div class="card-emoji" id="cardEmoji">📅</div>
+                    <div class="card-sentence" id="cardSentence">...</div>
+                    <button type="button" class="btn-listen-card" id="listenCardBtn" onclick="playCurrentCardAudio(event)">🔊 ฟังเสียงประโยคนี้</button>
+                </div>
+            </div>
+
+            <div class="swipe-hint" id="swipeHint">👈 ปัดซ้าย = Don't | ปัดขวา = Do 👉</div>
+
+            <div class="sort-btn-row" id="choiceBtnRow">
+                <button id="btnDont" class="btn-3d btn-dont btn-choice" onclick="submitChoice('dont')">
+                    <span>❌ Don't</span>
+                    <small>ไม่ควรทำ</small>
+                </button>
+                <button id="btnDo" class="btn-3d btn-choice" onclick="submitChoice('do')">
+                    <span>✅ Do</span>
+                    <small>ควรทำ</small>
+                </button>
+            </div>
+
+            <!-- Feedback Panel -->
+            <div class="feedback-panel" id="feedbackPanel">
+                <div class="fb-verdict" id="fbVerdict"></div>
+                <div class="fb-th" id="fbTh"></div>
+                <button id="nextCardBtn" class="btn-3d btn-sky" style="width:100%; max-width:260px;" onclick="nextCard()">ข้อถัดไป ➡️</button>
+            </div>
+        </div>
+
+        <!-- REVIEW VIEW -->
+        <div id="reviewView" class="review-box">
+            <div style="text-align:center;">
+                <h2 style="font-family:'Prompt'; color:var(--do-dark); margin:0 0 4px 0;">📋 สรุปเฉลยทั้ง 13 ข้อ</h2>
+                <p id="reviewSummarySub" style="color:#64748b; font-weight:700; margin:0;"></p>
+            </div>
+            <div class="review-list" id="reviewList"></div>
+            <div style="text-align:center;">
+                <button class="btn-3d btn-amber" style="padding:12px 26px;" onclick="startGame()">🔄 เล่นใหม่อีกครั้ง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Audio (Reuses FoodSafety.mp3) -->
+    <audio id="audioEl" src="FoodSafety.mp3" preload="auto"></audio>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-box">
+            <h2 id="modalTitle" style="color:var(--do-dark); margin:0 0 6px 0; font-family:'Prompt';">📝 ลงชื่อเข้าเรียน</h2>
+            <p id="modalSub" style="color:#64748b; font-weight:600; margin:0 0 12px 0; font-size:14px;">กรอกข้อมูลเพื่อเริ่มเล่นและบันทึกคะแนน</p>
+            <input type="text" id="in_name" placeholder="ชื่อ - นามสกุล">
+            <input type="text" id="in_room" placeholder="ชั้น/ห้อง (เช่น 1/1)">
+            <input type="text" id="in_id" placeholder="รหัสนักเรียน (5 หลัก)" maxlength="5">
+            <button class="btn-3d" style="width:100%;" onclick="confirmUser()">🚀 เริ่มเลย</button>
+        </div>
+    </div>
+
+    <!-- Score Modal -->
+    <div class="modal-overlay" id="scoreModal">
+        <div class="modal-box">
+            <h2 style="color:var(--do-dark); margin:0; font-family:'Prompt';">🎉 สรุปผลคะแนน</h2>
+            <p style="color:#64748b; font-weight:600; margin:6px 0 0 0; font-size:14px;">Food Safety: Dos or Don'ts (13 ข้อ)</p>
+            <span class="score-num"><span id="finalScoreText">0</span><span style="font-size:26px; color:#94a3b8;">/13</span></span>
+            <p id="maxComboText" style="font-family:'Prompt'; font-size:13.5px; font-weight:700; color:#b45309; margin:0 0 10px 0;"></p>
+            <div id="saveStatus" style="font-weight:700; font-size:14px; margin-bottom:14px; color:#d97706; min-height:20px;"></div>
+            <button id="playAgainBtn" class="btn-3d" style="width:100%;" onclick="closeScoreModal()" disabled>👍 ดูเฉลยทั้งหมด</button>
+        </div>
+    </div>
+
+<script>
+    const TOPIC_NAME = "ม.1 Unit 8 Curricular Cut Dos or Don'ts";
+
+    // ================= 13 FOOD SAFETY CARDS WITH TIMINGS FROM FoodSafety.json =================
+    const CARDS = [
+        // DOS (7)
+        { type: 'do',   emoji: '📅', start: 4.014,  end: 7.236,  en: 'Check expiration date when buying packaged food.',               th: 'ตรวจดูวันหมดอายุเมื่อซื้ออาหารบรรจุห่อ' },
+        { type: 'do',   emoji: '🛒', start: 8.356,  end: 11.659, en: 'Put refrigerated food in your shopping cart last.',              th: 'หยิบอาหารแช่เย็นใส่รถเข็นเป็นลำดับสุดท้าย (จะได้ไม่ละลาย)' },
+        { type: 'do',   emoji: '🛍️', start: 12.799, end: 16.402, en: 'Place meat in plastic bags to prevent leakage.',                 th: 'ใส่เนื้อสัตว์ในถุงพลาสติกเพื่อป้องกันน้ำรั่วซึมเปื้อนของอื่น' },
+        { type: 'do',   emoji: '🥚', start: 17.542, end: 20.584, en: 'Check eggs are not cracked before buying them.',                 th: 'ตรวจดูให้แน่ใจว่าไข่ไม่แตกร้าวก่อนซื้อ' },
+        { type: 'do',   emoji: '🍗', start: 21.745, end: 25.748, en: 'Cook raw meat, poultry or fish within 2 days.',                  th: 'ปรุงเนื้อดิบ สัตว์ปีก หรือปลาให้สุกภายใน 2 วัน' },
+        { type: 'do',   emoji: '🥬', start: 26.908, end: 31.431, en: 'Wash all fruit and vegetables to remove pesticides or dirt.',    th: 'ล้างผักและผลไม้ทั้งหมดเพื่อขจัดยาฆ่าแมลงและสิ่งสกปรก' },
+        { type: 'do',   emoji: '🧼', start: 32.431, end: 37.775, en: 'Wash your hands after handling raw meat, poultry, fish or eggs.',th: 'ล้างมือหลังจับเนื้อดิบ สัตว์ปีก ปลา หรือไข่ทุกครั้ง' },
+
+        // DON'TS (6)
+        { type: 'dont', emoji: '🍎', start: 40.977, end: 42.998, en: 'Buy fruit with broken skin.',                                    th: 'ซื้อผลไม้ที่เปลือกแตกหรือช้ำ (เชื้อโรคเข้าได้ง่าย)' },
+        { type: 'dont', emoji: '🧃', start: 44.159, end: 46.280, en: 'Buy unpasteurised juices.',                                      th: 'ซื้อน้ำผลไม้ที่ไม่ได้ผ่านการพาสเจอร์ไรซ์ฆ่าเชื้อ' },
+        { type: 'dont', emoji: '🦃', start: 47.441, end: 50.022, en: 'Buy pre-stuffed turkeys or chickens.',                           th: 'ซื้อไก่งวงหรือไก่ที่ยัดไส้มาล่วงหน้าแล้ว (เสี่ยงแบคทีเรียเติบโต)' },
+        { type: 'dont', emoji: '⏰', start: 51.243, end: 55.406, en: 'Let eggs sit at room temperature for more than two hours.',      th: 'วางไข่ทิ้งไว้ที่อุณหภูมิห้องนานเกิน 2 ชั่วโมง' },
+        { type: 'dont', emoji: '🍲', start: 56.629, end: 60.231, en: 'Leave leftovers out for too long at room temperature.',          th: 'วางอาหารที่เหลือทิ้งไว้นอกตู้เย็นที่อุณหภูมิห้องนานเกินไป' },
+        { type: 'dont', emoji: '⚡', start: 61.297, end: 64.135, en: 'Put aluminium foil in the microwave.',                           th: 'นำแผ่นฟอยล์อะลูมิเนียมเข้าไมโครเวฟ (อาจเกิดประกายไฟ)' }
+    ];
+
+    const audioEl = document.getElementById('audioEl');
+    const swipeCard = document.getElementById('swipeCard');
+    const stampDo = document.getElementById('stampDo');
+    const stampDont = document.getElementById('stampDont');
+
+    let deck = [];
+    let cardIdx = 0;
+    let score = 0;
+    let combo = 0;
+    let maxCombo = 0;
+    let cardLocked = false;
+    let resultsLog = [];
+    let isPendingSubmit = false;
+
+    let clipEnd = 0;
+    let clipRaf = null;
+
+    // ================= SOUND & AUDIO SEGMENT PLAYER =================
+    function playSfx(type) {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.type = type === 'ok' ? 'triangle' : 'sawtooth';
+            osc.frequency.setValueAtTime(type === 'ok' ? 587.33 : 220, ctx.currentTime);
+            if (type === 'ok') osc.frequency.setValueAtTime(880, ctx.currentTime + 0.09);
+            gain.gain.setValueAtTime(0.14, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.24);
+        } catch (e) {}
+    }
+
+    function stopCardAudio() {
+        if (clipRaf !== null) {
+            cancelAnimationFrame(clipRaf);
+            clipRaf = null;
+        }
+        audioEl.pause();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        const btn = document.getElementById('listenCardBtn');
+        if (btn) {
+            btn.classList.remove('playing');
+            btn.innerText = '🔊 ฟังเสียงประโยคนี้';
+        }
+    }
+
+    function speakFallback(text) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-GB';
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+    }
+
+    function playCurrentCardAudio(e) {
+        if (e) e.stopPropagation();
+        if (cardIdx >= deck.length) return;
+        const item = deck[cardIdx];
+
+        stopCardAudio();
+        const btn = document.getElementById('listenCardBtn');
+        btn.classList.add('playing');
+        btn.innerText = '🔊 กำลังเล่น...';
+
+        clipEnd = item.end + 0.14;
+        try {
+            audioEl.currentTime = item.start;
+            const p = audioEl.play();
+            if (p !== undefined) {
+                p.then(() => {
+                    const watch = () => {
+                        if (audioEl.paused || audioEl.ended || audioEl.currentTime >= clipEnd) {
+                            stopCardAudio();
+                            return;
+                        }
+                        clipRaf = requestAnimationFrame(watch);
+                    };
+                    clipRaf = requestAnimationFrame(watch);
+                }).catch(() => {
+                    stopCardAudio();
+                    speakFallback(item.en);
+                });
+            }
+        } catch (err) {
+            stopCardAudio();
+            speakFallback(item.en);
+        }
+    }
+
+    function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    // ================= GAME FLOW =================
+    function startGame() {
+        stopCardAudio();
+        deck = shuffle(CARDS);
+        cardIdx = 0;
+        score = 0;
+        combo = 0;
+        maxCombo = 0;
+        resultsLog = [];
+
+        document.getElementById('startView').style.display = 'none';
+        document.getElementById('reviewView').style.display = 'none';
+        document.getElementById('playView').style.display = 'block';
+        loadCard();
+    }
+
+    function loadCard() {
+        cardLocked = false;
+        stopCardAudio();
+
+        const item = deck[cardIdx];
+        document.getElementById('hudCardNum').innerText = `การ์ด ${cardIdx + 1} / ${deck.length}`;
+        document.getElementById('hudScore').innerText = `⭐ คะแนน: ${score}`;
+        document.getElementById('hudCombo').innerText = `🔥 คอมโบ: ${combo}`;
+        document.getElementById('progressFill').style.width = `${(cardIdx / deck.length) * 100}%`;
+
+        // Reset card visual
+        swipeCard.className = 'swipe-card';
+        swipeCard.style.transform = '';
+        stampDo.style.opacity = '0';
+        stampDont.style.opacity = '0';
+
+        document.getElementById('cardEmoji').innerText = item.emoji;
+        document.getElementById('cardSentence').innerText = item.en;
+
+        document.getElementById('btnDo').disabled = false;
+        document.getElementById('btnDont').disabled = false;
+        document.getElementById('choiceBtnRow').style.display = 'grid';
+        document.getElementById('swipeHint').style.display = 'block';
+        document.getElementById('feedbackPanel').style.display = 'none';
+
+        playCurrentCardAudio();
+    }
+
+    function submitChoice(choice) {
+        if (cardLocked) return;
+        cardLocked = true;
+        stopCardAudio();
+
+        const item = deck[cardIdx];
+        const isCorrect = (choice === item.type);
+
+        document.getElementById('btnDo').disabled = true;
+        document.getElementById('btnDont').disabled = true;
+        document.getElementById('choiceBtnRow').style.display = 'none';
+        document.getElementById('swipeHint').style.display = 'none';
+
+        if (isCorrect) {
+            score++;
+            combo++;
+            if (combo > maxCombo) maxCombo = combo;
+            playSfx('ok');
+            swipeCard.classList.add('state-ok');
+            const cEl = document.getElementById('hudCombo');
+            cEl.classList.add('pop');
+            setTimeout(() => cEl.classList.remove('pop'), 200);
+        } else {
+            combo = 0;
+            playSfx('no');
+            swipeCard.classList.add('state-no');
+        }
+
+        // Show stamp matching correct answer
+        stampDo.style.opacity = item.type === 'do' ? '1' : '0';
+        stampDont.style.opacity = item.type === 'dont' ? '1' : '0';
+        swipeCard.style.transform = '';
+
+        document.getElementById('hudScore').innerText = `⭐ คะแนน: ${score}`;
+        document.getElementById('hudCombo').innerText = `🔥 คอมโบ: ${combo}`;
+
+        resultsLog.push({ item, choice, isCorrect });
+
+        const fb = document.getElementById('feedbackPanel');
+        fb.className = `feedback-panel ${isCorrect ? 'fb-ok' : 'fb-no'}`;
+        fb.style.display = 'block';
+
+        const answerLabel = item.type === 'do' ? '✅ DO (สิ่งที่ควรทำ)' : "❌ DON'T (สิ่งที่ไม่ควรทำ)";
+        document.getElementById('fbVerdict').innerText = isCorrect
+            ? `🎉 ถูกต้อง! — ${answerLabel}`
+            : `❌ ยังไม่ถูก — ข้อนี้คือ ${answerLabel}`;
+        document.getElementById('fbTh').innerText = `🇹🇭 ${item.th}`;
+
+        const nextBtn = document.getElementById('nextCardBtn');
+        nextBtn.innerText = cardIdx === deck.length - 1 ? '🏁 ดูผลคะแนนรวม' : 'การ์ดถัดไป ➡️';
+    }
+
+    function nextCard() {
+        const lastChoice = resultsLog[resultsLog.length - 1]?.choice;
+        swipeCard.classList.add(lastChoice === 'do' ? 'fly-right' : 'fly-left');
+
+        setTimeout(() => {
+            cardIdx++;
+            if (cardIdx < deck.length) {
+                loadCard();
+            } else {
+                document.getElementById('progressFill').style.width = '100%';
+                finishGame();
+            }
+        }, 200);
+    }
+
+    function finishGame() {
+        stopCardAudio();
+        document.getElementById('playView').style.display = 'none';
+        renderReviewList();
+        document.getElementById('reviewView').style.display = 'block';
+
+        if (!localStorage.getItem('studentId')) {
+            isPendingSubmit = true;
+            document.getElementById('modalTitle').innerText = '📝 ลงชื่อเพื่อบันทึกคะแนน';
+            document.getElementById('modalSub').innerText = `คุณได้ ${score}/13 คะแนน กรอกข้อมูลเพื่อส่งครู`;
+            document.getElementById('loginModal').classList.add('active');
+        } else {
+            submitScoreToSheet(score);
+        }
+    }
+
+    function renderReviewList() {
+        document.getElementById('reviewSummarySub').innerText = `ได้ ${score} / ${deck.length} คะแนน (คอมโบสูงสุด ${maxCombo})`;
+        const list = document.getElementById('reviewList');
+        list.innerHTML = '';
+
+        resultsLog.forEach((entry, idx) => {
+            const div = document.createElement('div');
+            div.className = `review-item ${entry.isCorrect ? 'rv-ok' : 'rv-no'}`;
+            const tag = entry.item.type === 'do' ? '✅ DO' : "❌ DON'T";
+            div.innerHTML = `
+                <div style="font-weight:700; color:${entry.isCorrect ? '#15803d' : '#b91c1c'};">
+                    ${idx + 1}. ${entry.isCorrect ? 'ถูก' : 'ผิด'} • เฉลย: ${tag}
+                </div>
+                <div style="font-weight:700; color:#1e293b;">${entry.item.emoji} ${entry.item.en}</div>
+                <div style="font-size:12.5px; color:#475569;">${entry.item.th}</div>
+            `;
+            list.appendChild(div);
+        });
+    }
+
+    function closeScoreModal() {
+        document.getElementById('scoreModal').classList.remove('active');
+    }
+
+    // ================= TOUCH & POINTER SWIPE SUPPORT =================
+    let dragStartX = 0;
+    let dragDeltaX = 0;
+    let isDragging = false;
+
+    swipeCard.addEventListener('pointerdown', (e) => {
+        if (cardLocked || e.target.closest('button')) return;
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragDeltaX = 0;
+        swipeCard.classList.add('dragging');
+        swipeCard.setPointerCapture(e.pointerId);
+    });
+
+    swipeCard.addEventListener('pointermove', (e) => {
+        if (!isDragging || cardLocked) return;
+        dragDeltaX = e.clientX - dragStartX;
+        const rot = dragDeltaX * 0.06;
+        swipeCard.style.transform = `translateX(${dragDeltaX}px) rotate(${rot}deg)`;
+
+        const ratio = Math.min(Math.abs(dragDeltaX) / 90, 1);
+        if (dragDeltaX > 15) {
+            stampDo.style.opacity = ratio.toFixed(2);
+            stampDont.style.opacity = '0';
+        } else if (dragDeltaX < -15) {
+            stampDont.style.opacity = ratio.toFixed(2);
+            stampDo.style.opacity = '0';
+        } else {
+            stampDo.style.opacity = '0';
+            stampDont.style.opacity = '0';
+        }
+    });
+
+    function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        swipeCard.classList.remove('dragging');
+
+        if (dragDeltaX > 75) {
+            submitChoice('do');
+        } else if (dragDeltaX < -75) {
+            submitChoice('dont');
+        } else {
+            swipeCard.style.transform = '';
+            stampDo.style.opacity = '0';
+            stampDont.style.opacity = '0';
+        }
+        dragDeltaX = 0;
+    }
+
+    swipeCard.addEventListener('pointerup', endDrag);
+    swipeCard.addEventListener('pointercancel', endDrag);
+
+    // Keyboard shortcuts (Desktop)
+    document.addEventListener('keydown', (e) => {
+        if (document.getElementById('playView').style.display !== 'block') return;
+        if (document.getElementById('loginModal').classList.contains('active')) return;
+
+        if (!cardLocked) {
+            if (e.key === 'ArrowLeft') submitChoice('dont');
+            else if (e.key === 'ArrowRight') submitChoice('do');
+        } else if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            nextCard();
+        }
+    });
+
+    // ================= LOGIN & GOOGLE SHEETS =================
+    function formatRoomValue(val) {
+        const nums = val.match(/\d+/g);
+        if (nums && nums.length >= 2) return `ม.${nums[0]}/${nums[1]}`;
+        if (nums && nums.length === 1) return `ม.1/${nums[0]}`;
+        return val.trim();
+    }
+
+    document.getElementById('in_room').addEventListener('blur', function() {
+        this.value = formatRoomValue(this.value);
+    });
+
+    function checkLoginStatus() {
+        if (localStorage.getItem('studentId')) {
+            document.getElementById('userProfile').style.display = 'flex';
+            document.getElementById('p_name').innerText = localStorage.getItem('studentName');
+            document.getElementById('p_room').innerText = localStorage.getItem('studentRoom');
+            document.getElementById('p_id').innerText = localStorage.getItem('studentId');
+        } else {
+            document.getElementById('userProfile').style.display = 'none';
+            document.getElementById('loginModal').classList.add('active');
+        }
+    }
+
+    function switchAccount() {
+        Swal.fire({
+            title: '⚠️ สลับบัญชีผู้เล่น?',
+            text: 'ระบบจะล้างข้อมูลเดิมและเริ่มใหม่',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#dc2626',
+            cancelButtonColor: '#94a3b8',
+            confirmButtonText: 'ตกลง',
+            cancelButtonText: 'ยกเลิก'
+        }).then((res) => {
+            if (res.isConfirmed) {
+                stopCardAudio();
+                localStorage.clear();
+                isPendingSubmit = false;
+                document.getElementById('userProfile').style.display = 'none';
+                document.getElementById('in_name').value = '';
+                document.getElementById('in_room').value = '';
+                document.getElementById('in_id').value = '';
+                document.getElementById('modalTitle').innerText = '🔄 ลงชื่อบัญชีใหม่';
+                document.getElementById('modalSub').innerText = 'กรอกข้อมูลนักเรียนคนใหม่เพื่อเริ่มเรียน';
+                document.getElementById('loginModal').classList.add('active');
+            }
+        });
+    }
+
+    function confirmUser() {
+        const n = document.getElementById('in_name').value.trim();
+        const r = formatRoomValue(document.getElementById('in_room').value);
+        document.getElementById('in_room').value = r;
+        const id = document.getElementById('in_id').value.trim();
+
+        if (!n || !r || id.length !== 5) {
+            Swal.fire('ข้อมูลไม่ครบ!', 'กรุณากรอกชื่อ ห้อง และรหัสนักเรียน 5 หลัก', 'warning');
+            return;
+        }
+
+        localStorage.setItem('studentName', n);
+        localStorage.setItem('studentRoom', r);
+        localStorage.setItem('studentId', id);
+
+        document.getElementById('loginModal').classList.remove('active');
+        document.getElementById('userProfile').style.display = 'flex';
+        document.getElementById('p_name').innerText = n;
+        document.getElementById('p_room').innerText = r;
+        document.getElementById('p_id').innerText = id;
+
+        if (isPendingSubmit) {
+            isPendingSubmit = false;
+            submitScoreToSheet(score);
+        }
+    }
+
+    function submitScoreToSheet(finalSc) {
+        document.getElementById('scoreModal').classList.add('active');
+        document.getElementById('finalScoreText').innerText = finalSc;
+        document.getElementById('maxComboText').innerText = `🔥 คอมโบสูงสุด: ${maxCombo} ข้อติดกัน`;
+        const stat = document.getElementById('saveStatus');
+        const playAgainBtn = document.getElementById('playAgainBtn');
+        playAgainBtn.disabled = true;
+
+        if (typeof QUIZ_CONFIG === 'undefined' || !QUIZ_CONFIG.SCRIPT_URL) {
+            stat.innerText = '❌ ไม่พบไฟล์ตั้งค่า (quiz-config.js)';
+            stat.style.color = '#b91c1c';
+            playAgainBtn.disabled = false;
+            return;
+        }
+
+        stat.innerText = '⏳ กำลังบันทึกคะแนนลงระบบ...';
+        stat.style.color = '#d97706';
+
+        fetch(QUIZ_CONFIG.SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: JSON.stringify({
+                name: localStorage.getItem('studentName'),
+                room: localStorage.getItem('studentRoom'),
+                studentId: "'" + localStorage.getItem('studentId'),
+                lesson: TOPIC_NAME,
+                score: finalSc,
+                maxScore: CARDS.length
+            })
+        }).catch(e => console.error(e));
+
+        setTimeout(() => {
+            stat.innerText = '✅ บันทึกคะแนนลงระบบเรียบร้อย!';
+            stat.style.color = '#15803d';
+            playAgainBtn.disabled = false;
+        }, 1500);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        checkLoginStatus();
+    });
+</script>
+</body>
+</html>

@@ -149,7 +149,7 @@
             50% { transform: scale(1.03); }
         }
 
-        /* ================= MENU BUILDER BOARD ================= */
+        /* ================= STEP 1: MENU BUILDER ================= */
         .menu-board {
             background: linear-gradient(145deg, #fef9c3, #fef3c7);
             border: 3px solid #f59e0b;
@@ -163,7 +163,7 @@
             font-size: 14px;
             font-weight: 700;
             color: #92400e;
-            margin: 8px 0 8px 0;
+            margin: 8px 0;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -202,6 +202,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 4px;
             font-size: 13px;
             font-weight: 700;
             color: var(--ink);
@@ -212,6 +213,7 @@
             padding: 1px 6px;
             border-radius: 8px;
             font-size: 11.5px;
+            flex-shrink: 0;
         }
         .menu-chip.active .mc-price {
             background: var(--tony-green);
@@ -246,42 +248,102 @@
             color: var(--tony-green-dark);
         }
 
-        /* ================= COUNTER STAGE ================= */
+        /* ================= STEP 2: COUNTER & RECEIPT ================= */
         .counter-banner {
             background: linear-gradient(135deg, #14532d, #15803d);
             color: #ffffff;
             border-radius: 18px;
             padding: 10px 14px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
             gap: 8px;
             font-family: 'Prompt', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* Receipt Summary Card on Page 2 */
+        .receipt-card {
+            background: linear-gradient(145deg, #fefce8, #ffffff);
+            border: 2.5px dashed #f59e0b;
+            border-radius: 18px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .receipt-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             font-size: 13.5px;
             font-weight: 700;
+            color: #92400e;
+            border-bottom: 1.5px solid #fde68a;
+            padding-bottom: 6px;
+            margin-bottom: 8px;
+        }
+
+        .receipt-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        @media (max-width: 560px) {
+            .receipt-grid { grid-template-columns: 1fr; gap: 6px; }
+        }
+
+        .receipt-item {
+            background: #ffffff;
+            border: 1.5px solid #fde68a;
+            border-radius: 12px;
+            padding: 7px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .ri-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #b45309;
+        }
+        .ri-val {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--ink);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+        .ri-sub {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
         }
 
         .chat-stage {
             background: #f8fafc;
             border: 2px solid #e2e8f0;
             border-radius: 20px;
-            padding: 14px;
-            max-height: 270px;
+            padding: 12px 14px;
+            max-height: 240px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            margin-bottom: 14px;
+            gap: 9px;
+            margin-bottom: 12px;
         }
 
         .bubble {
             max-width: 86%;
-            padding: 10px 14px;
-            border-radius: 18px;
+            padding: 9px 13px;
+            border-radius: 16px;
             font-family: 'Prompt', sans-serif;
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 600;
             line-height: 1.45;
         }
@@ -304,13 +366,22 @@
             border-bottom-right-radius: 4px;
         }
 
-        /* Speaking Prompt Box (Thai -> English) */
+        /* Speaking Prompt Box */
         .speak-box {
             background: #fffbeb;
             border: 3px solid var(--mustard);
             border-radius: 22px;
-            padding: 16px;
+            padding: 15px;
             text-align: center;
+        }
+
+        .turn-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
         }
 
         .turn-pill {
@@ -322,7 +393,21 @@
             font-weight: 700;
             padding: 3px 12px;
             border-radius: 999px;
-            margin-bottom: 8px;
+        }
+
+        .pts-pill {
+            display: inline-block;
+            background: #dcfce7;
+            color: #065f46;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .pts-pill.deducted {
+            background: #fee2e2;
+            color: #b91c1c;
         }
 
         .thai-prompt {
@@ -344,7 +429,7 @@
             font-weight: 700;
             padding: 7px 14px;
             border-radius: 12px;
-            margin: 0 auto 12px auto;
+            margin: 0 auto 10px auto;
             max-width: 480px;
         }
 
@@ -425,7 +510,7 @@
         <div class="header-top">
             <div class="badge-unit">Unit 8e • Portfolio Speaking</div>
             <h1>🍔 TONY'S TAKEAWAY</h1>
-            <p class="sub-note">เลือกเมนูอาหารที่ต้องการ แล้วพูดสั่งเป็นภาษาอังกฤษหน้าเคาน์เตอร์ (5 รอบ = 5 คะแนน)</p>
+            <p class="sub-note">เลือกเมนูแล้วพูดสั่งภาษาอังกฤษหน้าเคาน์เตอร์ (5 รอบ = 10 คะแนน • ใช้คำใบ้หักรอบละ 1 คะแนน)</p>
         </div>
 
         <!-- ==================== STEP 1: MENU SELECTION ==================== -->
@@ -455,21 +540,51 @@
         <!-- ==================== STEP 2: COUNTER ROLE-PLAY ==================== -->
         <div id="counterStep" style="display:none;">
             <div class="counter-banner">
-                <span id="counterOrderBadge">🧾 ออเดอร์: Large cheeseburger + Orange juice</span>
-                <span id="counterScoreBadge">⭐ คะแนน: 0 / 5</span>
+                <span>🧑‍🍳 เคาน์เตอร์ร้าน Tony's Takeaway</span>
+                <span id="counterScoreBadge">⭐ คะแนน: 0 / 10</span>
                 <button class="btn-3d btn-slate" style="padding:5px 12px; font-size:12px;" onclick="backToMenu()">🔄 เปลี่ยนเมนู</button>
             </div>
 
+            <!-- Order Summary Receipt on Page 2 -->
+            <div class="receipt-card">
+                <div class="receipt-head">
+                    <span>🧾 สรุปรายการอาหารที่คุณสั่ง</span>
+                    <span style="color:#b91c1c; font-size:15px;">ยอดรวม: <span id="recTotal">£3.89</span></span>
+                </div>
+                <div class="receipt-grid">
+                    <div class="receipt-item">
+                        <span class="ri-label">🍔 อาหาร (Food)</span>
+                        <div class="ri-val"><span id="recFoodEn"></span><span id="recFoodPrice" style="color:#b45309;"></span></div>
+                        <span class="ri-sub" id="recFoodTh"></span>
+                    </div>
+                    <div class="receipt-item">
+                        <span class="ri-label">🥤 เครื่องดื่ม (Drink)</span>
+                        <div class="ri-val"><span id="recDrinkEn"></span><span id="recDrinkPrice" style="color:#b45309;"></span></div>
+                        <span class="ri-sub" id="recDrinkTh"></span>
+                    </div>
+                    <div class="receipt-item">
+                        <span class="ri-label">🛍️ รูปแบบ (Order Type)</span>
+                        <div class="ri-val"><span id="recDiningEn"></span></div>
+                        <span class="ri-sub" id="recDiningTh"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conversation Log -->
             <div class="chat-stage" id="chatStage"></div>
 
+            <!-- Speaking Box -->
             <div class="speak-box" id="speakBox">
-                <div class="turn-pill" id="turnPill">รอบที่ 1 / 5 • พูดเป็นภาษาอังกฤษ</div>
+                <div class="turn-meta-row">
+                    <span class="turn-pill" id="turnPill">รอบที่ 1 / 5 • พูดเป็นภาษาอังกฤษ</span>
+                    <span class="pts-pill" id="ptsPill">รอบนี้: +2 คะแนน</span>
+                </div>
                 <div class="thai-prompt" id="thaiPrompt"></div>
                 <div class="hint-box" id="hintBox"></div>
 
                 <div class="speak-btns">
                     <button id="micBtn" class="btn-3d btn-tomato" onclick="toggleMic()">🎤 กดเพื่อพูดภาษาอังกฤษ</button>
-                    <button id="hintBtn" class="btn-3d btn-sky" onclick="toggleHint()">💡 ดูคำใบ้</button>
+                    <button id="hintBtn" class="btn-3d btn-sky" onclick="toggleHint()">💡 ดูคำใบ้ (-1 คะแนน)</button>
                     <button class="btn-3d btn-slate" onclick="skipTurn()">⏭️ ข้าม (0)</button>
                 </div>
                 <div class="speak-heard" id="heardText"></div>
@@ -496,8 +611,8 @@
     <div class="modal-overlay" id="scoreModal">
         <div class="modal-box">
             <h2 style="color:var(--tony-green); margin:0; font-family:'Prompt';">🎉 สั่งอาหารสำเร็จ!</h2>
-            <p style="color:#64748b; font-weight:600; margin:6px 0 0 0; font-size:14px;">Tony's Takeaway Portfolio (5 รอบ)</p>
-            <span class="score-num"><span id="finalScoreText">0</span><span style="font-size:26px; color:#94a3b8;">/5</span></span>
+            <p style="color:#64748b; font-weight:600; margin:6px 0 0 0; font-size:14px;">Tony's Takeaway Portfolio (เต็ม 10 คะแนน)</p>
+            <span class="score-num"><span id="finalScoreText">0</span><span style="font-size:26px; color:#94a3b8;">/10</span></span>
             <div id="saveStatus" style="font-weight:700; font-size:14px; margin-bottom:14px; color:#d97706; min-height:20px;"></div>
             <button id="playAgainBtn" class="btn-3d" style="width:100%;" onclick="closeAndReset()" disabled>🔄 สั่งเมนูใหม่อีกครั้ง</button>
         </div>
@@ -505,6 +620,7 @@
 
 <script>
     const TOPIC_NAME = 'ม.1 Unit 8 Enjoy your meal! Portfolio';
+    const MAX_SCORE = 10;
 
     // ================= TONY'S TAKEAWAY MENU DATA =================
     const FOODS = [
@@ -537,10 +653,57 @@
     let dialogueTurns = [];
     let turnIdx = 0;
     let score = 0;
+    let hintUsedThisTurn = false;
     let isListening = false;
     let isPendingSubmit = false;
 
     const audioEl = document.getElementById('audioEl');
+
+    // ================= NATURAL MALE VOICE PICKER =================
+    let naturalMaleVoice = null;
+
+    function pickNaturalMaleVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices || voices.length === 0) return null;
+
+        // เรียงลำดับเสียงผู้ชายแบบ Neural / Natural ที่เป็นธรรมชาติที่สุดใน Chrome, Edge, Safari, Android
+        const priority = [
+            'microsoft ryan online',
+            'microsoft andrew online',
+            'microsoft brian online',
+            'microsoft guy online',
+            'google uk english male',
+            'arthur',
+            'oliver',
+            'daniel',
+            'gordon',
+            'microsoft george',
+            'alex',
+            'aaron',
+            'en-gb-x-gbb',
+            'en-gb-x-gbd',
+            'en-us-x-iom',
+            'en-us-x-iob'
+        ];
+
+        for (const key of priority) {
+            const match = voices.find(v => v.name.toLowerCase().includes(key));
+            if (match) return match;
+        }
+
+        const maleEn = voices.find(v => /^en/i.test(v.lang) && /\bmale\b/i.test(v.name));
+        if (maleEn) return maleEn;
+
+        return voices.find(v => /^en-gb/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang)) || null;
+    }
+
+    if ('speechSynthesis' in window) {
+        naturalMaleVoice = pickNaturalMaleVoice();
+        window.speechSynthesis.onvoiceschanged = () => {
+            naturalMaleVoice = pickNaturalMaleVoice();
+        };
+    }
 
     // ================= SOUND & TTS HELPERS =================
     function playSfx(type) {
@@ -560,19 +723,42 @@
         } catch (e) {}
     }
 
-    function speakTTS(text, onEnd) {
-        if (!('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
+    function speakMaleTTS(text, onEnd) {
+        if (!('speechSynthesis' in window)) {
+            if (onEnd) onEnd();
+            return;
+        }
         window.speechSynthesis.cancel();
+        naturalMaleVoice = naturalMaleVoice || pickNaturalMaleVoice();
+
+        let done = false;
+        const finish = () => {
+            if (done) return;
+            done = true;
+            if (onEnd) onEnd();
+        };
+
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'en-GB';
-        u.rate = 0.92;
-        if (onEnd) u.onend = onEnd;
+        if (naturalMaleVoice) {
+            u.voice = naturalMaleVoice;
+            u.lang = naturalMaleVoice.lang;
+        } else {
+            u.lang = 'en-GB';
+        }
+        // ปรับโทนและจังหวะให้ฟังดูทุ้มและเป็นธรรมชาติ ไม่แข็งเหมือนหุ่นยนต์
+        u.rate = 0.94;
+        u.pitch = 0.92;
+        u.onend = finish;
+        u.onerror = finish;
+
+        // กันกรณีมือถือบางรุ่นไม่ยิง event onend
+        setTimeout(finish, 5000);
         window.speechSynthesis.speak(u);
     }
 
     function playCashierAudio(file, text, onEnd) {
         if (!file) {
-            speakTTS(text, onEnd);
+            speakMaleTTS(text, onEnd);
             return;
         }
         audioEl.pause();
@@ -582,7 +768,7 @@
         if (onEnd) audioEl.onended = () => { audioEl.onended = null; onEnd(); };
         const p = audioEl.play();
         if (p !== undefined) {
-            p.catch(() => speakTTS(text, onEnd));
+            p.catch(() => speakMaleTTS(text, onEnd));
         }
     }
 
@@ -590,7 +776,7 @@
         return `£${num.toFixed(2)}`;
     }
 
-    // ================= RENDER MENU =================
+    // ================= RENDER MENU (STEP 1) =================
     function renderMenu() {
         const foodGrid = document.getElementById('foodGrid');
         foodGrid.innerHTML = '';
@@ -643,12 +829,29 @@
         renderMenu();
     }
 
+    // ================= RENDER RECEIPT SUMMARY (STEP 2) =================
+    function renderPage2Receipt() {
+        const total = selFood.price + selDrink.price;
+        document.getElementById('recTotal').innerText = formatPrice(total);
+        document.getElementById('recFoodEn').innerText = selFood.label;
+        document.getElementById('recFoodPrice').innerText = formatPrice(selFood.price);
+        document.getElementById('recFoodTh').innerText = selFood.th;
+
+        document.getElementById('recDrinkEn').innerText = selDrink.label;
+        document.getElementById('recDrinkPrice').innerText = formatPrice(selDrink.price);
+        document.getElementById('recDrinkTh').innerText = selDrink.th;
+
+        document.getElementById('recDiningEn').innerText = selDining.id === 'takeaway' ? 'Takeaway' : 'Eat-in';
+        document.getElementById('recDiningTh').innerText = selDining.th;
+    }
+
     // ================= COUNTER DIALOGUE SETUP =================
     function buildTurns() {
         const total = selFood.price + selDrink.price;
         const pounds = Math.floor(total);
         const pence = Math.round((total - pounds) * 100);
-        const ttsPrice = `That's ${pounds} pounds ${pence < 10 ? 'oh ' + pence : pence}, please.`;
+        const penceSpoken = pence === 0 ? '' : (pence < 10 ? ` oh ${pence}` : ` ${pence}`);
+        const ttsPrice = `That's ${pounds} pounds${penceSpoken}, please.`;
 
         return [
             {
@@ -691,9 +894,9 @@
         turnIdx = 0;
         score = 0;
 
+        renderPage2Receipt();
         document.getElementById('menuStep').style.display = 'none';
         document.getElementById('counterStep').style.display = 'block';
-        document.getElementById('counterOrderBadge').innerText = `🧾 ${selFood.label} + ${selDrink.label}`;
         document.getElementById('chatStage').innerHTML = '';
         updateScoreBadge();
         runTurn();
@@ -708,7 +911,18 @@
     }
 
     function updateScoreBadge() {
-        document.getElementById('counterScoreBadge').innerText = `⭐ คะแนน: ${score} / 5`;
+        document.getElementById('counterScoreBadge').innerText = `⭐ คะแนน: ${score} / ${MAX_SCORE}`;
+    }
+
+    function updatePtsPill() {
+        const pill = document.getElementById('ptsPill');
+        if (hintUsedThisTurn) {
+            pill.classList.add('deducted');
+            pill.innerText = 'ใช้คำใบ้แล้ว (-1): รอบนี้ได้ +1 คะแนน';
+        } else {
+            pill.classList.remove('deducted');
+            pill.innerText = 'รอบนี้: +2 คะแนน';
+        }
     }
 
     function addBubble(speaker, text, cls) {
@@ -726,16 +940,18 @@
             return;
         }
 
+        hintUsedThisTurn = false;
         const t = dialogueTurns[turnIdx];
         const speakBox = document.getElementById('speakBox');
         speakBox.style.opacity = '0.55';
         speakBox.style.pointerEvents = 'none';
 
         document.getElementById('turnPill').innerText = `รอบที่ ${turnIdx + 1} / 5 • พนักงานกำลังถาม...`;
+        updatePtsPill();
         document.getElementById('thaiPrompt').innerText = '🔊 ฟังคำถามจากพนักงาน...';
         document.getElementById('hintBox').style.display = 'none';
         document.getElementById('hintBox').innerText = `💡 พูดว่า: "${t.userEn}"`;
-        document.getElementById('hintBtn').innerText = '💡 ดูคำใบ้';
+        document.getElementById('hintBtn').innerText = '💡 ดูคำใบ้ (-1 คะแนน)';
         document.getElementById('heardText').innerText = '';
 
         addBubble('🧑‍🍳 Cashier', t.cashierEn, 'bubble-cashier');
@@ -752,8 +968,19 @@
     function toggleHint() {
         const hb = document.getElementById('hintBox');
         const showing = hb.style.display === 'block';
-        hb.style.display = showing ? 'none' : 'block';
-        document.getElementById('hintBtn').innerText = showing ? '💡 ดูคำใบ้' : '🙈 ซ่อนคำใบ้';
+
+        if (!showing) {
+            // ใช้คำใบ้ครั้งแรกของรอบ -> หัก 1 คะแนน (จาก 2 เหลือ 1)
+            if (!hintUsedThisTurn) {
+                hintUsedThisTurn = true;
+                updatePtsPill();
+            }
+            hb.style.display = 'block';
+            document.getElementById('hintBtn').innerText = '🙈 ซ่อนคำใบ้';
+        } else {
+            hb.style.display = 'none';
+            document.getElementById('hintBtn').innerText = '💡 ดูคำใบ้อีกครั้ง';
+        }
     }
 
     // ================= LENIENT SPEECH RECOGNITION =================
@@ -865,39 +1092,42 @@
     }
 
     function onTurnSuccess(spokenText) {
-        score++;
+        const gained = hintUsedThisTurn ? 1 : 2;
+        score += gained;
         updateScoreBadge();
         playSfx('ok');
+
         const t = dialogueTurns[turnIdx];
         const heardEl = document.getElementById('heardText');
         heardEl.style.color = '#047857';
-        heardEl.innerText = `✅ เยี่ยมมาก! ("${spokenText}")`;
+        heardEl.innerText = `✅ เยี่ยมมาก! ได้ +${gained} คะแนน ("${spokenText}")`;
 
-        addBubble('🙋‍♂️ You', t.userEn, 'bubble-user');
+        addBubble(`🙋‍♂️ You (+${gained})`, t.userEn, 'bubble-user');
         setTimeout(() => {
             turnIdx++;
             runTurn();
-        }, 800);
+        }, 850);
     }
 
     function skipTurn() {
         stopMic();
         const t = dialogueTurns[turnIdx];
-        addBubble('🙋‍♂️ You', `(ข้าม) ${t.userEn}`, 'bubble-skip');
+        addBubble('🙋‍♂️ You (+0)', `(ข้าม) ${t.userEn}`, 'bubble-skip');
         turnIdx++;
         runTurn();
     }
 
     function finishCounter() {
         document.getElementById('turnPill').innerText = '🎉 สั่งอาหารเสร็จสมบูรณ์!';
-        document.getElementById('thaiPrompt').innerText = `คะแนนรวม: ${score} / 5`;
+        document.getElementById('ptsPill').style.display = 'none';
+        document.getElementById('thaiPrompt').innerText = `คะแนนรวม: ${score} / ${MAX_SCORE}`;
         document.getElementById('hintBox').style.display = 'none';
         document.getElementById('heardText').innerText = '';
 
         if (!localStorage.getItem('studentId')) {
             isPendingSubmit = true;
             document.getElementById('modalTitle').innerText = '📝 ลงชื่อเพื่อบันทึกคะแนน';
-            document.getElementById('modalSub').innerText = `คุณได้ ${score}/5 คะแนน กรอกข้อมูลเพื่อส่งครู`;
+            document.getElementById('modalSub').innerText = `คุณได้ ${score}/${MAX_SCORE} คะแนน กรอกข้อมูลเพื่อส่งครู`;
             document.getElementById('loginModal').classList.add('active');
         } else {
             submitScoreToSheet(score);
@@ -905,6 +1135,7 @@
     }
 
     function closeAndReset() {
+        document.getElementById('ptsPill').style.display = 'inline-block';
         document.getElementById('scoreModal').classList.remove('active');
         backToMenu();
     }
@@ -1011,7 +1242,7 @@
                 studentId: "'" + localStorage.getItem('studentId'),
                 lesson: TOPIC_NAME,
                 score: finalSc,
-                maxScore: 5
+                maxScore: MAX_SCORE
             })
         }).catch(e => console.error(e));
 

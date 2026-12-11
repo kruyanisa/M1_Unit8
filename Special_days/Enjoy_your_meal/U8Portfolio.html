@@ -30,7 +30,7 @@
         body {
             font-family: 'Sarabun', sans-serif;
             margin: 0;
-            padding: 12px 12px 52px 12px;
+            padding: 10px 10px 48px 10px;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -42,11 +42,11 @@
         /* Profile Bar */
         .profile-bar {
             width: 100%;
-            max-width: 800px;
+            max-width: 820px;
             font-size: clamp(12px, 3.2vw, 14px);
             background: rgba(255, 255, 255, 0.96);
             border: 2px solid #86efac;
-            padding: 8px 14px;
+            padding: 7px 14px;
             border-radius: 20px;
             color: var(--tony-green-dark);
             font-weight: 700;
@@ -55,7 +55,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             box-shadow: 0 4px 12px rgba(21, 128, 61, 0.1);
         }
 
@@ -74,38 +74,38 @@
         /* Main Shell */
         .card-shell {
             width: 100%;
-            max-width: 800px;
+            max-width: 820px;
             background: rgba(255, 255, 255, 0.98);
             border: 3px solid #fde68a;
-            border-radius: 28px;
-            padding: 18px;
+            border-radius: 26px;
+            padding: 16px;
             box-shadow: 0 14px 32px rgba(180, 83, 9, 0.14);
         }
 
-        .header-top { text-align: center; margin-bottom: 14px; }
+        .header-top { text-align: center; margin-bottom: 12px; }
 
         .badge-unit {
             display: inline-block;
             background: linear-gradient(90deg, var(--tony-green), var(--mustard));
             color: #fff;
             font-family: 'Prompt', sans-serif;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
-            padding: 4px 14px;
+            padding: 3px 13px;
             border-radius: 20px;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         h1 {
             font-family: 'Fredoka One', cursive;
             color: var(--tony-green);
-            font-size: clamp(23px, 5.8vw, 33px);
-            margin: 0 0 4px 0;
+            font-size: clamp(22px, 5.5vw, 31px);
+            margin: 0 0 3px 0;
             letter-spacing: 0.5px;
         }
 
         .sub-note {
-            font-size: 14px;
+            font-size: 13.5px;
             color: #64748b;
             font-weight: 600;
             margin: 0;
@@ -113,7 +113,7 @@
 
         /* 3D Buttons */
         .btn-3d {
-            padding: 10px 16px;
+            padding: 9px 16px;
             background: var(--tony-green);
             color: #fff;
             border: none;
@@ -134,7 +134,6 @@
 
         .btn-tomato { background: var(--tomato); box-shadow: 0 4px 0 var(--tomato-dark); }
         .btn-mustard { background: var(--mustard); box-shadow: 0 4px 0 var(--mustard-dark); }
-        .btn-teal { background: var(--teal); box-shadow: 0 4px 0 var(--teal-dark); }
         .btn-sky { background: var(--sky); box-shadow: 0 4px 0 var(--sky-dark); }
         .btn-slate { background: var(--slate); box-shadow: 0 4px 0 var(--slate-dark); }
 
@@ -149,101 +148,159 @@
             50% { transform: scale(1.03); }
         }
 
-        /* ================= STEP 1: MENU BUILDER ================= */
+        /* ================= COMPACT MENU BOARD (STEP 1) ================= */
         .menu-board {
-            background: linear-gradient(145deg, #fef9c3, #fef3c7);
+            background: linear-gradient(145deg, #fefce8, #fef3c7);
             border: 3px solid #f59e0b;
-            border-radius: 22px;
-            padding: 14px;
-            margin-bottom: 14px;
+            border-radius: 20px;
+            padding: 12px;
+            margin-bottom: 12px;
         }
 
         .menu-sec-title {
             font-family: 'Prompt', sans-serif;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
             color: #92400e;
-            margin: 8px 0;
+            margin: 4px 0 7px 0;
             display: flex;
             align-items: center;
             gap: 6px;
         }
 
-        .menu-grid {
+        /* 6 Compact Category Cards for all 17 Food items */
+        .cat-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 8px;
+            margin-bottom: 10px;
         }
-        @media (max-width: 620px) {
-            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+        @media (max-width: 600px) {
+            .cat-grid { grid-template-columns: 1fr; }
         }
 
-        .menu-chip {
-            padding: 9px 10px;
-            border-radius: 14px;
-            border: 2px solid #fcd34d;
+        .cat-card {
             background: #ffffff;
-            text-align: left;
-            cursor: pointer;
-            font-family: 'Prompt', sans-serif;
-            transition: 0.14s;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
+            border: 2px solid #fde68a;
+            border-radius: 15px;
+            padding: 9px 10px;
+            transition: border-color 0.15s, background 0.15s;
         }
-        .menu-chip:hover { border-color: var(--tony-green); }
-        .menu-chip.active {
-            background: #dcfce7;
+        .cat-card.has-active {
             border-color: var(--tony-green);
-            box-shadow: 0 3px 0 #86efac;
+            background: #f0fdf4;
         }
 
-        .mc-top {
+        .cat-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 4px;
-            font-size: 13px;
+            margin-bottom: 6px;
+            font-family: 'Prompt', sans-serif;
+        }
+        .cat-name {
+            font-size: 13.5px;
             font-weight: 700;
             color: var(--ink);
         }
-        .mc-price {
+        .cat-flat-price {
+            font-size: 11.5px;
+            font-weight: 700;
             background: #fef3c7;
             color: #b45309;
-            padding: 1px 6px;
-            border-radius: 8px;
-            font-size: 11.5px;
-            flex-shrink: 0;
-        }
-        .menu-chip.active .mc-price {
-            background: var(--tony-green);
-            color: #fff;
-        }
-        .mc-th {
-            font-size: 12px;
-            color: #64748b;
-            font-weight: 600;
+            padding: 1px 8px;
+            border-radius: 999px;
         }
 
-        .dining-row {
+        .pill-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .opt-pill {
+            flex: 1 1 auto;
+            min-width: 72px;
+            padding: 5px 8px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.12s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        .opt-pill:hover { border-color: var(--tony-green); background: #ecfdf5; }
+        .opt-pill.active {
+            background: var(--tony-green);
+            border-color: var(--tony-green-dark);
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 2px 0 var(--tony-green-dark);
+        }
+
+        .pill-price {
+            font-size: 11px;
+            opacity: 0.85;
+            font-weight: 700;
+        }
+        .opt-pill.active .pill-price {
+            background: rgba(255, 255, 255, 0.22);
+            padding: 0 5px;
+            border-radius: 6px;
+            opacity: 1;
+        }
+
+        /* Drinks & Order Type Compact Row */
+        .bottom-options {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.45fr 1fr;
             gap: 8px;
         }
+        @media (max-width: 640px) {
+            .bottom-options { grid-template-columns: 1fr; }
+        }
 
+        .mini-panel {
+            background: #ffffff;
+            border: 2px solid #fde68a;
+            border-radius: 15px;
+            padding: 9px 10px;
+        }
+
+        .drink-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+        }
+
+        .dining-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+        }
+
+        /* Sticky-feel Summary Bar inside Step 1 */
         .order-summary-bar {
-            margin-top: 12px;
+            margin-top: 10px;
             background: #ffffff;
             border: 2px dashed #15803d;
-            border-radius: 16px;
-            padding: 10px 14px;
+            border-radius: 15px;
+            padding: 9px 13px;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             font-family: 'Prompt', sans-serif;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
             color: var(--tony-green-dark);
         }
@@ -265,13 +322,12 @@
             font-weight: 700;
         }
 
-        /* Receipt Summary Card on Page 2 */
         .receipt-card {
             background: linear-gradient(145deg, #fefce8, #ffffff);
             border: 2.5px dashed #f59e0b;
             border-radius: 18px;
-            padding: 12px 14px;
-            margin-bottom: 12px;
+            padding: 11px 13px;
+            margin-bottom: 11px;
             font-family: 'Prompt', sans-serif;
         }
 
@@ -305,11 +361,7 @@
             flex-direction: column;
             gap: 2px;
         }
-        .ri-label {
-            font-size: 11.5px;
-            font-weight: 700;
-            color: #b45309;
-        }
+        .ri-label { font-size: 11.5px; font-weight: 700; color: #b45309; }
         .ri-val {
             font-size: 13.5px;
             font-weight: 700;
@@ -319,18 +371,14 @@
             align-items: center;
             gap: 6px;
         }
-        .ri-sub {
-            font-size: 12px;
-            color: #64748b;
-            font-weight: 600;
-        }
+        .ri-sub { font-size: 12px; color: #64748b; font-weight: 600; }
 
         .chat-stage {
             background: #f8fafc;
             border: 2px solid #e2e8f0;
-            border-radius: 20px;
+            border-radius: 18px;
             padding: 12px 14px;
-            max-height: 240px;
+            max-height: 235px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -513,27 +561,32 @@
             <p class="sub-note">เลือกเมนูแล้วพูดสั่งภาษาอังกฤษหน้าเคาน์เตอร์ (5 รอบ = 10 คะแนน • ใช้คำใบ้หักรอบละ 1 คะแนน)</p>
         </div>
 
-        <!-- ==================== STEP 1: MENU SELECTION ==================== -->
+        <!-- ==================== STEP 1: COMPACT FULL MENU ==================== -->
         <div id="menuStep">
             <div class="menu-board">
-                <div class="menu-sec-title">🍔 1. เลือกอาหาร (Food)</div>
-                <div class="menu-grid" id="foodGrid"></div>
+                <div class="menu-sec-title">🍽️ 1. เลือกอาหาร (Food Menu — ครบทุกขนาดและรสชาติ)</div>
+                <div class="cat-grid" id="foodCatGrid"></div>
 
-                <div class="menu-sec-title">🥤 2. เลือกเครื่องดื่ม (Drinks)</div>
-                <div class="menu-grid" id="drinkGrid"></div>
-
-                <div class="menu-sec-title">🛍️ 3. ทานที่ร้าน หรือ ใส่ห่อกลับบ้าน?</div>
-                <div class="dining-row" id="diningRow"></div>
+                <div class="bottom-options">
+                    <div class="mini-panel">
+                        <div class="menu-sec-title" style="margin-top:0;">🥤 2. เครื่องดื่ม (Drinks)</div>
+                        <div class="drink-grid" id="drinkGrid"></div>
+                    </div>
+                    <div class="mini-panel">
+                        <div class="menu-sec-title" style="margin-top:0;">🛍️ 3. รูปแบบการทาน</div>
+                        <div class="dining-grid" id="diningGrid"></div>
+                    </div>
+                </div>
 
                 <div class="order-summary-bar">
-                    <span id="orderSummaryText">📋 รายการ: Large cheeseburger + Orange juice (Takeaway)</span>
+                    <span id="orderSummaryText">📋 Large cheeseburger + Orange juice (Takeaway)</span>
                     <span style="color:#b91c1c; font-size:15px;">💰 รวม: <span id="totalPriceText">£3.89</span></span>
                 </div>
             </div>
 
             <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
                 <button class="btn-3d btn-mustard" onclick="randomizeOrder()">🎲 สุ่มเมนูสั่งอาหาร</button>
-                <button class="btn-3d" style="padding:12px 26px; font-size:16px;" onclick="startCounter()">🚶‍♂️ เดินไปสั่งที่เคาน์เตอร์ ➡️</button>
+                <button class="btn-3d" style="padding:11px 24px; font-size:15.5px;" onclick="startCounter()">🚶‍♂️ เดินไปสั่งที่เคาน์เตอร์ ➡️</button>
             </div>
         </div>
 
@@ -622,31 +675,85 @@
     const TOPIC_NAME = 'ม.1 Unit 8 Enjoy your meal! Portfolio';
     const MAX_SCORE = 10;
 
-    // ================= TONY'S TAKEAWAY MENU DATA =================
-    const FOODS = [
-        { id: 'f1', label: 'Large cheeseburger',    price: 2.99, th: 'ชีสเบอร์เกอร์ขนาดใหญ่ 1 ชิ้น',   enPhrase: 'a large cheeseburger' },
-        { id: 'f2', label: 'Small cheeseburger',    price: 1.99, th: 'ชีสเบอร์เกอร์ขนาดเล็ก 1 ชิ้น',   enPhrase: 'a small cheeseburger' },
-        { id: 'f3', label: 'Baked potato (cheese)', price: 2.99, th: 'มันฝรั่งอบชีส 1 ที่',            enPhrase: 'a baked potato with cheese' },
-        { id: 'f4', label: 'Chicken sandwich',      price: 1.99, th: 'แซนด์วิชไก่ 1 ชิ้น',            enPhrase: 'a chicken sandwich' },
-        { id: 'f5', label: 'Tuna sandwich',         price: 1.99, th: 'แซนด์วิชทูน่า 1 ชิ้น',           enPhrase: 'a tuna sandwich' },
-        { id: 'f6', label: 'Large French fries',    price: 1.40, th: 'เฟรนช์ฟรายส์ขนาดใหญ่ 1 ที่',     enPhrase: 'large French fries' },
-        { id: 'f7', label: 'Chocolate cake',        price: 1.20, th: 'เค้กช็อกโกแลต 1 ชิ้น',           enPhrase: 'a chocolate cake' },
-        { id: 'f8', label: 'Chocolate ice cream',   price: 0.99, th: 'ไอศกรีมช็อกโกแลต 1 โคน',        enPhrase: 'chocolate ice cream' }
+    // ================= COMPLETE TONY'S TAKEAWAY MENU (6 GROUPS / 17 FOODS + 4 DRINKS) =================
+    const FOOD_CATEGORIES = [
+        {
+            catId: 'burger',
+            title: '🍔 Cheeseburger',
+            flatPrice: null,
+            items: [
+                { id: 'cb_s', short: 'Small',  label: 'Small cheeseburger',  price: 1.99, th: 'ชีสเบอร์เกอร์ขนาดเล็ก 1 ชิ้น',  enPhrase: 'a small cheeseburger' },
+                { id: 'cb_m', short: 'Medium', label: 'Medium cheeseburger', price: 2.49, th: 'ชีสเบอร์เกอร์ขนาดกลาง 1 ชิ้น',  enPhrase: 'a medium cheeseburger' },
+                { id: 'cb_l', short: 'Large',  label: 'Large cheeseburger',  price: 2.99, th: 'ชีสเบอร์เกอร์ขนาดใหญ่ 1 ชิ้น',  enPhrase: 'a large cheeseburger' }
+            ]
+        },
+        {
+            catId: 'potato',
+            title: '🥔 Baked Potato with...',
+            flatPrice: '£2.99',
+            items: [
+                { id: 'bp_c', short: 'Cheese',      label: 'Baked potato with cheese',      price: 2.99, th: 'มันฝรั่งอบหน้าชีส 1 ที่',        enPhrase: 'a baked potato with cheese' },
+                { id: 'bp_t', short: 'Tuna',        label: 'Baked potato with tuna',        price: 2.99, th: 'มันฝรั่งอบหน้าทูน่า 1 ที่',       enPhrase: 'a baked potato with tuna' },
+                { id: 'bp_b', short: 'Beef chilli', label: 'Baked potato with beef chilli', price: 2.99, th: 'มันฝรั่งอบหน้าเนื้อพริก 1 ที่',    enPhrase: 'a baked potato with beef chilli' }
+            ]
+        },
+        {
+            catId: 'sandwich',
+            title: '🥪 Sandwiches',
+            flatPrice: '£1.99',
+            items: [
+                { id: 'sw_ch', short: 'Cheese',  label: 'Cheese sandwich',  price: 1.99, th: 'แซนด์วิชชีส 1 ชิ้น',   enPhrase: 'a cheese sandwich' },
+                { id: 'sw_eg', short: 'Egg',     label: 'Egg sandwich',     price: 1.99, th: 'แซนด์วิชไข่ 1 ชิ้น',   enPhrase: 'an egg sandwich' },
+                { id: 'sw_tu', short: 'Tuna',    label: 'Tuna sandwich',    price: 1.99, th: 'แซนด์วิชทูน่า 1 ชิ้น',  enPhrase: 'a tuna sandwich' },
+                { id: 'sw_ck', short: 'Chicken', label: 'Chicken sandwich', price: 1.99, th: 'แซนด์วิชไก่ 1 ชิ้น',   enPhrase: 'a chicken sandwich' }
+            ]
+        },
+        {
+            catId: 'fries',
+            title: '🍟 French Fries',
+            flatPrice: null,
+            items: [
+                { id: 'ff_s', short: 'Small',  label: 'Small French fries',  price: 0.95, th: 'เฟรนช์ฟรายส์ขนาดเล็ก 1 ที่',  enPhrase: 'small French fries' },
+                { id: 'ff_m', short: 'Medium', label: 'Medium French fries', price: 1.20, th: 'เฟรนช์ฟรายส์ขนาดกลาง 1 ที่',  enPhrase: 'medium French fries' },
+                { id: 'ff_l', short: 'Large',  label: 'Large French fries',  price: 1.40, th: 'เฟรนช์ฟรายส์ขนาดใหญ่ 1 ที่',  enPhrase: 'large French fries' }
+            ]
+        },
+        {
+            catId: 'cake',
+            title: '🍰 Chocolate Cake',
+            flatPrice: '£1.20',
+            items: [
+                { id: 'cc_1', short: 'Chocolate cake', label: 'Chocolate cake', price: 1.20, th: 'เค้กช็อกโกแลต 1 ชิ้น', enPhrase: 'a chocolate cake' }
+            ]
+        },
+        {
+            catId: 'icecream',
+            title: '🍦 Ice Cream',
+            flatPrice: '99p',
+            items: [
+                { id: 'ic_c', short: 'Chocolate',  label: 'Chocolate ice cream',  price: 0.99, th: 'ไอศกรีมช็อกโกแลต 1 โคน',   enPhrase: 'a chocolate ice cream' },
+                { id: 'ic_s', short: 'Strawberry', label: 'Strawberry ice cream', price: 0.99, th: 'ไอศกรีมสตรอว์เบอร์รี 1 โคน', enPhrase: 'a strawberry ice cream' },
+                { id: 'ic_v', short: 'Vanilla',    label: 'Vanilla ice cream',    price: 0.99, th: 'ไอศกรีมวานิลลา 1 โคน',     enPhrase: 'a vanilla ice cream' }
+            ]
+        }
     ];
 
+    const ALL_FOODS = FOOD_CATEGORIES.flatMap(c => c.items);
+
     const DRINKS = [
-        { id: 'd1', label: 'Orange juice',  price: 0.90, th: 'น้ำส้ม 1 แก้ว',     enPhrase: 'An orange juice' },
-        { id: 'd2', label: 'Cola',          price: 0.75, th: 'โคล่า 1 แก้ว',     enPhrase: 'A cola' },
-        { id: 'd3', label: 'Lemonade',      price: 0.75, th: 'น้ำมะนาว 1 แก้ว',  enPhrase: 'A lemonade' },
-        { id: 'd4', label: 'Mineral water', price: 0.75, th: 'น้ำแร่ 1 ขวด',     enPhrase: 'A mineral water' }
+        { id: 'd1', icon: '🍊', label: 'Orange juice',  price: 0.90, th: 'น้ำส้ม 1 แก้ว',    enPhrase: 'An orange juice' },
+        { id: 'd2', icon: '🥤', label: 'Cola',          price: 0.75, th: 'โคล่า 1 แก้ว',    enPhrase: 'A cola' },
+        { id: 'd3', icon: '🍋', label: 'Lemonade',      price: 0.75, th: 'น้ำมะนาว 1 แก้ว', enPhrase: 'A lemonade' },
+        { id: 'd4', icon: '💧', label: 'Mineral water', price: 0.75, th: 'น้ำแร่ 1 ขวด',    enPhrase: 'A mineral water' }
     ];
 
     const DININGS = [
-        { id: 'takeaway', label: 'Takeaway (กลับบ้าน)', th: 'ใส่ห่อกลับบ้านครับ/ค่ะ', en: 'Takeaway, please.' },
-        { id: 'eatin',    label: 'Eat-in (ทานที่ร้าน)',  th: 'ทานที่ร้านครับ/ค่ะ',     en: 'Eat-in, please.' }
+        { id: 'takeaway', icon: '🛍️', label: 'Takeaway', sub: 'กลับบ้าน', th: 'ใส่ห่อกลับบ้านครับ/ค่ะ', en: 'Takeaway, please.' },
+        { id: 'eatin',    icon: '🍽️', label: 'Eat-in',   sub: 'ทานที่ร้าน', th: 'ทานที่ร้านครับ/ค่ะ',     en: 'Eat-in, please.' }
     ];
 
-    let selFood = FOODS[0];
+    // ค่าเริ่มต้น: Large cheeseburger + Orange juice + Takeaway (ตรงตามบทสนทนาตัวอย่าง)
+    let selFood = ALL_FOODS.find(f => f.id === 'cb_l');
     let selDrink = DRINKS[0];
     let selDining = DININGS[0];
 
@@ -667,7 +774,6 @@
         const voices = window.speechSynthesis.getVoices();
         if (!voices || voices.length === 0) return null;
 
-        // เรียงลำดับเสียงผู้ชายแบบ Neural / Natural ที่เป็นธรรมชาติที่สุดใน Chrome, Edge, Safari, Android
         const priority = [
             'microsoft ryan online',
             'microsoft andrew online',
@@ -745,13 +851,11 @@
         } else {
             u.lang = 'en-GB';
         }
-        // ปรับโทนและจังหวะให้ฟังดูทุ้มและเป็นธรรมชาติ ไม่แข็งเหมือนหุ่นยนต์
         u.rate = 0.94;
         u.pitch = 0.92;
         u.onend = finish;
         u.onerror = finish;
 
-        // กันกรณีมือถือบางรุ่นไม่ยิง event onend
         setTimeout(finish, 5000);
         window.speechSynthesis.speak(u);
     }
@@ -773,57 +877,80 @@
     }
 
     function formatPrice(num) {
+        return num < 1 ? `${Math.round(num * 100)}p` : `£${num.toFixed(2)}`;
+    }
+
+    function formatTotalPound(num) {
         return `£${num.toFixed(2)}`;
     }
 
-    // ================= RENDER MENU (STEP 1) =================
+    // ================= RENDER COMPACT MENU (STEP 1) =================
     function renderMenu() {
-        const foodGrid = document.getElementById('foodGrid');
-        foodGrid.innerHTML = '';
-        FOODS.forEach(f => {
-            const btn = document.createElement('button');
-            btn.className = `menu-chip ${selFood.id === f.id ? 'active' : ''}`;
-            btn.innerHTML = `
-                <div class="mc-top"><span>${f.label}</span><span class="mc-price">${formatPrice(f.price)}</span></div>
-                <div class="mc-th">${f.th}</div>
+        const catGrid = document.getElementById('foodCatGrid');
+        catGrid.innerHTML = '';
+
+        FOOD_CATEGORIES.forEach(cat => {
+            const hasSel = cat.items.some(it => it.id === selFood.id);
+            const card = document.createElement('div');
+            card.className = `cat-card ${hasSel ? 'has-active' : ''}`;
+
+            const head = document.createElement('div');
+            head.className = 'cat-head';
+            head.innerHTML = `
+                <span class="cat-name">${cat.title}</span>
+                ${cat.flatPrice ? `<span class="cat-flat-price">${cat.flatPrice}</span>` : ''}
             `;
-            btn.onclick = () => { selFood = f; renderMenu(); };
-            foodGrid.appendChild(btn);
+            card.appendChild(head);
+
+            const wrap = document.createElement('div');
+            wrap.className = 'pill-wrap';
+
+            cat.items.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `opt-pill ${selFood.id === item.id ? 'active' : ''}`;
+                btn.innerHTML = cat.flatPrice
+                    ? `<span>${item.short}</span>`
+                    : `<span>${item.short}</span><span class="pill-price">${formatPrice(item.price)}</span>`;
+                btn.onclick = () => { selFood = item; renderMenu(); };
+                wrap.appendChild(btn);
+            });
+
+            card.appendChild(wrap);
+            catGrid.appendChild(card);
         });
 
         const drinkGrid = document.getElementById('drinkGrid');
         drinkGrid.innerHTML = '';
         DRINKS.forEach(d => {
             const btn = document.createElement('button');
-            btn.className = `menu-chip ${selDrink.id === d.id ? 'active' : ''}`;
-            btn.innerHTML = `
-                <div class="mc-top"><span>${d.label}</span><span class="mc-price">${formatPrice(d.price)}</span></div>
-                <div class="mc-th">${d.th}</div>
-            `;
+            btn.className = `opt-pill ${selDrink.id === d.id ? 'active' : ''}`;
+            btn.style.justifyContent = 'space-between';
+            btn.style.padding = '6px 9px';
+            btn.innerHTML = `<span>${d.icon} ${d.label}</span><span class="pill-price">${formatPrice(d.price)}</span>`;
             btn.onclick = () => { selDrink = d; renderMenu(); };
             drinkGrid.appendChild(btn);
         });
 
-        const diningRow = document.getElementById('diningRow');
-        diningRow.innerHTML = '';
+        const diningGrid = document.getElementById('diningGrid');
+        diningGrid.innerHTML = '';
         DININGS.forEach(dn => {
             const btn = document.createElement('button');
-            btn.className = `menu-chip ${selDining.id === dn.id ? 'active' : ''}`;
-            btn.innerHTML = `
-                <div class="mc-top"><span>${dn.label}</span></div>
-                <div class="mc-th">${dn.th}</div>
-            `;
+            btn.className = `opt-pill ${selDining.id === dn.id ? 'active' : ''}`;
+            btn.style.flexDirection = 'column';
+            btn.style.padding = '8px 6px';
+            btn.style.gap = '1px';
+            btn.innerHTML = `<span>${dn.icon} ${dn.label}</span><span style="font-size:11px; opacity:0.85;">${dn.sub}</span>`;
             btn.onclick = () => { selDining = dn; renderMenu(); };
-            diningRow.appendChild(btn);
+            diningGrid.appendChild(btn);
         });
 
         const total = selFood.price + selDrink.price;
-        document.getElementById('orderSummaryText').innerText = `📋 รายการ: ${selFood.label} + ${selDrink.label} (${selDining.id === 'takeaway' ? 'Takeaway' : 'Eat-in'})`;
-        document.getElementById('totalPriceText').innerText = formatPrice(total);
+        document.getElementById('orderSummaryText').innerText = `📋 ${selFood.label} + ${selDrink.label} (${selDining.label})`;
+        document.getElementById('totalPriceText').innerText = formatTotalPound(total);
     }
 
     function randomizeOrder() {
-        selFood = FOODS[Math.floor(Math.random() * FOODS.length)];
+        selFood = ALL_FOODS[Math.floor(Math.random() * ALL_FOODS.length)];
         selDrink = DRINKS[Math.floor(Math.random() * DRINKS.length)];
         selDining = DININGS[Math.floor(Math.random() * DININGS.length)];
         renderMenu();
@@ -832,7 +959,7 @@
     // ================= RENDER RECEIPT SUMMARY (STEP 2) =================
     function renderPage2Receipt() {
         const total = selFood.price + selDrink.price;
-        document.getElementById('recTotal').innerText = formatPrice(total);
+        document.getElementById('recTotal').innerText = formatTotalPound(total);
         document.getElementById('recFoodEn').innerText = selFood.label;
         document.getElementById('recFoodPrice').innerText = formatPrice(selFood.price);
         document.getElementById('recFoodTh').innerText = selFood.th;
@@ -841,7 +968,7 @@
         document.getElementById('recDrinkPrice').innerText = formatPrice(selDrink.price);
         document.getElementById('recDrinkTh').innerText = selDrink.th;
 
-        document.getElementById('recDiningEn').innerText = selDining.id === 'takeaway' ? 'Takeaway' : 'Eat-in';
+        document.getElementById('recDiningEn').innerText = selDining.label;
         document.getElementById('recDiningTh').innerText = selDining.th;
     }
 
@@ -851,7 +978,8 @@
         const pounds = Math.floor(total);
         const pence = Math.round((total - pounds) * 100);
         const penceSpoken = pence === 0 ? '' : (pence < 10 ? ` oh ${pence}` : ` ${pence}`);
-        const ttsPrice = `That's ${pounds} pounds${penceSpoken}, please.`;
+        const poundUnit = pounds === 1 ? 'pound' : 'pounds';
+        const ttsPrice = `That's ${pounds} ${poundUnit}${penceSpoken}, please.`;
 
         return [
             {
@@ -874,7 +1002,7 @@
             },
             {
                 cashierFile: null,
-                cashierEn: `That's ${formatPrice(total)}, please.`,
+                cashierEn: `That's ${formatTotalPound(total)}, please.`,
                 cashierTTS: ttsPrice,
                 userTh: 'นี่ครับ/ค่ะ (ยื่นเงินให้พนักงาน)',
                 userEn: 'Here you are.'
@@ -895,6 +1023,7 @@
         score = 0;
 
         renderPage2Receipt();
+        document.getElementById('ptsPill').style.display = 'inline-block';
         document.getElementById('menuStep').style.display = 'none';
         document.getElementById('counterStep').style.display = 'block';
         document.getElementById('chatStage').innerHTML = '';
@@ -970,7 +1099,6 @@
         const showing = hb.style.display === 'block';
 
         if (!showing) {
-            // ใช้คำใบ้ครั้งแรกของรอบ -> หัก 1 คะแนน (จาก 2 เหลือ 1)
             if (!hintUsedThisTurn) {
                 hintUsedThisTurn = true;
                 updatePtsPill();
@@ -1009,6 +1137,9 @@
             .replace(/\btake\s+a\s+way\b/g, 'takeaway')
             .replace(/\btake\s+away\b/g, 'takeaway')
             .replace(/\bcheese\s+burger\b/g, 'cheeseburger')
+            .replace(/\bice\s*cream\b/g, 'ice cream')
+            .replace(/\bchilli\b/g, 'chili')
+            .replace(/\bbake\s+potato\b/g, 'baked potato')
             .replace(/\b(eat\s*-?\s*in|eating|eaten|eat\s+and)\b/g, 'eatin')
             .replace(/\bhear\s+you\s+are\b/g, 'here you are')
             .replace(/\b(thanks|thank\s+u)\b/g, 'thank you')

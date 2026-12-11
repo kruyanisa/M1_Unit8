@@ -301,7 +301,7 @@
             display: inline-block;
             padding: 0 3px;
             border-radius: 6px;
-            transition: background 0.12s, color 0.12s, transform 0.12s;
+            transition: background 0.03s, color 0.03s, transform 0.03s;
         }
 
         .sub-word.active-word {
@@ -747,7 +747,7 @@
         </div>
     </div>
 
-    <!-- Vocabulary Popover (Dynamically moved into fullscreen element when needed) -->
+    <!-- Vocabulary Popover -->
     <div id="vocab-popover">
         <div class="vp-head">
             <div>
@@ -800,7 +800,6 @@
 <script>
     const TOPIC_NAME = 'ม.1 Unit 8 Curricular Cut Danger Keep Out';
 
-    // ================= VOCABULARY DICTIONARY (CONTEXT-MATCHED FOR SUBTITLES) =================
     const VOCAB_DICT = {
         'keeping':    { head: 'keep clean', pos: 'phr.', th: 'รักษาความสะอาด' },
         'clean':      { head: 'keep clean', pos: 'phr.', th: 'รักษาความสะอาด / ทำความสะอาด' },
@@ -822,7 +821,6 @@
         'yoghurt':    { head: 'yoghurt',    pos: 'n.',   th: 'โยเกิร์ต' }
     };
 
-    // ================= EXACT WORD TIMESTAMPS FROM DangerKeepOut.json =================
     const SEGMENTS = [
         { sec: 0, start: 0.311, end: 1.272, words: [{w:"Keeping",s:0.311,e:0.772},{w:"clean.",s:0.872,e:1.272}] },
         { sec: 0, start: 1.993, end: 3.795, words: [{w:"Don't",s:1.993,e:2.253},{w:"let",s:2.333,e:2.553},{w:"pets",s:2.654,e:3.054},{w:"in",s:3.174,e:3.254},{w:"the",s:3.294,e:3.354},{w:"kitchen.",s:3.394,e:3.795}] },
@@ -839,7 +837,6 @@
         { sec: 2, start: 48.496, end: 51.180, words: [{w:"Don't",s:48.496,e:48.777},{w:"put",s:48.877,e:49.097},{w:"other",s:49.297,e:49.477},{w:"food",s:49.537,e:49.838},{w:"next",s:50.078,e:50.359},{w:"to",s:50.399,e:50.519},{w:"raw",s:50.599,e:50.859},{w:"meat.",s:50.939,e:51.18}] }
     ];
 
-    // ================= 6 KITCHEN DANGER HOTSPOTS (MAPPED TO DangerKeepOut.jpg) =================
     const HOTSPOTS = [
         {
             id: 1, x: 9, y: 73, icon: '🥩',
@@ -908,6 +905,7 @@
     let showCC = true;
     let activeSegIdx = -1;
     let activeWordIdx = -1;
+    let rafId = null;
     let isPendingSubmit = false;
 
     // Quiz state
@@ -962,7 +960,7 @@
         document.getElementById('tabQuiz').classList.toggle('active', mode === 'quiz');
     }
 
-    // ================= AUDIO & WORD-BY-WORD SUBTITLE SYNC =================
+    // ================= AUDIO & 60FPS WORD-BY-WORD SYNC =================
     function updatePlayButtons(playing) {
         document.getElementById('playBtn').innerText = playing ? '⏸️ หยุดชั่วคราว' : '▶️ เล่นเสียง';
         document.getElementById('fsPlayBtn').innerText = playing ? '⏸️ Pause' : '▶️ Play';
@@ -982,12 +980,15 @@
     function replayAudio() {
         closeVocabPopover();
         audioEl.currentTime = 0;
+        activeSegIdx = -1;
+        activeWordIdx = -1;
         audioEl.play().catch(() => {});
     }
 
     function jumpToTime(sec) {
         closeVocabPopover();
         audioEl.currentTime = sec;
+        syncSubtitle();
         audioEl.play().catch(() => {});
     }
 
@@ -1029,15 +1030,16 @@
     }
 
     function syncSubtitle() {
-        const t = audioEl.currentTime;
+        // ชดเชยล่วงหน้า 40ms เพื่อให้ไฮไลต์เด้งทันจังหวะเสียงพูดเป๊ะ
+        const t = audioEl.currentTime + 0.04;
+
         let segIdx = -1;
-        for (let i = 0; i < SEGMENTS.length; i++) {
-            if (t >= SEGMENTS[i].start - 0.12 && t <= SEGMENTS[i].end + 0.55) {
+        for (let i = SEGMENTS.length - 1; i >= 0; i--) {
+            if (t >= SEGMENTS[i].start - 0.15) {
                 segIdx = i;
                 break;
             }
         }
-
         if (segIdx === -1) return;
 
         if (activeSegIdx !== segIdx) {
@@ -1046,11 +1048,12 @@
             renderSegment(segIdx);
         }
 
+        // ไล่ย้อนหลังจากคำล่าสุดลงมา เพื่อตัดปัญหาคำก่อนหน้าทับเวลาคำถัดไป
         const words = SEGMENTS[segIdx].words;
         let wIdx = -1;
-        for (let i = 0; i < words.length; i++) {
-            if (t >= words[i].s - 0.05 && t <= words[i].e + 0.08) {
-                wIdx = i;
+        for (let i = words.length - 1; i >= 0; i--) {
+            if (t >= words[i].s) {
+                if (t <= words[i].e + 0.12) wIdx = i;
                 break;
             }
         }
@@ -1068,20 +1071,47 @@
         }
     }
 
-    audioEl.addEventListener('play', () => updatePlayButtons(true));
-    audioEl.addEventListener('pause', () => updatePlayButtons(false));
-    audioEl.addEventListener('ended', () => updatePlayButtons(false));
+    function stopSyncLoop() {
+        if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+    }
+
+    function startSyncLoop() {
+        stopSyncLoop();
+        const tick = () => {
+            seekBar.value = audioEl.currentTime;
+            document.getElementById('curTime').innerText = formatTime(audioEl.currentTime);
+            syncSubtitle();
+            if (!audioEl.paused && !audioEl.ended) {
+                rafId = requestAnimationFrame(tick);
+            } else {
+                rafId = null;
+            }
+        };
+        rafId = requestAnimationFrame(tick);
+    }
+
+    audioEl.addEventListener('play', () => {
+        updatePlayButtons(true);
+        startSyncLoop();
+    });
+    audioEl.addEventListener('pause', () => {
+        updatePlayButtons(false);
+        stopSyncLoop();
+    });
+    audioEl.addEventListener('ended', () => {
+        updatePlayButtons(false);
+        stopSyncLoop();
+    });
     audioEl.addEventListener('loadedmetadata', () => {
         seekBar.max = audioEl.duration || 52;
         document.getElementById('durTime').innerText = formatTime(audioEl.duration);
     });
-    audioEl.addEventListener('timeupdate', () => {
-        seekBar.value = audioEl.currentTime;
-        document.getElementById('curTime').innerText = formatTime(audioEl.currentTime);
-        syncSubtitle();
-    });
     seekBar.addEventListener('input', () => {
         audioEl.currentTime = parseFloat(seekBar.value);
+        document.getElementById('curTime').innerText = formatTime(audioEl.currentTime);
         syncSubtitle();
     });
 

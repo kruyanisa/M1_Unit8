@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Danger! Keep Out - Unit 8f Curricular Cut</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+    <style>
+        :root {
+            --danger: #dc2626;
+            --danger-dark: #991b1b;
+            --amber: #f59e0b;
+            --amber-dark: #b45309;
+            --safe: #10b981;
+            --safe-dark: #047857;
+            --teal: #0d9488;
+            --teal-dark: #0f766e;
+            --sky: #0284c7;
+            --sky-dark: #0369a1;
+            --slate: #64748b;
+            --slate-dark: #475569;
+            --ink: #1e293b;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            padding: 12px 12px 52px 12px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--ink);
+            background: linear-gradient(155deg, #fff7ed 0%, #fef2f2 52%, #ecfdf5 100%);
+        }
+
+        /* Profile Bar */
+        .profile-bar {
+            width: 100%;
+            max-width: 860px;
+            font-size: clamp(12px, 3.2vw, 14px);
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid #fca5a5;
+            padding: 8px 14px;
+            border-radius: 20px;
+            color: var(--danger-dark);
+            font-weight: 700;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.1);
+        }
+
+        .btn-switch {
+            background: var(--danger);
+            color: #fff;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* Main Shell */
+        .card-shell {
+            width: 100%;
+            max-width: 860px;
+            background: rgba(255, 255, 255, 0.98);
+            border: 3px solid #fdba74;
+            border-radius: 28px;
+            padding: 18px;
+            box-shadow: 0 14px 32px rgba(180, 83, 9, 0.14);
+        }
+
+        .header-top { text-align: center; margin-bottom: 14px; }
+
+        .badge-unit {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--danger), var(--amber));
+            color: #fff;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--danger-dark);
+            font-size: clamp(22px, 5.6vw, 32px);
+            margin: 0 0 4px 0;
+        }
+
+        .sub-note {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Mode Tabs */
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 14px 0;
+        }
+
+        .mode-tab {
+            padding: 11px 8px;
+            border-radius: 16px;
+            border: 2.5px solid #e2e8f0;
+            background: #f8fafc;
+            color: #475569;
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(13px, 3.4vw, 15px);
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+            text-align: center;
+        }
+
+        .mode-tab.active {
+            background: linear-gradient(135deg, #fff7ed, #fef3c7);
+            border-color: var(--amber);
+            color: #92400e;
+            box-shadow: 0 4px 0 #fcd34d;
+        }
+
+        /* 3D Buttons */
+        .btn-3d {
+            padding: 8px 14px;
+            background: var(--danger);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--danger-dark);
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .btn-3d:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+        .btn-3d:disabled { background: #94a3b8; box-shadow: 0 4px 0 #64748b; cursor: not-allowed; opacity: 0.75; }
+
+        .btn-safe { background: var(--safe); box-shadow: 0 4px 0 var(--safe-dark); }
+        .btn-amber { background: var(--amber); box-shadow: 0 4px 0 var(--amber-dark); }
+        .btn-teal { background: var(--teal); box-shadow: 0 4px 0 var(--teal-dark); }
+        .btn-sky { background: var(--sky); box-shadow: 0 4px 0 var(--sky-dark); }
+        .btn-slate { background: var(--slate); box-shadow: 0 4px 0 var(--slate-dark); }
+
+        /* ================= MEDIA STAGE (16:9 + FULLSCREEN) ================= */
+        .stage-wrapper {
+            position: relative;
+            width: 100%;
+            background: #0f172a;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #fde68a;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+        }
+
+        .stage-canvas {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            margin: 0 auto;
+            background: #0f172a;
+        }
+
+        .stage-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* Pseudo-fullscreen & Native Fullscreen */
+        .stage-wrapper.is-pseudo-fs {
+            position: fixed;
+            inset: 0;
+            z-index: 4000;
+            border-radius: 0;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000000;
+        }
+
+        .stage-wrapper:fullscreen,
+        .stage-wrapper:-webkit-full-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000000;
+            border-radius: 0;
+            border: none;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .stage-wrapper.is-pseudo-fs .stage-canvas,
+        .stage-wrapper:fullscreen .stage-canvas,
+        .stage-wrapper:-webkit-full-screen .stage-canvas {
+            width: min(100vw, calc(100vh * 16 / 9));
+            height: min(100vh, calc(100vw * 9 / 16));
+        }
+
+        /* Floating Controls strictly hidden outside Fullscreen */
+        .fs-floating-bar {
+            display: none;
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            z-index: 4500;
+            gap: 8px;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(6px);
+            padding: 6px 10px;
+            border-radius: 16px;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .stage-wrapper.is-pseudo-fs .fs-floating-bar,
+        .stage-wrapper:fullscreen .fs-floating-bar,
+        .stage-wrapper:-webkit-full-screen .fs-floating-bar {
+            display: flex;
+        }
+
+        .fs-btn {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .fs-btn:hover { background: rgba(255, 255, 255, 0.28); }
+        .fs-btn-exit { background: rgba(220, 38, 38, 0.85); border-color: #fca5a5; }
+
+        /* ================= OVERLAY SUBTITLES (CC) ================= */
+        .subtitle-overlay {
+            position: absolute;
+            left: 3%;
+            right: 3%;
+            bottom: 4%;
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .subtitle-box {
+            background: rgba(15, 23, 42, 0.84);
+            backdrop-filter: blur(4px);
+            color: #f8fafc;
+            padding: 8px 14px;
+            border-radius: 14px;
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(13px, 3vw, 19px);
+            font-weight: 600;
+            line-height: 1.55;
+            text-align: center;
+            max-width: 96%;
+            border: 1.5px solid rgba(253, 224, 71, 0.35);
+            pointer-events: auto;
+        }
+
+        .stage-wrapper.is-pseudo-fs .subtitle-box,
+        .stage-wrapper:fullscreen .subtitle-box,
+        .stage-wrapper:-webkit-full-screen .subtitle-box {
+            font-size: clamp(16px, 2.8vw, 26px);
+            padding: 10px 18px;
+        }
+
+        .sub-word {
+            display: inline-block;
+            padding: 0 3px;
+            border-radius: 6px;
+            transition: background 0.12s, color 0.12s, transform 0.12s;
+        }
+
+        .sub-word.active-word {
+            background: #facc15;
+            color: #0f172a;
+            font-weight: 700;
+            transform: scale(1.06);
+        }
+
+        .sub-word.vocab-hit {
+            text-decoration: underline;
+            text-decoration-style: dotted;
+            text-decoration-color: #38bdf8;
+            text-underline-offset: 4px;
+            color: #7dd3fc;
+            cursor: pointer;
+        }
+        .sub-word.vocab-hit.active-word {
+            color: #0f172a;
+            text-decoration-color: #0f172a;
+        }
+
+        /* Vocabulary Popover (Fixed + Fullscreen Safe) */
+        #vocab-popover {
+            position: fixed;
+            display: none;
+            z-index: 9999;
+            background: #ffffff;
+            border: 3px solid var(--sky);
+            border-radius: 16px;
+            padding: 10px 14px;
+            min-width: 190px;
+            max-width: 260px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35);
+            font-family: 'Prompt', sans-serif;
+            color: var(--ink);
+        }
+        .vp-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        .vp-word { font-size: 16px; font-weight: 700; color: var(--sky-dark); }
+        .vp-pos {
+            font-size: 11px;
+            font-weight: 700;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 1px 7px;
+            border-radius: 999px;
+        }
+        .vp-th { font-size: 14.5px; font-weight: 700; color: #047857; }
+        .vp-close {
+            background: #f1f5f9;
+            border: none;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #475569;
+        }
+
+        /* ================= AUDIO BAR & TRANSCRIPT ================= */
+        .audio-bar {
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border: 2px solid #fcd34d;
+            border-radius: 18px;
+            padding: 12px 14px;
+            margin-top: 12px;
+        }
+
+        .seek-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 10px;
+        }
+
+        .seek-row input[type="range"] {
+            flex: 1;
+            accent-color: var(--danger);
+            cursor: pointer;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+        }
+        @media (max-width: 680px) {
+            .section-grid { grid-template-columns: 1fr; }
+        }
+
+        .guide-card {
+            background: #ffffff;
+            border: 2.5px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 12px 13px;
+            cursor: pointer;
+            transition: border-color 0.18s, transform 0.14s, background 0.18s;
+        }
+        .guide-card:hover { transform: translateY(-2px); border-color: var(--amber); }
+        .guide-card.active-sec {
+            border-color: var(--danger);
+            background: #fff7ed;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.12);
+        }
+        .guide-title {
+            font-family: 'Prompt', sans-serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--danger-dark);
+            margin-bottom: 5px;
+        }
+        .guide-body {
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        /* ================= MODE 2: HOTSPOT DETECTIVE QUIZ ================= */
+        .quiz-banner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: #fef2f2;
+            border: 2px solid #fca5a5;
+            border-radius: 16px;
+            padding: 9px 14px;
+            margin-bottom: 12px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--danger-dark);
+        }
+
+        .hotspot-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 25;
+        }
+
+        .hotspot-pin {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            width: clamp(32px, 5.5vw, 44px);
+            height: clamp(32px, 5.5vw, 44px);
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            background: rgba(220, 38, 38, 0.92);
+            color: #ffffff;
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(13px, 2.5vw, 17px);
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7), 0 4px 12px rgba(0, 0, 0, 0.45);
+            animation: pulsePin 1.7s infinite;
+            transition: transform 0.15s, background 0.2s;
+        }
+
+        .hotspot-pin:hover { transform: translate(-50%, -50%) scale(1.14); }
+
+        .hotspot-pin.done-ok {
+            background: #10b981;
+            animation: none;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.55);
+        }
+
+        .hotspot-pin.done-no {
+            background: #64748b;
+            animation: none;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.45);
+        }
+
+        @keyframes pulsePin {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75), 0 4px 10px rgba(0, 0, 0, 0.4); }
+            70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0), 0 4px 10px rgba(0, 0, 0, 0.4); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 10px rgba(0, 0, 0, 0.4); }
+        }
+
+        .found-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+        @media (max-width: 600px) {
+            .found-list { grid-template-columns: 1fr; }
+        }
+
+        .found-chip {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 14px;
+            padding: 8px 11px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .found-chip.chip-ok {
+            background: #f0fdf4;
+            border: 2px solid var(--safe);
+            color: #065f46;
+        }
+        .found-chip.chip-no {
+            background: #fff1f2;
+            border: 2px solid var(--danger);
+            color: #991b1b;
+        }
+
+        /* ================= MODALS ================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.22s;
+            padding: 15px;
+        }
+        .modal-overlay.active { visibility: visible; opacity: 1; }
+
+        .modal-box {
+            background: #fff;
+            padding: 24px 20px;
+            border-radius: 26px;
+            text-align: center;
+            width: 100%;
+            max-width: 420px;
+            border: 4px solid var(--danger);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-box input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 10px;
+            border: 2px solid #fca5a5;
+            border-radius: 14px;
+            text-align: center;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .q-modal-title {
+            font-family: 'Prompt', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--danger-dark);
+            margin: 0 0 6px 0;
+        }
+        .q-modal-sub {
+            font-size: 13.5px;
+            color: #64748b;
+            font-weight: 600;
+            margin: 0 0 12px 0;
+        }
+
+        .q-opt-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .q-opt-btn {
+            padding: 11px 13px;
+            border-radius: 14px;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--ink);
+            font-family: 'Prompt', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            transition: 0.14s;
+        }
+        .q-opt-btn:hover:not(:disabled) { border-color: var(--amber); background: #fffbeb; }
+        .q-opt-btn.opt-right { background: #dcfce7; border-color: var(--safe); color: #065f46; font-weight: 700; }
+        .q-opt-btn.opt-wrong { background: #ffe4e6; border-color: var(--danger); color: #991b1b; }
+
+        .opt-abc {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: #334155;
+            font-size: 12.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .q-modal-fb {
+            margin-top: 12px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            min-height: 22px;
+        }
+
+        .score-num {
+            font-family: 'Fredoka One', cursive;
+            font-size: 56px;
+            color: var(--danger);
+            margin: 8px 0;
+            display: block;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- User Profile Bar -->
+    <div id="userProfile" class="profile-bar" style="display:none;">
+        <span>👤 <span id="p_name"></span> | 🏫 <span id="p_room"></span> | 🆔 <span id="p_id"></span></span>
+        <button class="btn-switch" onclick="switchAccount()">🔄 สลับบัญชี</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="card-shell">
+        <div class="header-top">
+            <div class="badge-unit">Unit 8f • Curricular Cut (Kitchen Safety)</div>
+            <h1>☠️ DANGER! KEEP OUT</h1>
+            <p class="sub-note">ฟังและอ่านกฎความปลอดภัยในห้องครัว แล้วเล่นเกมจับผิด 6 จุดอันตรายบนภาพ (เต็ม 6 คะแนน)</p>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="mode-tabs">
+            <button id="tabListen" class="mode-tab active" onclick="switchMode('listen')">🎧 1. ฟัง-อ่านซับ &amp; คำศัพท์</button>
+            <button id="tabQuiz" class="mode-tab" onclick="switchMode('quiz')">🔍 2. จับผิด 6 จุด (6 คะแนน)</button>
+        </div>
+
+        <!-- ==================== MODE 1: LISTEN & SYNCED SUBTITLES ==================== -->
+        <div id="viewListen">
+            <div class="stage-wrapper" id="stageWrapper">
+                <div class="fs-floating-bar">
+                    <button id="fsPlayBtn" class="fs-btn" onclick="togglePlay()">▶️ Play</button>
+                    <button class="fs-btn fs-btn-exit" onclick="exitFullscreen()">✕ Exit (Esc)</button>
+                </div>
+
+                <div class="stage-canvas">
+                    <img src="DangerKeepOut.jpg" alt="Danger Keep Out Kitchen" class="stage-img">
+                    <div class="subtitle-overlay" id="subtitleOverlay">
+                        <div class="subtitle-box" id="subtitleBox">กด ▶️ เล่นเสียง เพื่อดูซับไตเติล (แตะคำศัพท์สีฟ้าเพื่อดูคำแปล)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audio Controls -->
+            <div class="audio-bar">
+                <div class="seek-row">
+                    <span id="curTime">0:00</span>
+                    <input type="range" id="seekBar" min="0" max="52" value="0" step="0.05">
+                    <span id="durTime">0:51</span>
+                </div>
+                <div class="btn-row">
+                    <button id="playBtn" class="btn-3d btn-sky" onclick="togglePlay()">▶️ เล่นเสียง</button>
+                    <button class="btn-3d btn-amber" onclick="replayAudio()">🔄 ฟังใหม่</button>
+                    <button id="speedBtn" class="btn-3d btn-teal" onclick="toggleSpeed()">🐢 ปกติ (1x)</button>
+                    <button id="ccBtn" class="btn-3d btn-slate" onclick="toggleCC()">💬 ซับ CC: เปิด</button>
+                    <button class="btn-3d btn-safe" onclick="enterFullscreen()">⛶ เต็มจอ</button>
+                </div>
+            </div>
+
+            <!-- 3 Quick-Jump Reading Sections -->
+            <div class="section-grid">
+                <div class="guide-card" id="secCard0" onclick="jumpToTime(0.31)">
+                    <div class="guide-title">🧼 1. Keeping clean</div>
+                    <div class="guide-body">Don't let pets in the kitchen. Always wash your hands well before you touch any food. Clean the work surfaces well to keep bacteria away!</div>
+                </div>
+                <div class="guide-card" id="secCard1" onclick="jumpToTime(13.50)">
+                    <div class="guide-title">🔪 2. Preparing food</div>
+                    <div class="guide-body">Wash fruit and vegetables well. Never chop raw meat and then use the same knife for other food, to cut your bread, for example. There are lots of dangerous bacteria on raw meat. Use sharp knives and chop very carefully.</div>
+                </div>
+                <div class="guide-card" id="secCard2" onclick="jumpToTime(33.61)">
+                    <div class="guide-title">❄️ 3. Storing food</div>
+                    <div class="guide-body">Bacteria can't live in the cold, but they love warm kitchens! Always keep raw meat, cooked food and dairy products like milk, cheese and yoghurt in the fridge. Don't put other food next to raw meat!</div>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:16px;">
+                <button class="btn-3d btn-safe" style="padding:12px 26px; font-size:15.5px;" onclick="switchMode('quiz')">🔍 พร้อมแล้ว! ไปจับผิด 6 จุดอันตราย ➡️</button>
+            </div>
+        </div>
+
+        <!-- ==================== MODE 2: SPOT 6 DANGERS QUIZ ==================== -->
+        <div id="viewQuiz" style="display:none;">
+            <div class="quiz-banner">
+                <span>🔍 แตะจุดเตือน <b>1 – 6</b> บนภาพครัว แล้วตอบว่าจุดนั้นผิดอะไร</span>
+                <span id="quizLiveStatus" style="color:#047857;">ตรวจแล้ว: 0/6 | คะแนน: 0</span>
+            </div>
+
+            <div class="stage-wrapper" style="border-color:#fca5a5;">
+                <div class="stage-canvas">
+                    <img src="DangerKeepOut.jpg" alt="Spot the dangers in the kitchen" class="stage-img">
+                    <div class="hotspot-layer" id="hotspotLayer"></div>
+                </div>
+            </div>
+
+            <div class="found-list" id="foundList"></div>
+
+            <div style="text-align:center; margin-top:14px;">
+                <button class="btn-3d btn-slate" onclick="resetDetectiveQuiz()">🔄 เริ่มจับผิดใหม่</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vocabulary Popover (Dynamically moved into fullscreen element when needed) -->
+    <div id="vocab-popover">
+        <div class="vp-head">
+            <div>
+                <span class="vp-word" id="vpWord"></span>
+                <span class="vp-pos" id="vpPos"></span>
+            </div>
+            <button class="vp-close" onclick="closeVocabPopover()">✕</button>
+        </div>
+        <div class="vp-th" id="vpTh"></div>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audioEl" src="DangerKeepOut.mp3" preload="auto"></audio>
+
+    <!-- Hotspot Question Modal -->
+    <div class="modal-overlay" id="qModal">
+        <div class="modal-box">
+            <div style="font-size:34px; margin-bottom:4px;" id="qModalIcon">⚠️</div>
+            <h3 class="q-modal-title" id="qModalTitle">จุดอันตรายที่ 1</h3>
+            <p class="q-modal-sub" id="qModalSub">What is wrong at this spot? (จุดนี้มีอะไรผิดปกติ?)</p>
+            <div class="q-opt-list" id="qModalOpts"></div>
+            <div class="q-modal-fb" id="qModalFb"></div>
+            <button id="qModalCloseBtn" class="btn-3d btn-slate" style="margin-top:12px; width:100%;" onclick="closeHotspotModal()">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-box" style="max-width:340px;">
+            <h2 id="modalTitle" style="color:var(--danger-dark); margin:0 0 6px 0; font-family:'Prompt';">📝 ลงชื่อเข้าเรียน</h2>
+            <p id="modalSub" style="color:#64748b; font-weight:600; margin:0 0 12px 0; font-size:14px;">กรอกข้อมูลเพื่อเริ่มเรียนและบันทึกคะแนน</p>
+            <input type="text" id="in_name" placeholder="ชื่อ - นามสกุล">
+            <input type="text" id="in_room" placeholder="ชั้น/ห้อง (เช่น 1/1)">
+            <input type="text" id="in_id" placeholder="รหัสนักเรียน (5 หลัก)" maxlength="5">
+            <button class="btn-3d" style="width:100%;" onclick="confirmUser()">🚀 เริ่มเรียนเลย</button>
+        </div>
+    </div>
+
+    <!-- Score Modal -->
+    <div class="modal-overlay" id="scoreModal">
+        <div class="modal-box" style="max-width:340px;">
+            <h2 style="color:var(--danger-dark); margin:0; font-family:'Prompt';">🎉 ภารกิจนักสืบเสร็จสิ้น!</h2>
+            <p style="color:#64748b; font-weight:600; margin:6px 0 0 0; font-size:14px;">Danger! Keep Out (จับผิด 6 จุด)</p>
+            <span class="score-num"><span id="finalScoreText">0</span><span style="font-size:26px; color:#94a3b8;">/6</span></span>
+            <div id="saveStatus" style="font-weight:700; font-size:14px; margin-bottom:14px; color:#d97706; min-height:20px;"></div>
+            <button id="playAgainBtn" class="btn-3d btn-safe" style="width:100%;" onclick="closeScoreModal()" disabled>👍 ตกลง / ดูเฉลย</button>
+        </div>
+    </div>
+
+<script>
+    const TOPIC_NAME = 'ม.1 Unit 8 Curricular Cut Danger Keep Out';
+
+    // ================= VOCABULARY DICTIONARY (CONTEXT-MATCHED FOR SUBTITLES) =================
+    const VOCAB_DICT = {
+        'keeping':    { head: 'keep clean', pos: 'phr.', th: 'รักษาความสะอาด' },
+        'clean':      { head: 'keep clean', pos: 'phr.', th: 'รักษาความสะอาด / ทำความสะอาด' },
+        'touch':      { head: 'touch',      pos: 'v.',   th: 'สัมผัส, จับ' },
+        'surfaces':   { head: 'surface',    pos: 'n.',   th: 'พื้นผิว (เคาน์เตอร์ทำอาหาร)' },
+        'surface':    { head: 'surface',    pos: 'n.',   th: 'พื้นผิว (เคาน์เตอร์ทำอาหาร)' },
+        'keep':       { head: 'keep away',  pos: 'phr.', th: 'กันให้ออกห่าง / เก็บรักษา' },
+        'away':       { head: 'keep away',  pos: 'phr.', th: 'กันให้ออกห่าง, ป้องกันไม่ให้เข้าใกล้' },
+        'bacteria':   { head: 'bacteria',   pos: 'n.',   th: 'แบคทีเรีย, เชื้อโรค' },
+        'fruit':      { head: 'fruit',      pos: 'n.',   th: 'ผลไม้' },
+        'vegetables': { head: 'vegetables', pos: 'n.',   th: 'ผัก' },
+        'chop':       { head: 'chop',       pos: 'v.',   th: 'สับ, หั่น' },
+        'raw':        { head: 'raw',        pos: 'adj.', th: 'ดิบ (ยังไม่ปรุงสุก)' },
+        'dangerous':  { head: 'dangerous',  pos: 'adj.', th: 'ที่เป็นอันตราย' },
+        'carefully':  { head: 'carefully',  pos: 'adv.', th: 'อย่างระมัดระวัง' },
+        'dairy':      { head: 'dairy',      pos: 'adj.', th: 'ที่ทำจากนม (นม ชีส โยเกิร์ต)' },
+        'products':   { head: 'product',    pos: 'n.',   th: 'ผลิตภัณฑ์' },
+        'yogurt':     { head: 'yoghurt',    pos: 'n.',   th: 'โยเกิร์ต' },
+        'yoghurt':    { head: 'yoghurt',    pos: 'n.',   th: 'โยเกิร์ต' }
+    };
+
+    // ================= EXACT WORD TIMESTAMPS FROM DangerKeepOut.json =================
+    const SEGMENTS = [
+        { sec: 0, start: 0.311, end: 1.272, words: [{w:"Keeping",s:0.311,e:0.772},{w:"clean.",s:0.872,e:1.272}] },
+        { sec: 0, start: 1.993, end: 3.795, words: [{w:"Don't",s:1.993,e:2.253},{w:"let",s:2.333,e:2.553},{w:"pets",s:2.654,e:3.054},{w:"in",s:3.174,e:3.254},{w:"the",s:3.294,e:3.354},{w:"kitchen.",s:3.394,e:3.795}] },
+        { sec: 0, start: 4.475, end: 8.159, words: [{w:"Always",s:4.475,e:4.896},{w:"wash",s:4.996,e:5.256},{w:"your",s:5.276,e:5.436},{w:"hands",s:5.476,e:5.817},{w:"well",s:5.937,e:6.297},{w:"before",s:6.377,e:6.737},{w:"you",s:6.777,e:6.938},{w:"touch",s:6.978,e:7.258},{w:"any",s:7.558,e:7.738},{w:"food.",s:7.818,e:8.159}] },
+        { sec: 0, start: 8.719, end: 12.403, words: [{w:"Clean",s:8.719,e:9.06},{w:"the",s:9.1,e:9.18},{w:"work",s:9.24,e:9.52},{w:"surfaces",s:9.56,e:10.061},{w:"well",s:10.141,e:10.441},{w:"to",s:10.721,e:10.821},{w:"keep",s:10.881,e:11.122},{w:"bacteria",s:11.202,e:11.982},{w:"away.",s:12.123,e:12.403}] },
+        { sec: 1, start: 13.503, end: 14.624, words: [{w:"Preparing",s:13.503,e:14.204},{w:"food.",s:14.304,e:14.624}] },
+        { sec: 1, start: 15.484, end: 17.626, words: [{w:"Wash",s:15.484,e:15.805},{w:"fruit",s:15.905,e:16.225},{w:"and",s:16.285,e:16.365},{w:"vegetables",s:16.425,e:17.026},{w:"well.",s:17.306,e:17.626}] },
+        { sec: 1, start: 18.306, end: 24.391, words: [{w:"Never",s:18.306,e:18.607},{w:"chop",s:18.707,e:19.007},{w:"raw",s:19.127,e:19.387},{w:"meat",s:19.447,e:19.728},{w:"and",s:20.048,e:20.128},{w:"then",s:20.188,e:20.368},{w:"use",s:20.568,e:20.708},{w:"the",s:20.748,e:20.868},{w:"same",s:20.928,e:21.189},{w:"knife",s:21.289,e:21.609},{w:"for",s:21.729,e:21.889},{w:"other",s:21.969,e:22.169},{w:"food",s:22.229,e:22.53},{w:"to",s:22.87,e:22.97},{w:"cut",s:23.03,e:23.21},{w:"your",s:23.23,e:23.37},{w:"bread,",s:23.41,e:23.67},{w:"for",s:23.73,e:23.85},{w:"example.",s:23.911,e:24.391}] },
+        { sec: 1, start: 25.031, end: 28.494, words: [{w:"There",s:25.031,e:25.231},{w:"are",s:25.271,e:25.392},{w:"lots",s:25.512,e:25.812},{w:"of",s:25.892,e:25.952},{w:"dangerous",s:26.112,e:26.672},{w:"bacteria",s:26.733,e:27.453},{w:"on",s:27.613,e:27.693},{w:"raw",s:27.833,e:28.134},{w:"meat.",s:28.214,e:28.494}] },
+        { sec: 1, start: 29.214, end: 32.477, words: [{w:"Use",s:29.214,e:29.394},{w:"sharp",s:29.475,e:29.815},{w:"knives",s:29.895,e:30.255},{w:"and",s:30.595,e:30.695},{w:"chop",s:30.795,e:31.096},{w:"very",s:31.396,e:31.856},{w:"carefully.",s:31.956,e:32.477}] },
+        { sec: 2, start: 33.617, end: 34.538, words: [{w:"Storing",s:33.617,e:34.138},{w:"food.",s:34.218,e:34.538}] },
+        { sec: 2, start: 35.199, end: 39.905, words: [{w:"Bacteria",s:35.199,e:35.96},{w:"can't",s:36.08,e:36.441},{w:"live",s:36.541,e:36.781},{w:"in",s:36.881,e:36.961},{w:"the",s:36.981,e:37.062},{w:"cold,",s:37.102,e:37.442},{w:"but",s:37.823,e:38.003},{w:"they",s:38.063,e:38.303},{w:"love",s:38.383,e:38.724},{w:"warm",s:38.944,e:39.304},{w:"kitchens.",s:39.385,e:39.905}] },
+        { sec: 2, start: 40.626, end: 47.895, words: [{w:"Always",s:40.626,e:41.007},{w:"keep",s:41.127,e:41.407},{w:"raw",s:41.567,e:41.828},{w:"meat,",s:41.888,e:42.188},{w:"cooked",s:42.569,e:42.829},{w:"food",s:42.889,e:43.189},{w:"and",s:43.53,e:43.63},{w:"dairy",s:43.71,e:44.071},{w:"products",s:44.111,e:44.571},{w:"like",s:44.651,e:44.852},{w:"milk,",s:44.972,e:45.272},{w:"cheese",s:45.673,e:46.053},{w:"and",s:46.173,e:46.273},{w:"yoghurt",s:46.333,e:46.734},{w:"in",s:47.174,e:47.315},{w:"the",s:47.375,e:47.475},{w:"fridge.",s:47.535,e:47.895}] },
+        { sec: 2, start: 48.496, end: 51.180, words: [{w:"Don't",s:48.496,e:48.777},{w:"put",s:48.877,e:49.097},{w:"other",s:49.297,e:49.477},{w:"food",s:49.537,e:49.838},{w:"next",s:50.078,e:50.359},{w:"to",s:50.399,e:50.519},{w:"raw",s:50.599,e:50.859},{w:"meat.",s:50.939,e:51.18}] }
+    ];
+
+    // ================= 6 KITCHEN DANGER HOTSPOTS (MAPPED TO DangerKeepOut.jpg) =================
+    const HOTSPOTS = [
+        {
+            id: 1, x: 9, y: 73, icon: '🥩',
+            shortTitle: 'เนื้อดิบบนจานนอกตู้เย็น',
+            correct: "The meat isn't in the fridge.",
+            distractors: [
+                "The meat is cooked well.",
+                "The meat is frozen in the freezer."
+            ]
+        },
+        {
+            id: 2, x: 25, y: 81, icon: '🔪',
+            shortTitle: 'เขียงเนื้อดิบกับขนมปัง',
+            correct: "The same knife is being used to cut the meat and bread.",
+            distractors: [
+                "The bread is kept inside the oven.",
+                "There are two clean knives for the bread."
+            ]
+        },
+        {
+            id: 3, x: 43, y: 52, icon: '🧽',
+            shortTitle: 'คราบสกปรกบนเคาน์เตอร์',
+            correct: "The work surface is dirty.",
+            distractors: [
+                "The work surface is clean and dry.",
+                "There is no water in the kitchen sink."
+            ]
+        },
+        {
+            id: 4, x: 64, y: 76, icon: '🐕',
+            shortTitle: 'สุนัขเดินในห้องครัว',
+            correct: "There is a dog with muddy paws in the kitchen.",
+            distractors: [
+                "A cat is sleeping outside the kitchen.",
+                "The floor is very clean and shiny."
+            ]
+        },
+        {
+            id: 5, x: 78, y: 54, icon: '🥗',
+            shortTitle: 'จานเนื้อดิบกับผักผลไม้ในตู้เย็น',
+            correct: "In the fridge, there is a plate with both raw meat and fruits and vegetables on it.",
+            distractors: [
+                "The dairy products are on the kitchen floor.",
+                "There are no fruits or vegetables in the fridge."
+            ]
+        },
+        {
+            id: 6, x: 90, y: 38, icon: '🚪',
+            shortTitle: 'ประตูตู้เย็น',
+            correct: "The fridge door is open.",
+            distractors: [
+                "The fridge door is locked tightly.",
+                "The kitchen window is broken."
+            ]
+        }
+    ];
+
+    const audioEl = document.getElementById('audioEl');
+    const seekBar = document.getElementById('seekBar');
+    const stageWrapper = document.getElementById('stageWrapper');
+    const subtitleOverlay = document.getElementById('subtitleOverlay');
+    const subtitleBox = document.getElementById('subtitleBox');
+    const vocabPopover = document.getElementById('vocab-popover');
+
+    let isSlow = false;
+    let showCC = true;
+    let activeSegIdx = -1;
+    let activeWordIdx = -1;
+    let isPendingSubmit = false;
+
+    // Quiz state
+    let spotState = [];
+    let quizScore = 0;
+    let activeSpotIdx = -1;
+    let currentOptions = [];
+
+    // ================= SOUND & UTILS =================
+    function playSfx(type) {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.type = type === 'ok' ? 'triangle' : 'sawtooth';
+            osc.frequency.setValueAtTime(type === 'ok' ? 587.33 : 220, ctx.currentTime);
+            if (type === 'ok') osc.frequency.setValueAtTime(880, ctx.currentTime + 0.09);
+            gain.gain.setValueAtTime(0.14, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.24);
+        } catch (e) {}
+    }
+
+    function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function formatTime(sec) {
+        if (isNaN(sec)) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    // ================= MODE SWITCHER =================
+    function switchMode(mode) {
+        audioEl.pause();
+        closeVocabPopover();
+        if (stageWrapper.classList.contains('is-pseudo-fs')) exitFullscreen();
+
+        document.getElementById('viewListen').style.display = mode === 'listen' ? 'block' : 'none';
+        document.getElementById('viewQuiz').style.display = mode === 'quiz' ? 'block' : 'none';
+        document.getElementById('tabListen').classList.toggle('active', mode === 'listen');
+        document.getElementById('tabQuiz').classList.toggle('active', mode === 'quiz');
+    }
+
+    // ================= AUDIO & WORD-BY-WORD SUBTITLE SYNC =================
+    function updatePlayButtons(playing) {
+        document.getElementById('playBtn').innerText = playing ? '⏸️ หยุดชั่วคราว' : '▶️ เล่นเสียง';
+        document.getElementById('fsPlayBtn').innerText = playing ? '⏸️ Pause' : '▶️ Play';
+    }
+
+    function togglePlay() {
+        closeVocabPopover();
+        if (audioEl.paused) {
+            audioEl.play().catch(() => {
+                Swal.fire('ไม่พบไฟล์เสียง', 'กรุณาตรวจสอบไฟล์ DangerKeepOut.mp3 ในโฟลเดอร์เดียวกันครับ', 'info');
+            });
+        } else {
+            audioEl.pause();
+        }
+    }
+
+    function replayAudio() {
+        closeVocabPopover();
+        audioEl.currentTime = 0;
+        audioEl.play().catch(() => {});
+    }
+
+    function jumpToTime(sec) {
+        closeVocabPopover();
+        audioEl.currentTime = sec;
+        audioEl.play().catch(() => {});
+    }
+
+    function toggleSpeed() {
+        isSlow = !isSlow;
+        audioEl.playbackRate = isSlow ? 0.85 : 1.0;
+        document.getElementById('speedBtn').innerText = isSlow ? '🐢 ช้า (0.85x)' : '🐢 ปกติ (1x)';
+    }
+
+    function toggleCC() {
+        showCC = !showCC;
+        subtitleOverlay.style.display = showCC ? 'flex' : 'none';
+        document.getElementById('ccBtn').innerText = showCC ? '💬 ซับ CC: เปิด' : '💬 ซับ CC: ปิด';
+    }
+
+    function renderSegment(segIdx) {
+        const seg = SEGMENTS[segIdx];
+        subtitleBox.innerHTML = '';
+
+        seg.words.forEach((wd, i) => {
+            const clean = wd.w.toLowerCase().replace(/[^a-z]/g, '');
+            const dictEntry = VOCAB_DICT[clean];
+            const span = document.createElement('span');
+            span.className = 'sub-word' + (dictEntry ? ' vocab-hit' : '');
+            span.id = `sw_${i}`;
+            span.textContent = wd.w;
+
+            if (dictEntry) {
+                span.onclick = (e) => openVocabPopover(e, dictEntry);
+            }
+
+            subtitleBox.appendChild(span);
+            if (i < seg.words.length - 1) subtitleBox.appendChild(document.createTextNode(' '));
+        });
+
+        [0, 1, 2].forEach(idx => {
+            document.getElementById(`secCard${idx}`).classList.toggle('active-sec', seg.sec === idx);
+        });
+    }
+
+    function syncSubtitle() {
+        const t = audioEl.currentTime;
+        let segIdx = -1;
+        for (let i = 0; i < SEGMENTS.length; i++) {
+            if (t >= SEGMENTS[i].start - 0.12 && t <= SEGMENTS[i].end + 0.55) {
+                segIdx = i;
+                break;
+            }
+        }
+
+        if (segIdx === -1) return;
+
+        if (activeSegIdx !== segIdx) {
+            activeSegIdx = segIdx;
+            activeWordIdx = -1;
+            renderSegment(segIdx);
+        }
+
+        const words = SEGMENTS[segIdx].words;
+        let wIdx = -1;
+        for (let i = 0; i < words.length; i++) {
+            if (t >= words[i].s - 0.05 && t <= words[i].e + 0.08) {
+                wIdx = i;
+                break;
+            }
+        }
+
+        if (activeWordIdx !== wIdx) {
+            if (activeWordIdx >= 0) {
+                const prev = document.getElementById(`sw_${activeWordIdx}`);
+                if (prev) prev.classList.remove('active-word');
+            }
+            activeWordIdx = wIdx;
+            if (wIdx >= 0) {
+                const cur = document.getElementById(`sw_${wIdx}`);
+                if (cur) cur.classList.add('active-word');
+            }
+        }
+    }
+
+    audioEl.addEventListener('play', () => updatePlayButtons(true));
+    audioEl.addEventListener('pause', () => updatePlayButtons(false));
+    audioEl.addEventListener('ended', () => updatePlayButtons(false));
+    audioEl.addEventListener('loadedmetadata', () => {
+        seekBar.max = audioEl.duration || 52;
+        document.getElementById('durTime').innerText = formatTime(audioEl.duration);
+    });
+    audioEl.addEventListener('timeupdate', () => {
+        seekBar.value = audioEl.currentTime;
+        document.getElementById('curTime').innerText = formatTime(audioEl.currentTime);
+        syncSubtitle();
+    });
+    seekBar.addEventListener('input', () => {
+        audioEl.currentTime = parseFloat(seekBar.value);
+        syncSubtitle();
+    });
+
+    // ================= FULLSCREEN + MOBILE FALLBACK =================
+    function enterFullscreen() {
+        closeVocabPopover();
+        const req = stageWrapper.requestFullscreen || stageWrapper.webkitRequestFullscreen;
+        if (req) {
+            Promise.resolve(req.call(stageWrapper)).catch(() => {
+                stageWrapper.classList.add('is-pseudo-fs');
+                document.body.style.overflow = 'hidden';
+            });
+        } else {
+            stageWrapper.classList.add('is-pseudo-fs');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function exitFullscreen() {
+        closeVocabPopover();
+        stageWrapper.classList.remove('is-pseudo-fs');
+        document.body.style.overflow = '';
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        if (fsEl) {
+            const ex = document.exitFullscreen || document.webkitExitFullscreen;
+            if (ex) ex.call(document).catch(() => {});
+        }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && stageWrapper.classList.contains('is-pseudo-fs')) {
+            exitFullscreen();
+        }
+    });
+
+    document.addEventListener('fullscreenchange', () => closeVocabPopover());
+    document.addEventListener('webkitfullscreenchange', () => closeVocabPopover());
+
+    // ================= FULLSCREEN-SAFE VOCAB POPOVER =================
+    function openVocabPopover(e, entry) {
+        e.stopPropagation();
+        audioEl.pause();
+
+        const fsHost = document.fullscreenElement || document.webkitFullscreenElement || document.body;
+        if (vocabPopover.parentElement !== fsHost) {
+            fsHost.appendChild(vocabPopover);
+        }
+
+        document.getElementById('vpWord').innerText = entry.head;
+        document.getElementById('vpPos').innerText = entry.pos;
+        document.getElementById('vpTh').innerText = entry.th;
+
+        vocabPopover.style.display = 'block';
+        const popW = vocabPopover.offsetWidth || 220;
+        const popH = vocabPopover.offsetHeight || 85;
+        const pad = 12;
+
+        let left = e.clientX - popW / 2;
+        let top = e.clientY - popH - 14;
+
+        if (left < pad) left = pad;
+        if (left + popW > window.innerWidth - pad) left = window.innerWidth - popW - pad;
+        if (top < pad) top = e.clientY + 18;
+        if (top + popH > window.innerHeight - pad) top = window.innerHeight - popH - pad;
+
+        vocabPopover.style.left = `${left}px`;
+        vocabPopover.style.top = `${top}px`;
+    }
+
+    function closeVocabPopover() {
+        vocabPopover.style.display = 'none';
+    }
+
+    document.addEventListener('click', (e) => {
+        if (!vocabPopover.contains(e.target)) closeVocabPopover();
+    });
+
+    // ================= MODE 2: SPOT 6 DANGERS QUIZ =================
+    function resetDetectiveQuiz() {
+        spotState = HOTSPOTS.map(() => ({ answered: false, isRight: false, chosen: '' }));
+        quizScore = 0;
+        activeSpotIdx = -1;
+        renderHotspots();
+    }
+
+    function renderHotspots() {
+        const layer = document.getElementById('hotspotLayer');
+        const list = document.getElementById('foundList');
+        layer.innerHTML = '';
+        list.innerHTML = '';
+
+        let answeredCount = 0;
+        HOTSPOTS.forEach((sp, idx) => {
+            const st = spotState[idx];
+            if (st.answered) answeredCount++;
+
+            const pin = document.createElement('button');
+            pin.className = 'hotspot-pin' + (st.answered ? (st.isRight ? ' done-ok' : ' done-no') : '');
+            pin.style.left = sp.x + '%';
+            pin.style.top = sp.y + '%';
+            pin.innerText = st.answered ? (st.isRight ? '✓' : '✕') : sp.id;
+            pin.title = `จุดที่ ${sp.id}`;
+            pin.onclick = () => openHotspotModal(idx);
+            layer.appendChild(pin);
+
+            const chip = document.createElement('div');
+            chip.className = 'found-chip' + (st.answered ? (st.isRight ? ' chip-ok' : ' chip-no') : '');
+            chip.onclick = () => openHotspotModal(idx);
+            if (st.answered) {
+                chip.innerHTML = `${st.isRight ? '✅' : '❌'} <b>จุดที่ ${sp.id}:</b> ${sp.correct}`;
+            } else {
+                chip.innerHTML = `❓ <b>จุดที่ ${sp.id}:</b> แตะบนภาพหรือที่นี่เพื่อตรวจสอบ`;
+            }
+            list.appendChild(chip);
+        });
+
+        document.getElementById('quizLiveStatus').innerText = `ตรวจแล้ว: ${answeredCount}/6 | คะแนน: ${quizScore}`;
+    }
+
+    function openHotspotModal(idx) {
+        activeSpotIdx = idx;
+        const sp = HOTSPOTS[idx];
+        const st = spotState[idx];
+
+        document.getElementById('qModalIcon').innerText = sp.icon;
+        document.getElementById('qModalTitle').innerText = `จุดอันตรายที่ ${sp.id}: ${sp.shortTitle}`;
+        document.getElementById('qModalSub').innerText = 'What is wrong here? (เลือกประโยคที่อธิบายจุดผิดนี้)';
+
+        const optWrap = document.getElementById('qModalOpts');
+        const fb = document.getElementById('qModalFb');
+        optWrap.innerHTML = '';
+
+        currentOptions = shuffle([sp.correct, ...sp.distractors]);
+        const abc = ['A', 'B', 'C'];
+
+        currentOptions.forEach((optText, oIdx) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-opt-btn';
+            btn.disabled = st.answered;
+            btn.innerHTML = `<span class="opt-abc">${abc[oIdx]}</span><span>${optText}</span>`;
+
+            if (st.answered) {
+                if (optText === sp.correct) btn.classList.add('opt-right');
+                else if (optText === st.chosen) btn.classList.add('opt-wrong');
+            } else {
+                btn.onclick = () => selectHotspotAnswer(btn, optText);
+            }
+            optWrap.appendChild(btn);
+        });
+
+        if (st.answered) {
+            fb.style.color = st.isRight ? '#047857' : '#b91c1c';
+            fb.innerText = st.isRight ? '✅ ตอบถูกแล้วครับ!' : `❌ เฉลย: ${sp.correct}`;
+        } else {
+            fb.innerText = '';
+        }
+
+        document.getElementById('qModal').classList.add('active');
+    }
+
+    function selectHotspotAnswer(clickedBtn, optText) {
+        const sp = HOTSPOTS[activeSpotIdx];
+        const st = spotState[activeSpotIdx];
+        if (st.answered) return;
+
+        const isRight = optText === sp.correct;
+        st.answered = true;
+        st.isRight = isRight;
+        st.chosen = optText;
+
+        const allBtns = document.querySelectorAll('#qModalOpts .q-opt-btn');
+        allBtns.forEach((b, i) => {
+            b.disabled = true;
+            if (currentOptions[i] === sp.correct) b.classList.add('opt-right');
+        });
+
+        const fb = document.getElementById('qModalFb');
+        if (isRight) {
+            quizScore++;
+            playSfx('ok');
+            fb.style.color = '#047857';
+            fb.innerText = '✅ ถูกต้อง! จับผิดได้แม่นมาก';
+        } else {
+            clickedBtn.classList.add('opt-wrong');
+            playSfx('no');
+            fb.style.color = '#b91c1c';
+            fb.innerText = `❌ ยังไม่ถูก — เฉลย: ${sp.correct}`;
+        }
+
+        renderHotspots();
+
+        const allDone = spotState.every(s => s.answered);
+        if (allDone) {
+            setTimeout(() => {
+                closeHotspotModal();
+                finishDetectiveQuiz();
+            }, isRight ? 900 : 1500);
+        }
+    }
+
+    function closeHotspotModal() {
+        document.getElementById('qModal').classList.remove('active');
+    }
+
+    function finishDetectiveQuiz() {
+        if (!localStorage.getItem('studentId')) {
+            isPendingSubmit = true;
+            document.getElementById('modalTitle').innerText = '📝 ลงชื่อเพื่อบันทึกคะแนน';
+            document.getElementById('modalSub').innerText = `คุณได้ ${quizScore}/6 คะแนน กรอกข้อมูลเพื่อส่งครู`;
+            document.getElementById('loginModal').classList.add('active');
+        } else {
+            submitScoreToSheet(quizScore);
+        }
+    }
+
+    function closeScoreModal() {
+        document.getElementById('scoreModal').classList.remove('active');
+    }
+
+    // ================= LOGIN & GOOGLE SHEETS =================
+    function formatRoomValue(val) {
+        const nums = val.match(/\d+/g);
+        if (nums && nums.length >= 2) return `ม.${nums[0]}/${nums[1]}`;
+        if (nums && nums.length === 1) return `ม.1/${nums[0]}`;
+        return val.trim();
+    }
+
+    document.getElementById('in_room').addEventListener('blur', function() {
+        this.value = formatRoomValue(this.value);
+    });
+
+    function checkLoginStatus() {
+        if (localStorage.getItem('studentId')) {
+            document.getElementById('userProfile').style.display = 'flex';
+            document.getElementById('p_name').innerText = localStorage.getItem('studentName');
+            document.getElementById('p_room').innerText = localStorage.getItem('studentRoom');
+            document.getElementById('p_id').innerText = localStorage.getItem('studentId');
+        } else {
+            document.getElementById('userProfile').style.display = 'none';
+            document.getElementById('loginModal').classList.add('active');
+        }
+    }
+
+    function switchAccount() {
+        Swal.fire({
+            title: '⚠️ สลับบัญชีผู้เล่น?',
+            text: 'ระบบจะล้างข้อมูลเดิมและเริ่มใหม่',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#dc2626',
+            cancelButtonColor: '#94a3b8',
+            confirmButtonText: 'ตกลง',
+            cancelButtonText: 'ยกเลิก'
+        }).then((res) => {
+            if (res.isConfirmed) {
+                localStorage.clear();
+                isPendingSubmit = false;
+                document.getElementById('userProfile').style.display = 'none';
+                document.getElementById('in_name').value = '';
+                document.getElementById('in_room').value = '';
+                document.getElementById('in_id').value = '';
+                document.getElementById('modalTitle').innerText = '🔄 ลงชื่อบัญชีใหม่';
+                document.getElementById('modalSub').innerText = 'กรอกข้อมูลนักเรียนคนใหม่เพื่อเริ่มเรียน';
+                document.getElementById('loginModal').classList.add('active');
+            }
+        });
+    }
+
+    function confirmUser() {
+        const n = document.getElementById('in_name').value.trim();
+        const r = formatRoomValue(document.getElementById('in_room').value);
+        document.getElementById('in_room').value = r;
+        const id = document.getElementById('in_id').value.trim();
+
+        if (!n || !r || id.length !== 5) {
+            Swal.fire('ข้อมูลไม่ครบ!', 'กรุณากรอกชื่อ ห้อง และรหัสนักเรียน 5 หลัก', 'warning');
+            return;
+        }
+
+        localStorage.setItem('studentName', n);
+        localStorage.setItem('studentRoom', r);
+        localStorage.setItem('studentId', id);
+
+        document.getElementById('loginModal').classList.remove('active');
+        document.getElementById('userProfile').style.display = 'flex';
+        document.getElementById('p_name').innerText = n;
+        document.getElementById('p_room').innerText = r;
+        document.getElementById('p_id').innerText = id;
+
+        if (isPendingSubmit) {
+            isPendingSubmit = false;
+            submitScoreToSheet(quizScore);
+        }
+    }
+
+    function submitScoreToSheet(finalSc) {
+        document.getElementById('scoreModal').classList.add('active');
+        document.getElementById('finalScoreText').innerText = finalSc;
+        const stat = document.getElementById('saveStatus');
+        const playAgainBtn = document.getElementById('playAgainBtn');
+        playAgainBtn.disabled = true;
+
+        if (typeof QUIZ_CONFIG === 'undefined' || !QUIZ_CONFIG.SCRIPT_URL) {
+            stat.innerText = '❌ ไม่พบไฟล์ตั้งค่า (quiz-config.js)';
+            stat.style.color = '#b91c1c';
+            playAgainBtn.disabled = false;
+            return;
+        }
+
+        stat.innerText = '⏳ กำลังบันทึกคะแนนลงระบบ...';
+        stat.style.color = '#d97706';
+
+        fetch(QUIZ_CONFIG.SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: JSON.stringify({
+                name: localStorage.getItem('studentName'),
+                room: localStorage.getItem('studentRoom'),
+                studentId: "'" + localStorage.getItem('studentId'),
+                lesson: TOPIC_NAME,
+                score: finalSc,
+                maxScore: HOTSPOTS.length
+            })
+        }).catch(e => console.error(e));
+
+        setTimeout(() => {
+            stat.innerText = '✅ บันทึกคะแนนลงระบบเรียบร้อย!';
+            stat.style.color = '#15803d';
+            playAgainBtn.disabled = false;
+        }, 1500);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        checkLoginStatus();
+        resetDetectiveQuiz();
+    });
+</script>
+</body>
+</html>

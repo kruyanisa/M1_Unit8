@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Food Safety (Dos & Don'ts) - Unit 8f Curricular Cut</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://kruyanisa.github.io/classroom-core/quiz-config.js"></script>
+
+    <style>
+        :root {
+            --fresh: #16a34a;
+            --fresh-dark: #15803d;
+            --danger: #dc2626;
+            --danger-dark: #991b1b;
+            --amber: #f59e0b;
+            --amber-dark: #b45309;
+            --teal: #0d9488;
+            --teal-dark: #0f766e;
+            --sky: #0284c7;
+            --sky-dark: #0369a1;
+            --slate: #64748b;
+            --slate-dark: #475569;
+            --ink: #1e293b;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            padding: 12px 12px 54px 12px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--ink);
+            background: linear-gradient(155deg, #f0fdf4 0%, #fffbeb 52%, #fef2f2 100%);
+        }
+
+        /* Profile Bar */
+        .profile-bar {
+            width: 100%;
+            max-width: 860px;
+            font-size: clamp(12px, 3.2vw, 14px);
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid #86efac;
+            padding: 8px 14px;
+            border-radius: 20px;
+            color: var(--fresh-dark);
+            font-weight: 700;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.1);
+        }
+
+        .btn-switch {
+            background: var(--danger);
+            color: #fff;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* Main Card */
+        .card-shell {
+            width: 100%;
+            max-width: 860px;
+            background: rgba(255, 255, 255, 0.98);
+            border: 3px solid #bbf7d0;
+            border-radius: 28px;
+            padding: 18px;
+            box-shadow: 0 14px 32px rgba(21, 128, 61, 0.12);
+        }
+
+        .header-top { text-align: center; margin-bottom: 14px; }
+
+        .badge-unit {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--fresh), var(--amber));
+            color: #fff;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--fresh-dark);
+            font-size: clamp(23px, 5.6vw, 32px);
+            margin: 0 0 4px 0;
+        }
+
+        .sub-note {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* 3D Buttons */
+        .btn-3d {
+            padding: 8px 14px;
+            background: var(--fresh);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--fresh-dark);
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .btn-3d:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+        .btn-3d:disabled { background: #94a3b8; box-shadow: 0 4px 0 #64748b; cursor: not-allowed; opacity: 0.75; }
+
+        .btn-danger { background: var(--danger); box-shadow: 0 4px 0 var(--danger-dark); }
+        .btn-amber { background: var(--amber); box-shadow: 0 4px 0 var(--amber-dark); }
+        .btn-teal { background: var(--teal); box-shadow: 0 4px 0 var(--teal-dark); }
+        .btn-sky { background: var(--sky); box-shadow: 0 4px 0 var(--sky-dark); }
+        .btn-slate { background: var(--slate); box-shadow: 0 4px 0 var(--slate-dark); }
+
+        /* Audio Player */
+        .audio-box {
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border: 2.5px solid #fcd34d;
+            border-radius: 20px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+
+        .seek-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 9px;
+        }
+
+        .seek-row input[type="range"] {
+            flex: 1;
+            accent-color: var(--fresh);
+            cursor: pointer;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Sticky Word Bank */
+        .word-bank-sticky {
+            position: sticky;
+            top: 8px;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(6px);
+            border: 2.5px solid #38bdf8;
+            border-radius: 20px;
+            padding: 11px 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.14);
+        }
+
+        .wb-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--sky-dark);
+            margin-bottom: 8px;
+        }
+
+        .word-pool {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .word-chip {
+            padding: 6px 12px;
+            border-radius: 12px;
+            border: 2px solid #bae6fd;
+            background: #f0f9ff;
+            color: #0369a1;
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(13px, 3.3vw, 14.5px);
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #7dd3fc;
+            transition: 0.1s;
+        }
+        .word-chip:hover:not(:disabled) { background: #e0f2fe; border-color: var(--sky); }
+        .word-chip:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+        .word-chip.used {
+            opacity: 0.28;
+            box-shadow: none;
+            transform: scale(0.94);
+            cursor: default;
+        }
+
+        /* Dos & Don'ts Sections */
+        .safety-section {
+            border-radius: 22px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            border: 2.5px solid #cbd5e1;
+        }
+        .sec-dos { border-color: #86efac; }
+        .sec-donts { border-color: #fca5a5; }
+
+        .sec-banner {
+            padding: 10px 16px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.12s;
+        }
+        .sec-dos .sec-banner { background: #dcfce7; color: #14532d; }
+        .sec-donts .sec-banner { background: #fee2e2; color: #7f1d1d; }
+        .sec-banner.speaking-head {
+            background: #fde047 !important;
+            color: #111827 !important;
+        }
+
+        .sentence-list {
+            background: #ffffff;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sentence-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 9px 11px;
+            border-radius: 15px;
+            border: 2px solid #f1f5f9;
+            background: #f8fafc;
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(14px, 3.6vw, 16px);
+            font-weight: 500;
+            line-height: 1.75;
+            transition: background 0.08s, border-color 0.08s, transform 0.08s;
+        }
+
+        .sentence-row.speaking-now {
+            background: #fef9c3;
+            border-color: #facc15;
+            box-shadow: 0 3px 10px rgba(250, 204, 21, 0.35);
+            transform: translateX(3px);
+        }
+
+        .sentence-row.row-correct {
+            background: #f0fdf4;
+            border-color: var(--fresh);
+        }
+        .sentence-row.row-wrong {
+            background: #fff1f2;
+            border-color: var(--danger);
+        }
+
+        .btn-line-audio {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            border: none;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 14px;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 2px;
+            box-shadow: 0 2px 0 #7dd3fc;
+        }
+        .btn-line-audio:active { transform: translateY(2px); box-shadow: none; }
+
+        .sentence-text { flex: 1; }
+
+        /* Blank Slot inside Sentence */
+        .blank-slot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 118px;
+            padding: 1px 12px;
+            margin: 0 3px;
+            border-radius: 999px;
+            border: 2px dashed #f59e0b;
+            background: #ffffff;
+            color: #b45309;
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(13.5px, 3.5vw, 15.5px);
+            font-weight: 700;
+            cursor: pointer;
+            vertical-align: baseline;
+            transition: 0.12s;
+        }
+        .blank-slot.active-target {
+            border-color: var(--sky);
+            background: #e0f2fe;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+        }
+        .blank-slot.filled {
+            border-style: solid;
+            border-color: var(--sky);
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+        .blank-slot.ans-ok {
+            border-style: solid !important;
+            border-color: var(--fresh) !important;
+            background: #dcfce7 !important;
+            color: #065f46 !important;
+        }
+        .blank-slot.ans-no {
+            border-style: solid !important;
+            border-color: var(--danger) !important;
+            background: #ffe4e6 !important;
+            color: #991b1b !important;
+            text-decoration: line-through;
+        }
+
+        .correction-tag {
+            display: inline-block;
+            margin-left: 5px;
+            padding: 1px 10px;
+            border-radius: 999px;
+            background: #dcfce7;
+            color: #065f46;
+            font-weight: 700;
+            font-size: 13.5px;
+            border: 1.5px solid #4ade80;
+        }
+
+        .submit-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.25s;
+            padding: 15px;
+        }
+        .modal-overlay.active { visibility: visible; opacity: 1; }
+        .modal-box {
+            background: #fff;
+            padding: 26px 20px;
+            border-radius: 26px;
+            text-align: center;
+            width: 100%;
+            max-width: 340px;
+            border: 4px solid var(--fresh);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        .modal-box input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 10px;
+            border: 2px solid #86efac;
+            border-radius: 14px;
+            text-align: center;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            outline: none;
+        }
+        .score-num {
+            font-family: 'Fredoka One', cursive;
+            font-size: 56px;
+            color: var(--fresh-dark);
+            margin: 8px 0;
+            display: block;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- User Profile Bar -->
+    <div id="userProfile" class="profile-bar" style="display:none;">
+        <span>👤 <span id="p_name"></span> | 🏫 <span id="p_room"></span> | 🆔 <span id="p_id"></span></span>
+        <button class="btn-switch" onclick="switchAccount()">🔄 สลับบัญชี</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="card-shell">
+        <div class="header-top">
+            <div class="badge-unit">Unit 8f • Curricular Cut</div>
+            <h1>🥗 Food Safety (Dos &amp; Don'ts)</h1>
+            <p class="sub-note">ฟังเสียงและเลือกคำศัพท์ทั้ง 13 คำเติมลงในช่องว่างให้ถูกต้อง (เต็ม 13 คะแนน)</p>
+        </div>
+
+        <!-- Audio Player -->
+        <div class="audio-box">
+            <div class="seek-row">
+                <span id="curTime">0:00</span>
+                <input type="range" id="seekBar" min="0" max="59" value="0" step="0.05">
+                <span id="durTime">0:58</span>
+            </div>
+            <div class="btn-row">
+                <button id="playBtn" class="btn-3d btn-sky" onclick="togglePlay()">▶️ เล่นเสียงทั้งหมด</button>
+                <button class="btn-3d btn-amber" onclick="replayAudio()">🔄 ฟังใหม่</button>
+                <button id="speedBtn" class="btn-3d btn-teal" onclick="toggleSpeed()">🐢 ปกติ (1x)</button>
+            </div>
+        </div>
+
+        <!-- Sticky Word Bank -->
+        <div class="word-bank-sticky">
+            <div class="wb-head">
+                <span>📦 คลังคำศัพท์ (แตะเลือกคำไปเติม • แตะช่องสีฟ้าเพื่อลบ)</span>
+                <span id="filledCountBadge" style="color:#047857;">เติมแล้ว: 0 / 13</span>
+            </div>
+            <div class="word-pool" id="wordPool"></div>
+        </div>
+
+        <!-- DOS SECTION (7 ITEMS) -->
+        <div class="safety-section sec-dos">
+            <div class="sec-banner" id="headDos">
+                <span>✅ Dos (สิ่งที่ควรทำ)</span>
+                <span style="font-size:12.5px; opacity:0.85;">7 ข้อ</span>
+            </div>
+            <div class="sentence-list" id="dosList"></div>
+        </div>
+
+        <!-- DON'TS SECTION (6 ITEMS) -->
+        <div class="safety-section sec-donts">
+            <div class="sec-banner" id="headDonts">
+                <span>❌ Don'ts (สิ่งที่ไม่ควรทำ)</span>
+                <span style="font-size:12.5px; opacity:0.85;">6 ข้อ</span>
+            </div>
+            <div class="sentence-list" id="dontsList"></div>
+        </div>
+
+        <div class="submit-area">
+            <button id="clearAllBtn" class="btn-3d btn-slate" onclick="clearAllSlots()">🧹 ล้างคำตอบทั้งหมด</button>
+            <button id="submitBtn" class="btn-3d" style="padding:12px 28px; font-size:16px;" onclick="submitQuiz()">✅ ตรวจคำตอบ &amp; ส่งคะแนน</button>
+            <button id="resetBtn" class="btn-3d btn-amber" style="display:none; padding:12px 24px; font-size:15px;" onclick="resetActivity()">🔄 ทำใหม่อีกครั้ง</button>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audioEl" src="FoodSafety.mp3" preload="auto"></audio>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-box">
+            <h2 id="modalTitle" style="color:var(--fresh-dark); margin:0 0 6px 0; font-family:'Prompt';">📝 ลงชื่อเข้าเรียน</h2>
+            <p id="modalSub" style="color:#64748b; font-weight:600; margin:0 0 12px 0; font-size:14px;">กรอกข้อมูลเพื่อเริ่มทำแบบฝึกหัดและบันทึกคะแนน</p>
+            <input type="text" id="in_name" placeholder="ชื่อ - นามสกุล">
+            <input type="text" id="in_room" placeholder="ชั้น/ห้อง (เช่น 1/1)">
+            <input type="text" id="in_id" placeholder="รหัสนักเรียน (5 หลัก)" maxlength="5">
+            <button class="btn-3d" style="width:100%;" onclick="confirmUser()">🚀 เริ่มทำเลย</button>
+        </div>
+    </div>
+
+    <!-- Score Modal -->
+    <div class="modal-overlay" id="scoreModal">
+        <div class="modal-box">
+            <h2 style="color:var(--fresh-dark); margin:0; font-family:'Prompt';">🎉 สรุปผลคะแนน Food Safety</h2>
+            <p style="color:#64748b; font-weight:600; margin:6px 0 0 0; font-size:14px;">Dos &amp; Don'ts (13 ข้อ)</p>
+            <span class="score-num"><span id="finalScoreText">0</span><span style="font-size:26px; color:#94a3b8;">/13</span></span>
+            <div id="saveStatus" style="font-weight:700; font-size:14px; margin-bottom:14px; color:#d97706; min-height:20px;"></div>
+            <button id="playAgainBtn" class="btn-3d" style="width:100%;" onclick="closeScoreModal()" disabled>👍 ตกลง / ดูเฉลย</button>
+        </div>
+    </div>
+
+<script>
+    const TOPIC_NAME = 'ม.1 Unit 8 Curricular Cut Food safety';
+
+    // ================= 13 ITEMS WITH EXACT TIMINGS FROM FoodSafety.mp3 =================
+    const ITEMS = [
+        // DOS (0..6)
+        { group: 'dos',   start: 2.90,  end: 6.60,  before: 'Check ',                          answer: 'expiration',    after: ' date when buying packaged food.' },
+        { group: 'dos',   start: 6.60,  end: 10.60, before: 'Put ',                            answer: 'refrigerated',  after: ' food in your shopping cart last.' },
+        { group: 'dos',   start: 10.60, end: 14.50, before: 'Place meat in plastic bags to prevent ', answer: 'leakage', after: '.' },
+        { group: 'dos',   start: 14.50, end: 18.40, before: 'Check eggs are not ',             answer: 'cracked',       after: ' before buying them.' },
+        { group: 'dos',   start: 18.40, end: 22.90, before: 'Cook raw meat, ',                 answer: 'poultry',       after: ' or fish within 2 days.' },
+        { group: 'dos',   start: 22.90, end: 27.60, before: 'Wash all ',                       answer: 'fruit',         after: ' and vegetables to remove pesticides or dirt.' },
+        { group: 'dos',   start: 27.60, end: 33.65, before: 'Wash your hands after handling ', answer: 'raw',           after: ' meat, poultry, fish or eggs.' },
+
+        // DON'TS (7..12)
+        { group: 'donts', start: 35.10, end: 38.40, before: 'Buy fruit with ',                 answer: 'broken',        after: ' skin.' },
+        { group: 'donts', start: 38.40, end: 41.70, before: 'Buy ',                            answer: 'unpasteurised', after: ' juices.' },
+        { group: 'donts', start: 41.70, end: 45.20, before: 'Buy ',                            answer: 'pre-stuffed',   after: ' turkeys or chickens.' },
+        { group: 'donts', start: 45.20, end: 49.90, before: 'Let eggs ',                       answer: 'sit',           after: ' at room temperature for more than two hours.' },
+        { group: 'donts', start: 49.90, end: 54.40, before: 'Leave leftovers out for too long at room ', answer: 'temperature', after: '.' },
+        { group: 'donts', start: 54.40, end: 58.60, before: 'Put aluminium ',                  answer: 'foil',          after: ' in the microwave.' }
+    ];
+
+    const audioEl = document.getElementById('audioEl');
+    const seekBar = document.getElementById('seekBar');
+
+    let isSlow = false;
+    let rafId = null;
+    let activeHighlightKey = '';
+
+    let wordBank = [];         // [{ word, used }]
+    let slotValues = [];       // [ { word, bankIdx } | null ]
+    let targetSlotIdx = 0;     // ช่องที่กำลังรอรับคำตอบ
+    let isSubmitted = false;
+    let finalScore = 0;
+    let isPendingSubmit = false;
+
+    // ================= SOUND & UTILS =================
+    function playSfx(type) {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.type = type === 'ok' ? 'triangle' : (type === 'tap' ? 'sine' : 'sawtooth');
+            if (type === 'tap') {
+                osc.frequency.setValueAtTime(530, ctx.currentTime);
+                gain.gain.setValueAtTime(0.07, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.06);
+                return;
+            }
+            osc.frequency.setValueAtTime(type === 'ok' ? 587.33 : 220, ctx.currentTime);
+            if (type === 'ok') osc.frequency.setValueAtTime(880, ctx.currentTime + 0.09);
+            gain.gain.setValueAtTime(0.14, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.24);
+        } catch (e) {}
+    }
+
+    function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function formatTime(sec) {
+        if (isNaN(sec)) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    // ================= 60FPS SENTENCE HIGHLIGHT SYNC =================
+    function setHighlightState(key) {
+        if (activeHighlightKey === key) return;
+        activeHighlightKey = key;
+
+        document.getElementById('headDos').classList.toggle('speaking-head', key === 'headDos');
+        document.getElementById('headDonts').classList.toggle('speaking-head', key === 'headDonts');
+
+        ITEMS.forEach((_, idx) => {
+            const row = document.getElementById(`row_${idx}`);
+            if (row) row.classList.toggle('speaking-now', key === `row_${idx}`);
+        });
+    }
+
+    function syncSentenceHighlight() {
+        const t = audioEl.currentTime + 0.04;
+        if (audioEl.paused && audioEl.currentTime === 0) {
+            setHighlightState('');
+            return;
+        }
+
+        if (t >= 1.60 && t < 2.90) {
+            setHighlightState('headDos');
+            return;
+        }
+        if (t >= 33.65 && t < 35.10) {
+            setHighlightState('headDonts');
+            return;
+        }
+
+        let found = '';
+        for (let i = 0; i < ITEMS.length; i++) {
+            if (t >= ITEMS[i].start && t < ITEMS[i].end) {
+                found = `row_${i}`;
+                break;
+            }
+        }
+        setHighlightState(found);
+    }
+
+    function stopSyncLoop() {
+        if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+    }
+
+    function startSyncLoop() {
+        stopSyncLoop();
+        const tick = () => {
+            seekBar.value = audioEl.currentTime;
+            document.getElementById('curTime').innerText = formatTime(audioEl.currentTime);
+            syncSentenceHighlight();
+            if (!audioEl.paused && !audioEl.ended) {
+                rafId = requestAnimationFrame(tick);
+            } else {
+                rafId = null;
+            }
+        };
+        rafId = requestAnimationFrame(tick);
+    }
+
+    function togglePlay() {
+        if (audioEl.paused) {
+            audioEl.play().catch(() => {
+                Swal.fire('ไม่พบไฟล์เสียง', 'กรุณาตรวจสอบไฟล์ FoodSafety.mp3 ในโฟลเดอร์เดียวกันครับ', 'info');
+            });
+        } else {
+            audioEl.pause();
+        }
+    }
+
+    function replayAudio() {
+        audioEl.currentTime = 0;
+        audioEl.play().catch(() => {});
+    }
+
+    function playSingleItem(idx) {
+        if (!isSubmitted) {
+            targetSlotIdx = idx;
+            renderAll();
+        }
+        audioEl.currentTime = ITEMS[idx].start + 0.02;
+        syncSentenceHighlight();
+        audioEl.play().catch(() => {});
+    }
+
+    function toggleSpeed() {
+        isSlow = !isSlow;
+        audioEl.playbackRate = isSlow ? 0.85 : 1.0;
+        document.getElementById('speedBtn').innerText = isSlow ? '🐢 ช้า (0.85x)' : '🐢 ปกติ (1x)';
+    }
+
+    audioEl.addEventListener('play', () => {
+        document.getElementById('playBtn').innerText = '⏸️ หยุดชั่วคราว';
+        startSyncLoop();
+    });
+    audioEl.addEventListener('pause', () => {
+        document.getElementById('playBtn').innerText = '▶️ เล่นเสียงทั้งหมด';
+        stopSyncLoop();
+    });
+    audioEl.addEventListener('ended', () => {
+        document.getElementById('playBtn').innerText = '▶️ เล่นเสียงทั้งหมด';
+        stopSyncLoop();
+        setHighlightState('');
+    });
+    audioEl.addEventListener('loadedmetadata', () => {
+        seekBar.max = audioEl.duration || 59;
+        document.getElementById('durTime').innerText = formatTime(audioEl.duration);
+    });
+    seekBar.addEventListener('input', () => {
+        audioEl.currentTime = parseFloat(seekBar.value);
+        document.getElementById('curTime').innerText = formatTime(audioEl.currentTime);
+        syncSentenceHighlight();
+    });
+
+    // ================= ACTIVITY LOGIC =================
+    function initActivity() {
+        wordBank = shuffle(ITEMS.map(it => it.answer)).map(w => ({ word: w, used: false }));
+        slotValues = Array(ITEMS.length).fill(null);
+        targetSlotIdx = 0;
+        isSubmitted = false;
+        finalScore = 0;
+
+        document.getElementById('clearAllBtn').style.display = 'inline-flex';
+        document.getElementById('submitBtn').style.display = 'inline-flex';
+        document.getElementById('resetBtn').style.display = 'none';
+        renderAll();
+    }
+
+    function renderAll() {
+        // 1. Word Bank
+        const pool = document.getElementById('wordPool');
+        pool.innerHTML = '';
+        wordBank.forEach((wb, bIdx) => {
+            const btn = document.createElement('button');
+            btn.className = 'word-chip' + (wb.used ? ' used' : '');
+            btn.innerText = wb.word;
+            btn.disabled = wb.used || isSubmitted;
+            btn.onclick = () => pickWordFromBank(bIdx);
+            pool.appendChild(btn);
+        });
+
+        const filledCount = slotValues.filter(v => v !== null).length;
+        document.getElementById('filledCountBadge').innerText = `เติมแล้ว: ${filledCount} / ${ITEMS.length}`;
+
+        // 2. Sentence Rows
+        const dosList = document.getElementById('dosList');
+        const dontsList = document.getElementById('dontsList');
+        dosList.innerHTML = '';
+        dontsList.innerHTML = '';
+
+        ITEMS.forEach((item, idx) => {
+            const row = document.createElement('div');
+            row.className = 'sentence-row';
+            row.id = `row_${idx}`;
+            if (activeHighlightKey === `row_${idx}`) row.classList.add('speaking-now');
+
+            const val = slotValues[idx];
+            const isRight = val && val.word === item.answer;
+
+            if (isSubmitted) {
+                row.classList.add(isRight ? 'row-correct' : 'row-wrong');
+            }
+
+            const spkBtn = document.createElement('button');
+            spkBtn.className = 'btn-line-audio';
+            spkBtn.innerText = '🔊';
+            spkBtn.title = 'ฟังข้อนี้';
+            spkBtn.onclick = () => playSingleItem(idx);
+            row.appendChild(spkBtn);
+
+            const textWrap = document.createElement('div');
+            textWrap.className = 'sentence-text';
+            textWrap.appendChild(document.createTextNode(`${idx + 1}. ${item.before}`));
+
+            const slot = document.createElement('button');
+            slot.type = 'button';
+            slot.className = 'blank-slot';
+            if (val) {
+                slot.innerText = val.word;
+                slot.classList.add('filled');
+            } else {
+                slot.innerText = 'เลือกคำ...';
+            }
+
+            if (!isSubmitted && idx === targetSlotIdx) {
+                slot.classList.add('active-target');
+            }
+
+            if (isSubmitted) {
+                slot.disabled = true;
+                slot.classList.add(isRight ? 'ans-ok' : 'ans-no');
+            } else {
+                slot.onclick = () => handleSlotClick(idx);
+            }
+
+            textWrap.appendChild(slot);
+
+            if (isSubmitted && !isRight) {
+                const corr = document.createElement('span');
+                corr.className = 'correction-tag';
+                corr.innerText = `✓ ${item.answer}`;
+                textWrap.appendChild(corr);
+            }
+
+            textWrap.appendChild(document.createTextNode(item.after));
+            row.appendChild(textWrap);
+
+            if (item.group === 'dos') dosList.appendChild(row);
+            else dontsList.appendChild(row);
+        });
+    }
+
+    function findNextEmptySlot(fromIdx) {
+        for (let i = fromIdx; i < ITEMS.length; i++) {
+            if (slotValues[i] === null) return i;
+        }
+        for (let i = 0; i < fromIdx; i++) {
+            if (slotValues[i] === null) return i;
+        }
+        return -1;
+    }
+
+    function pickWordFromBank(bIdx) {
+        if (isSubmitted) return;
+        const wb = wordBank[bIdx];
+        if (!wb || wb.used) return;
+
+        let slotIdx = targetSlotIdx;
+        if (slotIdx < 0 || slotIdx >= ITEMS.length) {
+            slotIdx = findNextEmptySlot(0);
+        }
+        if (slotIdx === -1) return;
+
+        // ถ้าช่องนั้นมีคำเดิมอยู่ ให้คืนกลับคลังก่อน
+        if (slotValues[slotIdx] !== null) {
+            wordBank[slotValues[slotIdx].bankIdx].used = false;
+        }
+
+        playSfx('tap');
+        wb.used = true;
+        slotValues[slotIdx] = { word: wb.word, bankIdx: bIdx };
+
+        const nextEmpty = findNextEmptySlot(slotIdx + 1);
+        targetSlotIdx = nextEmpty !== -1 ? nextEmpty : slotIdx;
+        renderAll();
+    }
+
+    function handleSlotClick(idx) {
+        if (isSubmitted) return;
+        if (slotValues[idx] !== null) {
+            // คืนคำกลับเข้าคลัง และตั้งช่องนี้เป็นเป้าหมายถัดไป
+            playSfx('tap');
+            wordBank[slotValues[idx].bankIdx].used = false;
+            slotValues[idx] = null;
+        }
+        targetSlotIdx = idx;
+        renderAll();
+    }
+
+    function clearAllSlots() {
+        if (isSubmitted) return;
+        wordBank.forEach(w => w.used = false);
+        slotValues = Array(ITEMS.length).fill(null);
+        targetSlotIdx = 0;
+        renderAll();
+    }
+
+    function submitQuiz() {
+        if (slotValues.includes(null)) {
+            Swal.fire('ยังเติมไม่ครบ!', 'กรุณาเติมคำศัพท์ให้ครบทั้ง 13 ช่องก่อนส่งนะครับ', 'warning');
+            return;
+        }
+
+        isSubmitted = true;
+        let score = 0;
+        ITEMS.forEach((item, idx) => {
+            if (slotValues[idx] && slotValues[idx].word === item.answer) score++;
+        });
+        finalScore = score;
+        playSfx(score >= 10 ? 'ok' : 'no');
+
+        document.getElementById('clearAllBtn').style.display = 'none';
+        document.getElementById('submitBtn').style.display = 'none';
+        document.getElementById('resetBtn').style.display = 'inline-flex';
+        renderAll();
+
+        if (!localStorage.getItem('studentId')) {
+            isPendingSubmit = true;
+            document.getElementById('modalTitle').innerText = '📝 ลงชื่อเพื่อบันทึกคะแนน';
+            document.getElementById('modalSub').innerText = `คุณได้ ${finalScore}/13 คะแนน กรอกข้อมูลเพื่อส่งครู`;
+            document.getElementById('loginModal').classList.add('active');
+        } else {
+            submitScoreToSheet(finalScore);
+        }
+    }
+
+    function resetActivity() {
+        initActivity();
+    }
+
+    function closeScoreModal() {
+        document.getElementById('scoreModal').classList.remove('active');
+    }
+
+    // ================= LOGIN & GOOGLE SHEETS =================
+    function formatRoomValue(val) {
+        const nums = val.match(/\d+/g);
+        if (nums && nums.length >= 2) return `ม.${nums[0]}/${nums[1]}`;
+        if (nums && nums.length === 1) return `ม.1/${nums[0]}`;
+        return val.trim();
+    }
+
+    document.getElementById('in_room').addEventListener('blur', function() {
+        this.value = formatRoomValue(this.value);
+    });
+
+    function checkLoginStatus() {
+        if (localStorage.getItem('studentId')) {
+            document.getElementById('userProfile').style.display = 'flex';
+            document.getElementById('p_name').innerText = localStorage.getItem('studentName');
+            document.getElementById('p_room').innerText = localStorage.getItem('studentRoom');
+            document.getElementById('p_id').innerText = localStorage.getItem('studentId');
+        } else {
+            document.getElementById('userProfile').style.display = 'none';
+            document.getElementById('loginModal').classList.add('active');
+        }
+    }
+
+    function switchAccount() {
+        Swal.fire({
+            title: '⚠️ สลับบัญชีผู้เล่น?',
+            text: 'ระบบจะล้างข้อมูลเดิมและเริ่มใหม่',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#dc2626',
+            cancelButtonColor: '#94a3b8',
+            confirmButtonText: 'ตกลง',
+            cancelButtonText: 'ยกเลิก'
+        }).then((res) => {
+            if (res.isConfirmed) {
+                localStorage.clear();
+                isPendingSubmit = false;
+                document.getElementById('userProfile').style.display = 'none';
+                document.getElementById('in_name').value = '';
+                document.getElementById('in_room').value = '';
+                document.getElementById('in_id').value = '';
+                document.getElementById('modalTitle').innerText = '🔄 ลงชื่อบัญชีใหม่';
+                document.getElementById('modalSub').innerText = 'กรอกข้อมูลนักเรียนคนใหม่เพื่อเริ่มเรียน';
+                document.getElementById('loginModal').classList.add('active');
+            }
+        });
+    }
+
+    function confirmUser() {
+        const n = document.getElementById('in_name').value.trim();
+        const r = formatRoomValue(document.getElementById('in_room').value);
+        document.getElementById('in_room').value = r;
+        const id = document.getElementById('in_id').value.trim();
+
+        if (!n || !r || id.length !== 5) {
+            Swal.fire('ข้อมูลไม่ครบ!', 'กรุณากรอกชื่อ ห้อง และรหัสนักเรียน 5 หลัก', 'warning');
+            return;
+        }
+
+        localStorage.setItem('studentName', n);
+        localStorage.setItem('studentRoom', r);
+        localStorage.setItem('studentId', id);
+
+        document.getElementById('loginModal').classList.remove('active');
+        document.getElementById('userProfile').style.display = 'flex';
+        document.getElementById('p_name').innerText = n;
+        document.getElementById('p_room').innerText = r;
+        document.getElementById('p_id').innerText = id;
+
+        if (isPendingSubmit) {
+            isPendingSubmit = false;
+            submitScoreToSheet(finalScore);
+        }
+    }
+
+    function submitScoreToSheet(scoreVal) {
+        document.getElementById('scoreModal').classList.add('active');
+        document.getElementById('finalScoreText').innerText = scoreVal;
+        const stat = document.getElementById('saveStatus');
+        const playAgainBtn = document.getElementById('playAgainBtn');
+        playAgainBtn.disabled = true;
+
+        if (typeof QUIZ_CONFIG === 'undefined' || !QUIZ_CONFIG.SCRIPT_URL) {
+            stat.innerText = '❌ ไม่พบไฟล์ตั้งค่า (quiz-config.js)';
+            stat.style.color = '#b91c1c';
+            playAgainBtn.disabled = false;
+            return;
+        }
+
+        stat.innerText = '⏳ กำลังบันทึกคะแนนลงระบบ...';
+        stat.style.color = '#d97706';
+
+        fetch(QUIZ_CONFIG.SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: JSON.stringify({
+                name: localStorage.getItem('studentName'),
+                room: localStorage.getItem('studentRoom'),
+                studentId: "'" + localStorage.getItem('studentId'),
+                lesson: TOPIC_NAME,
+                score: scoreVal,
+                maxScore: ITEMS.length
+            })
+        }).catch(e => console.error(e));
+
+        setTimeout(() => {
+            stat.innerText = '✅ บันทึกคะแนนลงระบบเรียบร้อย!';
+            stat.style.color = '#15803d';
+            playAgainBtn.disabled = false;
+        }, 1500);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        checkLoginStatus();
+        initActivity();
+    });
+</script>
+</body>
+</html>
